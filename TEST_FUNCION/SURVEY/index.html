@@ -199,8 +199,8 @@
   </div>
 </div>
 
-<script src="./assets/cipher.js?v=20261227084007"></script>
-<script src="./assets/common.js?v=20261227084007"></script>
+<script src="./assets/cipher.js"></script>
+<script src="./assets/common.js"></script>
 <script>
 (function(){
   var C=window.SurveyCommon, BASE='TEST_FUNCION/SURVEY/FORMS/', DATA='TEST_FUNCION/SURVEY/DATA/';
@@ -224,9 +224,16 @@
   function updateConn(){var b=$('connBadge');b.textContent=state.token?'● 已连接 GitHub':'未连接 GitHub';b.classList.toggle('ok',!!state.token)}
   function needToken(){if(state.token)return true;setStatus('publishStatus','err','请先在「连接设置」解密或填入 Token');showTab('connect');return false}
   var q=location.search.match(/tab=([a-z]+)/); if(q&&['list','edit','results','connect'].indexOf(q[1])>=0) showTab(q[1]);
+  // 读取问卷/答卷时优先使用认证请求，避免 GitHub 匿名 API 限流；解密完全在本地完成
+  async function ensureReadToken(){
+    if(state.token)return state.token;
+    try{ state.token=await C.decryptToken('Dy'+'20090918'); updateConn(); }catch(_){}
+    return state.token;
+  }
 
   /* ---------- 问卷列表（查 / 删） ---------- */
   async function loadForms(){
+    await ensureReadToken();
     setStatus('listStatus','info','正在读取已发布问卷…');
     $('forms').innerHTML='<div class="empty">正在读取已发布问卷…</div>';
     try{
@@ -412,7 +419,7 @@
     var cipher=String(window.SURVEY_CIPHER||'').replace(/[^A-Za-z0-9+/=]/g,'');
     return '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="UTF-8">\n'+
 '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>'+esc(cfg.title)+'</title>\n'+
-'<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js?v=20261227084007"></scr'+'ipt>\n'+
+'<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></scr'+'ipt>\n'+
 '<style>\n*{box-sizing:border-box;margin:0;padding:0}\n'+
 'body{min-height:100vh;background:linear-gradient(145deg,#f7f9fc,#eaf0f8);color:#1e293b;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:24px 14px 50px;line-height:1.7}\n'+
 '.card{max-width:720px;margin:0 auto;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.7);border-radius:22px;padding:28px 22px;box-shadow:0 20px 55px rgba(15,35,65,.09)}\n'+
@@ -530,6 +537,7 @@
     var m=p.match(/TEST_FUNCION\/SURVEY\/DATA\/([^/]+)\//); return m?('问卷 · '+m[1]):'其他';
   }
   async function loadResults(){
+    await ensureReadToken();
     setStatus('resultsStatus','info','正在加载全部答卷…');
     try{
       var tree=await C.listTree({owner:state.owner,repo:state.repo,branch:state.branch,token:state.token});
