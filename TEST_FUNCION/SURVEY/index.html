@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>问卷工作台 · TEST_FUNCION</title>
+<style>
+  :root{--line:#e9edf2;--ink:#1e293b;--muted:#64748b;--accent:#c48459;--accent-soft:#fdf3e9;--blue:#3b6fb6;--danger:#dc2626;--ok:#15803d}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:#fbfcfe;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:0 0 60px;line-height:1.6}
+  .top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .top-in{max-width:1080px;margin:0 auto;padding:18px 20px 0}
+  .eyebrow{font-size:11px;letter-spacing:.24em;color:var(--accent);margin-bottom:4px}
+  .top-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  h1{font-size:24px;font-weight:600;letter-spacing:.04em}
+  .conn{font-size:12px;padding:4px 10px;border-radius:999px;background:#f1f5f9;color:var(--muted)}
+  .conn.ok{background:#ecfdf5;color:var(--ok)}
+  .tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:14px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;border:none;background:none;border-bottom:2px solid transparent;padding:10px 14px;font-size:14px;color:var(--muted);cursor:pointer;white-space:nowrap;font-family:inherit}
+  .tab.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+  .wrap{max-width:1080px;margin:0 auto;padding:24px 20px}
+  .view{display:none}
+  .view.on{display:block}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 4px 14px rgba(0,0,0,.02);margin-bottom:16px}
+  .panel-title{font-size:16px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .sub{font-size:13px;color:var(--muted)}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:9px 14px;font-size:13px;cursor:pointer;font-family:inherit;text-decoration:none;transition:.16s}
+  .btn:hover{border-color:#d8c3b0;background:#fdfaf7}
+  .btn-main{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn-main:hover{background:#b5744a;border-color:#b5744a}
+  .btn-danger{color:var(--danger);border-color:#fecaca}
+  .btn-danger:hover{background:#fef2f2;border-color:#fca5a5}
+  .btn-sm{padding:6px 10px;font-size:12px;border-radius:9px}
+  input[type=text],input[type=password],select,textarea{font-family:inherit;font-size:14px;color:var(--ink);border:1px solid #dce3ec;border-radius:11px;padding:10px 12px;outline:none;background:#fff;max-width:100%}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .field label{font-size:12px;color:var(--muted);font-weight:500}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .status{font-size:12px;color:var(--muted);margin-top:10px;min-height:18px;word-break:break-word}
+  .status.ok{color:var(--ok)} .status.err{color:var(--danger)} .status.info{color:var(--blue)}
+  .forms{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .form-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+  .form-card .t{font-size:16px;font-weight:600}
+  .form-card .m{font-size:12px;color:var(--muted)}
+  .form-card .ops{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px;border-top:1px solid #f1f5f9}
+  .empty{font-size:13px;color:#94a3b8;border:1px dashed #dbe2ea;border-radius:14px;padding:28px;text-align:center}
+  .qcard{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fcfdff;margin-bottom:12px}
+  .qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .qhead .idx{font-weight:600;color:var(--accent);font-size:14px}
+  .qhead select{padding:6px 10px;font-size:12px}
+  .qhead .sp{margin-left:auto;display:flex;gap:5px}
+  .preview-box{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:40;padding:20px}
+  .preview-box.show{display:flex;align-items:center;justify-content:center}
+  .preview-inner{width:min(860px,100%);height:min(90vh,900px);background:#fff;border-radius:18px;display:flex;flex-direction:column;overflow:hidden}
+  .preview-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+  .preview-top button{border:none;background:#f1f5f9;border-radius:8px;padding:6px 12px;cursor:pointer}
+  #previewFrame{border:none;width:100%;height:100%;flex:1}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+  .stat{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:14px}
+  .stat .v{font-size:24px;font-weight:700;color:var(--accent)}
+  .stat .k{font-size:12px;color:var(--muted);margin-top:2px}
+  .barrow{margin-bottom:10px}
+  .barrow .l{display:flex;justify-content:space-between;font-size:13px;gap:10px;margin-bottom:4px}
+  .track{height:8px;background:#eef2f7;border-radius:999px;overflow:hidden}
+  .fill{height:100%;background:linear-gradient(90deg,#d29a6b,#c48459);border-radius:999px}
+  details{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff}
+  details summary{padding:12px 14px;cursor:pointer;font-size:13px;font-weight:500}
+  .detail-body{padding:0 14px 12px;font-size:13px;color:#334155;border-top:1px solid #f1f5f9;padding-top:10px}
+  .detail-body b{color:var(--accent);margin-right:8px}
+  .auth{position:fixed;inset:0;background:#fbfcfe;z-index:30;display:flex;align-items:center;justify-content:center;padding:20px}
+  .auth.hide{display:none}
+  .auth-card{width:min(400px,100%);background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.05)}
+  .auth-ico{font-size:36px;margin-bottom:10px}
+  .auth-card h2{font-size:19px;margin-bottom:8px}
+  .auth-card p{font-size:13px;color:var(--muted);margin-bottom:18px}
+  .auth-card input{width:100%;margin-bottom:6px}
+  .auth-msg{font-size:12px;color:var(--danger);min-height:20px;text-align:left}
+  .dl-tpl{font-size:12px;color:var(--blue);text-decoration:none}
+  code{background:#f1f5f9;padding:1px 5px;border-radius:5px;font-size:12px}
+  @media(max-width:640px){
+    .top-in,.wrap{padding-left:14px;padding-right:14px}
+    .two{grid-template-columns:1fr}
+    h1{font-size:20px}
+    .panel{padding:16px;border-radius:14px}
+    .forms{grid-template-columns:1fr}
+    .tab{padding:9px 11px;font-size:13px}
+    .btn{padding:8px 11px;font-size:12px}
+    .qcard{padding:12px}
+    .qhead .sp{margin-left:0;width:100%;justify-content:flex-end}
+  }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="top-in">
+    <div class="eyebrow">TEST_FUNCION · SURVEY PLATFORM</div>
+    <div class="top-row"><h1>问卷工作台</h1><span class="conn" id="connBadge">未连接 GitHub</span></div>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-tab="list">📋 问卷列表</button>
+      <button class="tab" data-tab="edit">✏️ 新建 / 编辑</button>
+      <button class="tab" data-tab="results">📊 结果统计</button>
+      <button class="tab" data-tab="connect">🔑 连接设置</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- 1. 问卷列表 -->
+  <section class="view on" id="view-list">
+    <div class="panel">
+      <div class="panel-title"><span>已发布问卷</span><button class="btn btn-sm" id="refreshForms">↻ 刷新</button></div>
+      <div class="status" id="listStatus"></div>
+      <div class="forms" id="forms" style="margin-top:14px"><div class="empty">正在读取已发布问卷…</div></div>
+    </div>
+  </section>
+
+  <!-- 2. 新建 / 编辑问卷 -->
+  <section class="view" id="view-edit">
+    <div class="panel">
+      <div class="panel-title"><span id="editTitle">新建问卷</span><div class="bar"><button class="btn btn-sm" id="newFormBtn">＋ 清空新建</button><button class="btn btn-sm" id="importBtn">📂 导入 JSON / MD</button><input type="file" id="importFile" accept=".json,.md,.txt" style="display:none"><a class="dl-tpl" id="tplBtn" href="#">下载导入模板</a></div></div>
+      <div class="two">
+        <div class="field"><label>问卷文件夹名（英文/数字/连字符，决定访问地址）</label><input type="text" id="slug" placeholder="例如 newyear-2027"></div>
+        <div class="field"><label>提交后提示语</label><input type="text" id="thanks" value="谢谢你认真作答 ✦"></div>
+      </div>
+      <div class="field"><label>问卷标题</label><input type="text" id="title" placeholder="给这份问卷起个名字"></div>
+      <div class="field"><label>问卷说明</label><textarea id="description" rows="2" placeholder="一句话说明即可"></textarea></div>
+      <div class="status" id="importStatus"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><span>题目与选项</span><div class="bar"><button class="btn btn-sm" data-add="single">＋ 单选题</button><button class="btn btn-sm" data-add="multi">＋ 多选题</button><button class="btn btn-sm" data-add="text">＋ 填空题</button></div></div>
+      <div id="qbox"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">预览与发布</div>
+      <div class="bar">
+        <button class="btn" id="btnPreview">👁 预览答题页</button>
+        <button class="btn btn-main" id="btnPublish">🚀 确认创建 / 保存问卷</button>
+        <span class="sub">答题者点「提交答卷」即自动上传，无需填写 Token</span>
+      </div>
+      <div class="status" id="publishStatus"></div>
+      <div id="publishLinks" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- 3. 结果统计（密码验证） -->
+  <div class="auth hide" id="auth">
+    <div class="auth-card">
+      <div class="auth-ico">🔐</div>
+      <h2>问卷结果需要验证</h2>
+      <p>输入管理员密码后，可查看全部答卷与统计</p>
+      <input type="password" id="authPwd" placeholder="请输入密码" autocomplete="off">
+      <div class="auth-msg" id="authMsg"></div>
+      <button type="button" class="btn btn-main" id="authBtn" style="width:100%">确认访问</button>
+    </div>
+  </div>
+  <section class="view" id="view-results" style="display:none">
+    <div class="panel" id="resultsApp" style="display:none">
+      <div class="panel-title"><span>答卷总览</span><div class="bar"><button class="btn btn-sm" id="logoutBtn">🔒 锁定</button></div></div>
+      <div class="bar">
+        <select id="groupFilter"><option value="">全部问卷</option></select>
+        <button class="btn btn-sm" id="refreshResults">↻ 重新加载</button>
+        <button class="btn btn-sm" id="importAnswersBtn">📂 导入答卷 JSON</button>
+        <input type="file" id="answersFile" accept=".json,application/json" multiple style="display:none">
+        <button class="btn btn-sm" id="csvBtn">⬇ 导出 CSV</button>
+      </div>
+      <div class="status" id="resultsStatus"></div>
+      <div class="stats" id="stats" style="margin-top:14px"></div>
+    </div>
+    <div class="panel" id="summaryPanel" style="display:none"><div class="panel-title">📊 各题统计</div><div id="summary"></div></div>
+    <div class="panel" id="detailsPanel" style="display:none"><div class="panel-title">📄 答卷明细</div><div id="details"></div></div>
+    <div class="panel" id="uploadPanel" style="display:none">
+      <div class="panel-title">📤 将导入的答卷上传到仓库</div>
+      <div class="sub">导入本地 JSON 后可同步至 <code>TEST_FUNCION/SURVEY/DATA/</code></div>
+      <div class="bar" style="margin-top:12px"><button class="btn btn-sm" id="uploadLocalBtn">上传已导入答卷</button></div>
+      <div class="status" id="uploadStatus"></div>
+    </div>
+  </section>
+
+  <!-- 4. 连接设置 -->
+  <section class="view" id="view-connect">
+    <div class="panel">
+      <div class="panel-title">🔑 GitHub 连接（仅保存在当前页面会话）</div>
+      <p class="sub" style="margin-bottom:16px">用于创建、编辑、删除问卷与上传答卷；解密全部在浏览器本地完成。</p>
+      <div class="field"><label>解密密码（与提交页相同）</label><div class="bar"><input type="password" id="pwd" placeholder="输入密码" style="flex:1;min-width:180px" autocomplete="off"><button class="btn btn-main" id="btnGetToken">获取 Token</button></div></div>
+      <div class="field"><label>或手动粘贴 Token</label><div class="bar"><input type="password" id="tokenInput" placeholder="github_pat_..." style="flex:1;min-width:180px" autocomplete="off"><button class="btn" id="btnSaveToken">保存并验证</button></div></div>
+      <div class="status" id="connectStatus"></div>
+    </div>
+  </section>
+</div>
+
+<div class="preview-box" id="previewBox">
+  <div class="preview-inner">
+    <div class="preview-top"><span>答题页预览</span><button type="button" id="closePreview">关闭</button></div>
+    <iframe id="previewFrame" title="答题页预览"></iframe>
+  </div>
+</div>
+
+<script src="./assets/cipher.js"></script>
+<script src="./assets/common.js"></script>
+<script>
+(function(){
+  var C=window.SurveyCommon, BASE='TEST_FUNCION/SURVEY/FORMS/', DATA='TEST_FUNCION/SURVEY/DATA/';
+  var $=function(id){return document.getElementById(id)};
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+  function setStatus(id,cls,msg){var el=$(id);el.className='status '+(cls||'');el.innerHTML=msg}
+  var state={token:'',owner:'DyWriteCode',repo:'DyWriteCode.github.io',branch:'main',forms:[],editingSlug:'',all:[],imported:[]};
+
+  /* ---------- 标签切换 ---------- */
+  function showTab(name){
+    $('auth').classList.add('hide');
+    document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.dataset.tab===name)});
+    document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.id==='view-'+name)});
+    if(name==='results'){
+      if(sessionStorage.getItem('survey_auth')==='1') unlock(false);
+      else $('auth').classList.remove('hide');
+    }
+    if(name==='list') loadForms();
+  }
+  document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){showTab(t.dataset.tab)})});
+  function updateConn(){var b=$('connBadge');b.textContent=state.token?'● 已连接 GitHub':'未连接 GitHub';b.classList.toggle('ok',!!state.token)}
+  function needToken(){if(state.token)return true;setStatus('publishStatus','err','请先在「连接设置」解密或填入 Token');showTab('connect');return false}
+  var q=location.search.match(/tab=([a-z]+)/); if(q&&['list','edit','results','connect'].indexOf(q[1])>=0) showTab(q[1]);
+
+  /* ---------- 问卷列表（查 / 删） ---------- */
+  async function loadForms(){
+    setStatus('listStatus','info','正在读取已发布问卷…');
+    $('forms').innerHTML='<div class="empty">正在读取已发布问卷…</div>';
+    try{
+      var tree=await C.listTree({owner:state.owner,repo:state.repo,branch:state.branch,token:state.token});
+      var metas=tree.filter(function(n){return n.type==='blob'&&n.path.indexOf(BASE)===0&&/\/meta\.json$/.test(n.path)});
+      var out=[];
+      await Promise.all(metas.map(async function(n){
+        try{
+          var r=await fetch('https://dywritecode.github.io/'+n.path);
+          if(!r.ok)return;
+          var j=await r.json();
+          out.push({slug:n.path.slice(BASE.length).split('/')[0],title:j.title,questions:j.questions,updated:j.updatedAt,raw:j});
+        }catch(_){}
+      }));
+      out.sort(function(a,b){return a.slug.localeCompare(b.slug)});
+      state.forms=out;
+      renderForms();
+      setStatus('listStatus','',out.length?('共 '+out.length+' 份问卷'):'暂无已发布问卷，可在「新建 / 编辑」创建');
+    }catch(e){$('forms').innerHTML='<div class="empty">读取失败：'+esc(e.message||'网络异常')+'</div>'}
+  }
+  function renderForms(){
+    var box=$('forms'); box.innerHTML='';
+    if(!state.forms.length){box.innerHTML='<div class="empty">暂无已发布问卷</div>';return}
+    state.forms.forEach(function(it){
+      var d=document.createElement('div'); d.className='form-card';
+      d.innerHTML='<div class="t"></div><div class="m"></div><div class="ops"></div>';
+      d.querySelector('.t').textContent=it.title||it.slug;
+      d.querySelector('.m').textContent=(it.questions?it.questions.length+' 题 · ':'')+'folder: '+it.slug;
+      var ops=d.querySelector('.ops');
+      function op(text,cls,fn){var b=document.createElement('button');b.className='btn btn-sm '+(cls||'');b.textContent=text;b.addEventListener('click',fn);ops.appendChild(b)}
+      op('打开问卷','',function(){window.open('https://dywritecode.github.io/'+BASE+it.slug+'/index.html','_blank')});
+      op('编辑','',function(){loadIntoEditor(it)});
+      op('查看结果','',function(){showTab('results')});
+      op('删除','btn-danger',function(){deleteForm(it)});
+      box.appendChild(d);
+    });
+  }
+  async function deleteForm(it){
+    if(!needToken())return;
+    if(!confirm('确定删除问卷「'+(it.title||it.slug)+'」吗？\n将删除 FORMS/'+it.slug+'/ 下的页面与元数据，答卷数据会保留以便统计。'))return;
+    try{
+      var paths=[BASE+it.slug+'/index.html',BASE+it.slug+'/meta.json'];
+      var tree=await C.listTree({owner:state.owner,repo:state.repo,branch:state.branch,token:state.token});
+      var dataFiles=tree.filter(function(n){return n.type==='blob'&&n.path.indexOf(DATA+it.slug+'/')===0});
+      if(dataFiles.length&&confirm('是否同时删除该问卷的 '+dataFiles.length+' 份答卷数据？')){
+        paths=paths.concat(dataFiles.map(function(n){return n.path}));
+      }
+      for(var i=0;i<paths.length;i++){
+        await C.apiJSON('https://api.github.com/repos/'+state.owner+'/'+state.repo+'/contents/'+C.encodePath(paths[i]),state.token,{
+          method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'delete: '+paths[i],sha:tree.find(function(n){return n.path===paths[i]}).sha,branch:state.branch})
+        });
+      }
+      setStatus('listStatus','ok','✅ 已删除问卷 '+it.slug);
+      loadForms();
+    }catch(e){setStatus('listStatus','err','❌ 删除失败：'+(e.message||'未知错误'))}
+  }
+  $('refreshForms').addEventListener('click',loadForms);
+
+  /* ---------- 问卷编辑器（增 / 改） ---------- */
+  var qs=[];
+  function uid(){return 'q'+Math.random().toString(36).slice(2,7)}
+  function renderQ(){
+    var box=$('qbox'); box.innerHTML='';
+    qs.forEach(function(item,idx){
+      var card=document.createElement('div'); card.className='qcard';
+      var head=document.createElement('div'); head.className='qhead';
+      head.innerHTML='<span class="idx">Q'+(idx+1)+'</span>'+
+        '<select data-type="'+idx+'"><option value="single">单选题</option><option value="multi">多选题</option><option value="text">填空题</option></select>'+
+        '<div class="sp"><button type="button" class="btn btn-sm" data-up="'+idx+'">↑</button><button type="button" class="btn btn-sm" data-down="'+idx+'">↓</button><button type="button" class="btn btn-sm btn-danger" data-del="'+idx+'">删除</button></div>';
+      head.querySelector('select').value=item.type;
+      var f=document.createElement('div'); f.className='field';
+      f.innerHTML='<label>题干</label><input type="text" data-title="'+idx+'" placeholder="写下题目">';
+      f.querySelector('input').value=item.title;
+      card.appendChild(head); card.appendChild(f);
+      if(item.type!=='text'){
+        var o=document.createElement('div'); o.className='field';
+        o.innerHTML='<label>选项（每行一个）</label><textarea rows="3" data-opt="'+idx+'"></textarea>';
+        o.querySelector('textarea').value=item.options.join('\n');
+        card.appendChild(o);
+      }
+      box.appendChild(card);
+    });
+    box.querySelectorAll('[data-title]').forEach(function(el){el.addEventListener('input',function(){qs[+el.dataset.title].title=el.value})});
+    box.querySelectorAll('[data-opt]').forEach(function(el){el.addEventListener('input',function(){qs[+el.dataset.opt].options=el.value.split('\n').map(function(s){return s.trim()}).filter(Boolean)})});
+    box.querySelectorAll('[data-type]').forEach(function(el){el.addEventListener('change',function(){
+      var i=+el.dataset.type; qs[i].type=el.value;
+      if(qs[i].type!=='text'&&!qs[i].options.length)qs[i].options=['选项 A','选项 B','选项 C'];
+      renderQ();
+    })});
+    box.querySelectorAll('[data-del]').forEach(function(el){el.addEventListener('click',function(){qs.splice(+el.dataset.del,1);renderQ()})});
+    box.querySelectorAll('[data-up]').forEach(function(el){el.addEventListener('click',function(){var i=+el.dataset.up;if(i>0){var t=qs[i];qs[i]=qs[i-1];qs[i-1]=t;renderQ()}})});
+    box.querySelectorAll('[data-down]').forEach(function(el){el.addEventListener('click',function(){var i=+el.dataset.down;if(i<qs.length-1){var t=qs[i];qs[i]=qs[i+1];qs[i+1]=t;renderQ()}})});
+  }
+  function addQuestion(type){
+    qs.push({key:uid(),type:type,title:'',options:type==='text'?[]:['选项 A','选项 B','选项 C']});
+    renderQ();
+  }
+  document.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){addQuestion(b.dataset.add)})});
+  function buildConfig(){
+    var cfg={
+      slug:$('slug').value.trim().toLowerCase().replace(/[^a-z0-9-_]/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,''),
+      title:$('title').value.trim(), description:$('description').value.trim(), thanks:$('thanks').value.trim()||'谢谢你认真作答 ✦',
+      dataDir:DATA, questions:[]
+    };
+    if(!cfg.slug)throw new Error('请填写问卷文件夹名');
+    if(!cfg.title)throw new Error('请填写问卷标题');
+    cfg.questions=qs.map(function(q,i){
+      var out={key:q.key||('q'+(i+1)),title:q.title.trim()||('第 '+(i+1)+' 题'),type:q.type};
+      if(q.type!=='text'){
+        out.options=q.options.map(function(o,j){return {value:String.fromCharCode(65+j),label:o}});
+        if(out.options.length<2)throw new Error('第 '+(i+1)+' 题至少需要两个选项');
+      }
+      return out;
+    });
+    if(!cfg.questions.length)throw new Error('请至少添加一道题目');
+    cfg.updatedAt=new Date().toISOString();
+    return cfg;
+  }
+  function loadIntoEditor(it){
+    var j=it.raw||{};
+    $('editTitle').textContent='编辑问卷 · '+(it.title||it.slug);
+    $('slug').value=it.slug; $('title').value=j.title||it.title||'';
+    $('description').value=j.description||''; $('thanks').value=j.thanks||'谢谢你认真作答 ✦';
+    qs=(j.questions||[]).map(function(q){
+      return {key:q.key||uid(),type:q.type||'single',title:q.title||'',options:(q.options||[]).map(function(o){return typeof o==='string'?o:o.label||o.value||''})};
+    });
+    state.editingSlug=it.slug;
+    renderQ(); showTab('edit'); window.scrollTo(0,0);
+  }
+  function resetEditor(){
+    state.editingSlug=''; $('editTitle').textContent='新建问卷';
+    $('slug').value=''; $('title').value=''; $('description').value=''; $('thanks').value='谢谢你认真作答 ✦';
+    qs=[]; renderQ(); setStatus('publishStatus','',''); $('publishLinks').innerHTML='';
+  }
+  $('newFormBtn').addEventListener('click',resetEditor);
+
+  /* 文件导入：JSON 或简化 Markdown */
+  $('tplBtn').addEventListener('click',function(e){
+    e.preventDefault();
+    var tpl={slug:'my-survey',title:'我的问卷',description:'一句话说明',thanks:'谢谢你认真作答 ✦',questions:[
+      {type:'single',title:'你今天的天气感受是？',options:['晴','阴','雨']},
+      {type:'multi',title:'你喜欢哪些颜色？',options:['蓝','暖棕','白']},
+      {type:'text',title:'想说点什么？'}
+    ]};
+    var blob=new Blob([JSON.stringify(tpl,null,2)],{type:'application/json'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='survey-template.json';a.click();
+  });
+  $('importBtn').addEventListener('click',function(){$('importFile').click()});
+  $('importFile').addEventListener('change',async function(e){
+    var file=e.target.files[0]; if(!file)return;
+    try{
+      var text=await file.text(), data;
+      if(/\.json$/i.test(file.name)||text.trim()[0]==='{'){
+        data=JSON.parse(text);
+      }else{
+        var lines=text.split(/\r?\n/), cfg={title:'',description:'',questions:[]}, cur=null;
+        lines.forEach(function(line){
+          var s=line.trim(); if(!s)return;
+          var m=s.match(/^#\s+(.+)$/); if(m){cfg.title=m[1];return}
+          m=s.match(/^>\s*(.+)$/); if(m){cfg.description+=m[1];return}
+          m=s.match(/^\d+[.、]\s*\[(单选|多选|填空)\]\s*(.+)$/);
+          if(m){cur={type:m[1]==='单选'?'single':m[1]==='多选'?'multi':'text',title:m[2],options:[]};cfg.questions.push(cur);return}
+          m=s.match(/^[-*]\s+(.+)$/); if(m&&cur)cur.options.push(m[1]);
+        });
+        data=cfg;
+      }
+      if(data.slug)$('slug').value=data.slug;
+      if(data.title)$('title').value=data.title;
+      if(data.description)$('description').value=data.description;
+      if(data.thanks)$('thanks').value=data.thanks;
+      if(Array.isArray(data.questions)){
+        qs=data.questions.map(function(q,i){return {key:q.key||uid(),type:q.type||'single',title:q.title||'',options:(q.options||[]).map(function(o){return typeof o==='string'?o:o.label||o.value||''})}});
+        renderQ();
+      }
+      setStatus('importStatus','ok','✅ 已导入 '+file.name+'（'+qs.length+' 题），确认后可点击「确认创建 / 保存问卷」');
+    }catch(err){setStatus('importStatus','err','❌ 导入失败：'+err.message)}
+    e.target.value='';
+  });
+
+  /* 生成自包含答题页：点提交即自动解密上传，无需填 Token */
+  function buildSurveyHTML(cfg){
+    var safeCfg=JSON.stringify(cfg).replace(/</g,'\\u003c');
+    var cipher=String(window.SURVEY_CIPHER||'').replace(/[^A-Za-z0-9+/=]/g,'');
+    return '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="UTF-8">\n'+
+'<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>'+esc(cfg.title)+'</title>\n'+
+'<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></scr'+'ipt>\n'+
+'<style>\n*{box-sizing:border-box;margin:0;padding:0}\n'+
+'body{min-height:100vh;background:linear-gradient(145deg,#f7f9fc,#eaf0f8);color:#1e293b;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:24px 14px 50px;line-height:1.7}\n'+
+'.card{max-width:720px;margin:0 auto;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.7);border-radius:22px;padding:28px 22px;box-shadow:0 20px 55px rgba(15,35,65,.09)}\n'+
+'h1{font-size:22px;font-weight:600;margin-bottom:8px}\n'+
+'.desc{font-size:14px;color:#64748b;margin-bottom:24px;padding-left:12px;border-left:3px solid #d29a6b}\n'+
+'.q{border-top:1px solid #eef2f7;padding:18px 0}\n'+
+'.q .t{font-size:15px;font-weight:600;margin-bottom:12px}\n'+
+'.q .t .n{color:#c48459;margin-right:6px}\n'+
+'.opt{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid #e5eaf0;border-radius:12px;margin-bottom:8px;cursor:pointer;font-size:14px}\n'+
+'.opt:hover{border-color:#d29a6b;background:#fdf8f3}\n'+
+'.opt input{margin-top:4px;accent-color:#c48459}\n'+
+'textarea{width:100%;border:1px solid #dce3ec;border-radius:12px;padding:12px;font-size:14px;font-family:inherit;resize:vertical;min-height:84px;outline:none}\n'+
+'.submit{width:100%;margin-top:24px;padding:14px;border:none;border-radius:14px;cursor:pointer;font-size:15px;font-weight:600;background:linear-gradient(135deg,#d29a6b,#c48459);color:#fff}\n'+
+'.modal{position:fixed;inset:0;background:rgba(15,23,42,.6);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}\n'+
+'.modal.show{display:flex}\n'+
+'.mcard{width:min(480px,100%);background:#fff;border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.25)}\n'+
+'.mcard h2{font-size:18px;margin-bottom:8px}\n'+
+'.mcard p{font-size:13px;color:#64748b;margin-bottom:12px}\n'+
+'.mbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}\n'+
+'.mbtn{border:1px solid #dce3ec;background:#fff;border-radius:10px;padding:9px 14px;font-size:13px;cursor:pointer}\n'+
+'.mbtn.primary{background:#c48459;border-color:#c48459;color:#fff}\n'+
+'.msg{font-size:13px;margin-top:10px;min-height:20px}\n'+
+'@media(max-width:520px){.card{padding:22px 16px}h1{font-size:19px}}\n'+
+'</style>\n</head>\n<body>\n<div class="card"><h1 id="st"></h1><div class="desc" id="sd"></div><form id="sf"></form></div>\n'+
+'<div class="modal" id="modal"><div class="mcard"><h2 id="mtitle">正在提交答卷…</h2><p id="mdesc">请稍等，正在把答卷保存到仓库。</p>'+
+'<div class="msg" id="pmsg"></div><div class="mbtns"><button type="button" class="mbtn primary" id="dl" style="display:none">⬇ 下载答卷备份</button><button type="button" class="mbtn" id="close">关闭</button></div></div></div>\n'+
+'<script>\n(function(){\nvar CFG='+safeCfg+';\nvar CIPHER="'+cipher+'";\n'+
+'var f=document.getElementById("sf");\n'+
+'document.getElementById("st").textContent=CFG.title;\n'+
+'document.getElementById("sd").textContent=CFG.description||"";\n'+
+'CFG.questions.forEach(function(q,idx){\n'+
+'  var d=document.createElement("div");d.className="q";\n'+
+'  var t=document.createElement("div");t.className="t";t.innerHTML="<span class=\\"n\\">Q"+(idx+1)+".</span>";\n'+
+'  t.appendChild(document.createTextNode(q.title+(q.type==="multi"?"（可多选）":"")));d.appendChild(t);\n'+
+'  if(q.type==="text"){var ta=document.createElement("textarea");ta.name=q.key;ta.placeholder="写点什么吧（可留空）";d.appendChild(ta)}\n'+
+'  else{q.options.forEach(function(o){var lab=document.createElement("label");lab.className="opt";'+
+'    var inp=document.createElement("input");inp.type=q.type==="multi"?"checkbox":"radio";inp.name=q.key;inp.value=o.value;'+
+'    var sp=document.createElement("span");sp.textContent=o.value+". "+o.label;lab.appendChild(inp);lab.appendChild(sp);d.appendChild(lab)})}\n'+
+'  f.appendChild(d);\n});\n'+
+'var sub=document.createElement("button");sub.type="submit";sub.className="submit";sub.textContent="提交答卷";f.appendChild(sub);\n'+
+'var modal=document.getElementById("modal"),msg=document.getElementById("pmsg"),jsonText="";\n'+
+'function getToken(){\n'+
+'  if(typeof CryptoJS==="undefined")throw new Error("加密库加载失败，请检查网络后重试");\n'+
+'  var pwd="Dy"+"20090918",iv=CryptoJS.enc.Utf8.parse("0123456789abcdef"),data=CIPHER.trim();\n'+
+'  if(!data)throw new Error("未配置加密凭证");\n'+
+'  for(var i=0;i<10;i++){var d=CryptoJS.AES.decrypt(data,pwd,{iv:iv,mode:CryptoJS.mode.CBC,padding:CryptoJS.pad.Pkcs7});\n'+
+'    if(d.sigBytes<=0)throw new Error("凭证解密失败");data=d.toString(CryptoJS.enc.Utf8)}\n'+
+'  var t=data.trim();if(t.indexOf("github_pat_")!==0)throw new Error("凭证格式无效");return t;\n}\n'+
+'function collect(){var answers={};CFG.questions.forEach(function(q){\n'+
+'  if(q.type==="text"){answers[q.key]=(f.elements[q.key]&&f.elements[q.key].value||"").trim();return}\n'+
+'  var nodes=f.querySelectorAll(\'[name="\'+q.key+\'"]:checked\');\n'+
+'  var vals=Array.prototype.map.call(nodes,function(n){return {value:n.value,label:(n.parentElement.textContent||"").replace(/^[A-Z]\\.\\s*/,"").trim()}});\n'+
+'  if(q.type==="multi")answers[q.key]=vals;else answers[q.key]=vals[0]||null;});\n'+
+'  return {submittedAt:new Date().toISOString(),answers:answers,extra:{},meta:{page:location.href,userAgent:navigator.userAgent,referrer:document.referrer,survey:CFG.slug}};\n}\n'+
+'function b64(s){var b=new TextEncoder().encode(s),x="";for(var i=0;i<b.length;i++)x+=String.fromCharCode(b[i]);return btoa(x)}\n'+
+'function encPath(p){return String(p).replace(/^\\/+|\\/+$/g,"").split("/").map(encodeURIComponent).join("/")}\n'+
+'f.addEventListener("submit",async function(e){\n'+
+'  e.preventDefault();\n'+
+'  for(var i=0;i<CFG.questions.length;i++){var q=CFG.questions[i];if(q.type==="text")continue;\n'+
+'    if(!f.querySelectorAll(\'[name="\'+q.key+\'"]:checked\').length){alert("请先完成第 "+(i+1)+" 题");return}}\n'+
+'  jsonText=JSON.stringify(collect(),null,2);\n'+
+'  document.getElementById("mtitle").textContent="正在提交答卷…";document.getElementById("mdesc").textContent="请稍等，正在把答卷保存到仓库。";\n'+
+'  document.getElementById("dl").style.display="none";msg.textContent="";modal.classList.add("show");\n'+
+'  try{\n'+
+'    var token=getToken();\n'+
+'    var fname="survey-"+CFG.slug+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,6)+".json";\n'+
+'    var path=CFG.dataDir+"/"+fname;\n'+
+'    var r=await fetch("https://api.github.com/repos/DyWriteCode/DyWriteCode.github.io/contents/"+encPath(path),\n'+
+'      {method:"PUT",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json"},\n'+
+'       body:JSON.stringify({message:"问卷提交 "+path,content:b64(jsonText),branch:"main"})});\n'+
+'    var d=await r.json();\n'+
+'    if(r.ok){document.getElementById("mtitle").textContent="答卷已提交 ✦";document.getElementById("mdesc").textContent="'+esc('谢谢你认真作答')+'";msg.textContent="✅ 提交成功";document.getElementById("dl").style.display="inline-block";f.reset()}\n'+
+'    else{document.getElementById("mtitle").textContent="提交未完成";msg.textContent="❌ "+(d.message||("HTTP "+r.status));document.getElementById("dl").style.display="inline-block"}\n'+
+'  }catch(err){document.getElementById("mtitle").textContent="提交未完成";msg.textContent="❌ "+err.message;document.getElementById("dl").style.display="inline-block"}\n});\n'+
+'document.getElementById("close").onclick=function(){modal.classList.remove("show")};\n'+
+'document.getElementById("dl").onclick=function(){var blob=new Blob([jsonText],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="survey-"+CFG.slug+"-"+Date.now()+".json";a.click()};\n'+
+'})();\n</scr'+'ipt>\n</body>\n</html>';
+  }
+  $('btnPreview').addEventListener('click',function(){
+    try{ $('previewFrame').srcdoc=buildSurveyHTML(buildConfig());$('previewBox').classList.add('show') }
+    catch(e){setStatus('publishStatus','err','❌ '+e.message)}
+  });
+  $('closePreview').addEventListener('click',function(){$('previewBox').classList.remove('show')});
+  $('previewBox').addEventListener('click',function(e){if(e.target===this)this.classList.remove('show')});
+  $('btnPublish').addEventListener('click',async function(){
+    if(!needToken())return;
+    try{
+      var cfg=buildConfig(), html=buildSurveyHTML(cfg), btn=this; btn.disabled=true;
+      setStatus('publishStatus','info','正在创建 / 更新文件夹 '+BASE+cfg.slug+'/ …');
+      await C.uploadFile({token:state.token,owner:state.owner,repo:state.repo,branch:state.branch,
+        path:BASE+cfg.slug+'/index.html',content:html,message:(state.editingSlug?'update: 问卷 ':'add: 新问卷 ')+cfg.slug});
+      await C.uploadFile({token:state.token,owner:state.owner,repo:state.repo,branch:state.branch,
+        path:BASE+cfg.slug+'/meta.json',content:JSON.stringify(cfg,null,2),message:(state.editingSlug?'update: 问卷元数据 ':'add: 问卷元数据 ')+cfg.slug});
+      var url='https://dywritecode.github.io/'+BASE+cfg.slug+'/index.html';
+      setStatus('publishStatus','ok','✅ 发布成功，文件夹已创建：'+BASE+cfg.slug+'/');
+      $('publishLinks').innerHTML='<a class="btn btn-sm" href="'+url+'" target="_blank">🔗 打开新问卷</a>';
+      state.editingSlug=cfg.slug; $('editTitle').textContent='编辑问卷 · '+cfg.title;
+      loadForms();
+    }catch(e){setStatus('publishStatus','err','❌ 发布失败：'+(e.message||'未知错误'))}
+    finally{this.disabled=false}
+  });
+
+  /* ---------- 结果统计 ---------- */
+  function unlock(load){$('auth').classList.add('hide');$('resultsApp').style.display='block';$('summaryPanel').style.display='block';$('detailsPanel').style.display='block';$('uploadPanel').style.display='block';sessionStorage.setItem('survey_auth','1');if(load!==false)loadResults()}
+  function lock(){$('auth').classList.remove('hide');['resultsApp','summaryPanel','detailsPanel','uploadPanel'].forEach(function(id){$(id).style.display='none'});sessionStorage.removeItem('survey_auth');$('authPwd').value=''}
+  $('authBtn').addEventListener('click',function(){
+    if(C.checkAccessPassword($('authPwd').value)){$('authMsg').textContent='';unlock()}
+    else $('authMsg').textContent='密码不正确';
+  });
+  $('authPwd').addEventListener('keydown',function(e){if(e.key==='Enter')$('authBtn').click()});
+  $('logoutBtn').addEventListener('click',lock);
+  function fmtTime(s){if(!s)return '—';var d=new Date(s);return isNaN(d)?'—':(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))}
+  function groupOf(p){
+    if(p.indexOf('submissions/')===0)return '旧问卷 · submissions';
+    var m=p.match(/TEST_FUNCION\/SURVEY\/DATA\/([^/]+)\//); return m?('问卷 · '+m[1]):'其他';
+  }
+  async function loadResults(){
+    setStatus('resultsStatus','info','正在加载全部答卷…');
+    try{
+      var tree=await C.listTree({owner:state.owner,repo:state.repo,branch:state.branch,token:state.token});
+      var files=tree.filter(function(n){return n.type==='blob'&&/\.json$/i.test(n.path)&&(n.path.indexOf('submissions/')===0||n.path.indexOf(DATA)===0)});
+      var out=await Promise.all(files.map(async function(n){
+        try{
+          var r=await fetch('https://dywritecode.github.io/'+n.path+'?t='+(n.sha||Date.now()));
+          if(!r.ok)return null; var j=await r.json();
+          return {path:n.path,group:groupOf(n.path),data:j,sha:n.sha};
+        }catch(_){return null}
+      }));
+      state.all=out.filter(Boolean).concat(state.imported);
+      updateFilter(); render();
+      setStatus('resultsStatus','',files.length?('已加载 '+state.all.length+' 份答卷'):'暂无答卷');
+    }catch(e){setStatus('resultsStatus','err','❌ 加载失败：'+(e.message||'网络异常'))}
+  }
+  function updateFilter(){
+    var sel=$('groupFilter'), cur=sel.value, groups={};
+    state.all.forEach(function(x){groups[x.group]=1});
+    sel.innerHTML='<option value="">全部问卷</option>'+Object.keys(groups).sort().map(function(g){return '<option value="'+esc(g)+'">'+esc(g)+'</option>'}).join('');
+    if(groups[cur])sel.value=cur;
+  }
+  function current(){var g=$('groupFilter').value;return g?state.all.filter(function(x){return x.group===g}):state.all}
+  function render(){
+    var list=current(), keys={};
+    list.forEach(function(x){Object.keys(x.data.answers||{}).forEach(function(k){keys[k]=1})});
+    var keyList=Object.keys(keys).sort(), groups={}; list.forEach(function(x){groups[x.group]=1});
+    var latest=list.reduce(function(a,x){var t=x.data.submittedAt||'';return t>a?t:a},'');
+    $('stats').innerHTML='<div class="stat"><div class="v">'+list.length+'</div><div class="k">答卷份数</div></div>'+
+      '<div class="stat"><div class="v">'+keyList.length+'</div><div class="k">题目数量</div></div>'+
+      '<div class="stat"><div class="v">'+Object.keys(groups).length+'</div><div class="k">问卷分组</div></div>'+
+      '<div class="stat"><div class="v" style="font-size:15px;padding-top:7px">'+esc(fmtTime(latest))+'</div><div class="k">最近提交</div></div>';
+    var sum=$('summary');
+    if(!list.length){sum.innerHTML='<div class="empty">当前筛选下暂无答卷</div>';$('details').innerHTML='';return}
+    var html='';
+    keyList.forEach(function(k,idx){
+      var counts={}, texts=[];
+      list.forEach(function(x){
+        var v=(x.data.answers||{})[k];
+        if(v==null||v==='')return;
+        if(typeof v==='string')texts.push(v);
+        else if(Array.isArray(v))v.forEach(function(o){var lab=typeof o==='object'?(o.label||o.value):String(o);counts[lab]=(counts[lab]||0)+1});
+        else if(typeof v==='object'){var lab2=v.label||v.value||'?';counts[lab2]=(counts[lab2]||0)+1}
+      });
+      var total=Object.values(counts).reduce(function(a,b){return a+b},0);
+      var body='';
+      if(total){
+        Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]}).forEach(function(lab){
+          var pct=Math.round(counts[lab]*100/total);
+          body+='<div class="barrow"><div class="l"><span>'+esc(lab)+'</span><span>'+counts[lab]+' 票 · '+pct+'%</span></div><div class="track"><div class="fill" style="width:'+pct+'%"></div></div></div>';
+        });
+      }
+      if(texts.length){
+        body+='<div style="margin-top:8px;font-size:13px;color:#334155"><b>文本回答（'+texts.length+'）</b><ul style="padding-left:18px;margin-top:6px">'+
+          texts.slice(0,50).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>';
+      }
+      if(!body)body='<div class="empty" style="padding:10px">暂无回答</div>';
+      html+='<div style="border-top:1px solid #eef2f7;padding:16px 0"><div style="font-size:14px;font-weight:600;margin-bottom:10px">Q'+(idx+1)+' · '+esc(k)+'</div>'+body+'</div>';
+    });
+    sum.innerHTML=html;
+    $('details').innerHTML=list.slice().reverse().map(function(x,i){
+      var rows=Object.keys(x.data.answers||{}).map(function(k){
+        var v=x.data.answers[k],txt;
+        if(v==null)txt='—';
+        else if(typeof v==='string')txt=v;
+        else if(Array.isArray(v))txt=v.map(function(o){return typeof o==='object'?(o.label||o.value):String(o)}).join('、');
+        else txt=v.label||v.value||JSON.stringify(v);
+        return '<div><b>'+esc(k)+'</b>'+esc(txt)+'</div>';
+      }).join('');
+      return '<details><summary>#'+(list.length-i)+' · '+esc(x.group)+' · '+esc(fmtTime(x.data.submittedAt))+'</summary><div class="detail-body">'+rows+'</div></details>';
+    }).join('');
+  }
+  $('groupFilter').addEventListener('change',render);
+  $('refreshResults').addEventListener('click',loadResults);
+  $('importAnswersBtn').addEventListener('click',function(){$('answersFile').click()});
+  $('answersFile').addEventListener('change',async function(e){
+    for(var i=0;i<e.target.files.length;i++){
+      try{var j=JSON.parse(await e.target.files[i].text());state.imported.push({path:'local/'+e.target.files[i].name,group:'本地导入',data:j})}catch(_){}
+    }
+    updateFilter();render();setStatus('resultsStatus','ok','已导入 '+state.imported.length+' 份本地答卷（尚未上传仓库）');e.target.value='';
+  });
+  $('csvBtn').addEventListener('click',function(){
+    var list=current(), keys={}; list.forEach(function(x){Object.keys(x.data.answers||{}).forEach(function(k){keys[k]=1})});
+    var ks=Object.keys(keys).sort();
+    function cell(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}
+    var lines=[['提交时间','分组'].concat(ks).map(cell).join(',')];
+    list.forEach(function(x){
+      var row=[x.data.submittedAt||'',x.group];
+      ks.forEach(function(k){var v=(x.data.answers||{})[k];
+        if(v==null)row.push('');
+        else if(typeof v==='string')row.push(v);
+        else if(Array.isArray(v))row.push(v.map(function(o){return typeof o==='object'?(o.label||o.value):String(o)}).join(' / '));
+        else row.push(v.label||v.value||'');
+      });
+      lines.push(row.map(cell).join(','));
+    });
+    var blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='survey-results.csv';a.click();
+  });
+  $('uploadLocalBtn').addEventListener('click',async function(){
+    if(!state.imported.length){setStatus('uploadStatus','err','请先导入本地答卷 JSON');return}
+    if(!needToken())return;
+    try{
+      for(var i=0;i<state.imported.length;i++){
+        var item=state.imported[i], slug=(item.data.meta&&item.data.meta.survey)||'imported';
+        var path=DATA+slug+'/survey-'+slug+'-'+Date.now()+'-'+i+'.json';
+        await C.uploadFile({token:state.token,owner:state.owner,repo:state.repo,branch:state.branch,path:path,
+          content:JSON.stringify(item.data,null,2),message:'问卷提交 '+path});
+      }
+      setStatus('uploadStatus','ok','✅ 已上传 '+state.imported.length+' 份答卷');
+      state.imported=[]; loadResults();
+    }catch(e){setStatus('uploadStatus','err','❌ 上传失败：'+(e.message||'未知错误'))}
+  });
+
+  /* ---------- 连接设置 ---------- */
+  $('btnGetToken').addEventListener('click',async function(){
+    var pwd=$('pwd').value.trim(); if(!pwd){setStatus('connectStatus','err','请输入解密密码');return}
+    var btn=this;btn.disabled=true;setStatus('connectStatus','info','正在本地解密 Token…');
+    try{
+      state.token=await C.decryptToken(pwd);$('tokenInput').value=state.token;updateConn();
+      setStatus('connectStatus','ok','✅ 已解密并连接，现在可以创建、编辑、删除问卷');loadForms();
+    }catch(e){setStatus('connectStatus','err','❌ '+(e.message||'解密失败'))}
+    finally{btn.disabled=false}
+  });
+  $('btnSaveToken').addEventListener('click',async function(){
+    var t=$('tokenInput').value.trim(); if(!t){setStatus('connectStatus','err','请粘贴 Token');return}
+    state.token=t;updateConn();
+    setStatus('connectStatus','info','正在验证…');
+    try{await C.listTree({owner:state.owner,repo:state.repo,branch:state.branch,token:t});setStatus('connectStatus','ok','✅ 连接成功');loadForms()}
+    catch(e){state.token='';updateConn();setStatus('connectStatus','err','❌ 验证失败：'+(e.message||'未知错误'))}
+  });
+
+  /* ---------- 初始化 ---------- */
+  resetEditor(); updateConn(); loadForms();
+})();
+</script>
+</body>
+</html>

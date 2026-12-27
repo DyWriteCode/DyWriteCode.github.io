@@ -1292,13 +1292,13 @@
     </div>
 
     <div id="contextMenu">
-        <button class="menu-item" data-action="newFile?v=20261007034033"><span class="menu-icon">📄</span> 新建文件</button>
-        <button class="menu-item" data-action="newFolder?v=20261007034033"><span class="menu-icon">📁</span> 新建文件夹</button>
+        <button class="menu-item" data-action="newFile"><span class="menu-icon">📄</span> 新建文件</button>
+        <button class="menu-item" data-action="newFolder"><span class="menu-icon">📁</span> 新建文件夹</button>
         <div class="menu-divider"></div>
-        <button class="menu-item" data-action="getContent?v=20261007034033"><span class="menu-icon">📖</span> 获取内容</button>
+        <button class="menu-item" data-action="getContent"><span class="menu-icon">📖</span> 获取内容</button>
         <div class="menu-divider"></div>
-        <button class="menu-item danger" data-action="deleteFile?v=20261007034033"><span class="menu-icon">🗑️</span> 删除文件</button>
-        <button class="menu-item danger" data-action="deleteFolder?v=20261007034033"><span class="menu-icon">🗑️</span> 删除文件夹</button>
+        <button class="menu-item danger" data-action="deleteFile"><span class="menu-icon">🗑️</span> 删除文件</button>
+        <button class="menu-item danger" data-action="deleteFolder"><span class="menu-icon">🗑️</span> 删除文件夹</button>
     </div>
 
     <div class="app-container" id="app">
@@ -1844,6 +1844,13 @@
                 return p.replace(/%2F/gi, '/');
             }
 
+            // 逐段编码路径：保留 /，同时正确编码 # ? % 空格等特殊字符
+            function encodePath(p) {
+                return String(p || '').split('/').map(function (seg) {
+                    return encodeURIComponent(seg);
+                }).join('/');
+            }
+
             function utf8ToBase64(str) {
                 var encoder = new TextEncoder();
                 var bytes = encoder.encode(str);
@@ -2207,7 +2214,7 @@
                 }
                 showFileStatus('checking', '⏳', '正在获取文件内容…');
                 try {
-                    var url = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + encodeURI(cleanPath) +
+                    var url = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + encodePath(cleanPath) +
                         '?ref=' + encodeURIComponent(branch);
                     var data = await apiRequestJSON(url, { headers: apiHeaders() });
                     if (data.encoding === 'base64' && data.content) {
@@ -2312,7 +2319,7 @@
                 }
                 showFileStatus('checking', '⏳', '正在检测文件状态…');
                 try {
-                    var url = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + encodeURI(path) +
+                    var url = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + encodePath(path) +
                         '?ref=' + encodeURIComponent(branch);
                     var data = await apiRequestJSON(url, { headers: apiHeaders() });
                     fileExistsCache[path] = { exists: true, sha: data.sha, size: data.size };
@@ -2346,7 +2353,7 @@
                 var items = contextMenu.querySelectorAll('.menu-item');
                 for (var i = 0; i < items.length; i++) {
                     var item = items[i];
-                    var action = item.dataset.action;
+                    var action = (item.dataset.action || '').split('?')[0];
                     item.style.display = 'flex';
                     if (action === 'newFile' || action === 'newFolder') {
                         item.style.display = isDir ? 'flex' : 'none';
@@ -2382,7 +2389,7 @@
                 var item = e.target.closest('.menu-item');
                 if (!item) return;
 
-                var action = item.dataset.action;
+                var action = (item.dataset.action || '').split('?')[0];
                 var node = contextTargetNode;
 
                 if (!node) {
@@ -2465,7 +2472,7 @@
                 }
                 try {
                     showLoading(true);
-                    var url = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + encodeURI(keepPath);
+                    var url = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + encodePath(keepPath);
                     var payload = {
                         message: 'add: ' + folderName + '/',
                         content: utf8ToBase64(''),
@@ -2512,7 +2519,7 @@
 
                 if (!sha) {
                     try {
-                        var checkUrl = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + encodeURI(
+                        var checkUrl = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + encodePath(
                             filePath) + '?ref=' + encodeURIComponent(branch);
                         var checkData = await apiRequestJSON(checkUrl, { headers: apiHeaders() });
                         sha = checkData.sha;
@@ -2538,7 +2545,7 @@
 
                 try {
                     showLoading(true);
-                    var url = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + encodeURI(filePath);
+                    var url = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + encodePath(filePath);
                     var payload = {
                         message: 'del: ' + filePath.split('/').pop(),
                         sha: sha,
@@ -2595,7 +2602,7 @@
                     for (var i = 0; i < allFiles.length; i++) {
                         var file = allFiles[i];
                         try {
-                            var url = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + encodeURI(
+                            var url = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + encodePath(
                                 file.path);
                             var payload = {
                                 message: 'del: ' + file.path.split('/').pop(),
@@ -2790,6 +2797,10 @@
                     var repoUrl = 'https://api.github.com/repos/' + owner + '/' + repo;
                     var repoData = await apiRequestJSON(repoUrl, { headers: apiHeaders() });
                     repoDefaultBranch = repoData.default_branch || 'main';
+                    if (!branchSelect.querySelector('option[value="' + repoDefaultBranch.replace(/"/g, '') + '"]')) {
+                        branchSelect.innerHTML = '<option value="' + escapeHtml(repoDefaultBranch) + '">' +
+                            escapeHtml(repoDefaultBranch) + '</option>';
+                    }
                     if (!branchSelect.value) {
                         branchSelect.value = repoDefaultBranch;
                     }
@@ -2874,7 +2885,7 @@
 
                 if (!sha) {
                     try {
-                        var checkUrl = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + encodeURI(
+                        var checkUrl = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + encodePath(
                             path) + '?ref=' + encodeURIComponent(branch);
                         var checkData = await apiRequestJSON(checkUrl, { headers: apiHeaders() });
                         // 注意：如果路径是目录，这里可能返回数组，sha 为 undefined，但前面已经拦截了以 / 结尾的路径，所以这里安全
@@ -2893,7 +2904,7 @@
                     return;
                 }
 
-                var url = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + encodeURI(path);
+                var url = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + encodePath(path);
                 var payload = {
                     message: message,
                     content: contentBase64,
