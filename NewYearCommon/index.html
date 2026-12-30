@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#0c1424" />
 <title>2027 · 新年快乐｜给每一个认真生活的人</title>
-<link href="../preview_assets/theme-ui.css?v=20261230144028" rel="stylesheet" />
+<link href="../preview_assets/theme-ui.css?v=20261230152000" rel="stylesheet" />
 <style>
   :root{
     --w:#d8a46a;--w2:#b5654b;
@@ -574,12 +574,12 @@
 </div>
 <div class="test-badge" id="testBadge" title="点击恢复时间锁">测试模式 · 点击恢复锁定</div>
 
-<script src="../preview_assets/theme-ui.js?v=20261230144028"></script>
-<script src="../preview_assets/nav-back.js?v=20261230144028"></script>
-<script src="../preview_assets/firework-text.js?v=20261230144028"></script>
-<script src="../preview_assets/light-up.js?v=20261230144028"></script>
-<script src="../preview_assets/crypto-js.min.js?v=20261230144028"></script>
-<script src="wish-cipher.js?v=20261230144028"></script>
+<script src="../preview_assets/theme-ui.js?v=20261230152000"></script>
+<script src="../preview_assets/nav-back.js?v=20261230152000"></script>
+<script src="../preview_assets/firework-text.js?v=20261230152000"></script>
+<script src="../preview_assets/light-up.js?v=20261230152000"></script>
+<script src="../preview_assets/crypto-js.min.js?v=20261230152000"></script>
+<script src="wish-cipher.js?v=20261230152000"></script>
 <script>
 (function(){
   'use strict';
@@ -699,8 +699,7 @@
   }
   $('lateClose').addEventListener('click',function(){
     lateMask.classList.remove('show');
-    celebrate();
-    if(curStep===0) goStep(1); else playShow(true);
+    celebrate(false, function(){ if(curStep===0) goStep(1); else playShow(true); });
   });
   var autoShowed=false;
   try{ autoShowed=localStorage.getItem('nycommon_showed')==='1'; }catch(err){}
@@ -710,11 +709,8 @@
       if(!document.body.classList.contains('arrived')){
         unlocked=true; markArrived(); hideLock();
         if(!showLateBlessing()){
-          celebrate();
-          if(!autoShowed){
-            autoShowed=true; try{localStorage.setItem('nycommon_showed','1');}catch(err){}
-            if(curStep===0){ setTimeout(function(){ if(curStep===0) goStep(1); },3000); }
-          }
+          celebrate(false, function(){ if(curStep===0) goStep(1); });
+          if(!autoShowed){ autoShowed=true; try{localStorage.setItem('nycommon_showed','1');}catch(err){} }
         }
       }
       return;
@@ -813,6 +809,9 @@
       advanced=true;
       setStepTimer(function(){ if(curStep===1) goStep(2); },320);
     }
+    function closeAdvance(){
+      setStepTimer(function(){ if(curStep===1) goStep(2); },320);
+    }
     window.FireworkShow.show({
       lines:lines,
       title:'✦ 这一场烟花，送给此刻的你 ✦',
@@ -823,12 +822,12 @@
         setTimeout(function(){
           try{ if(window.FireworkShow && window.FireworkShow.stop) window.FireworkShow.stop(); }catch(e){}
           advanceNext();
-        },520);
+        },2800);
       },
-      onClose:function(){ advanceNext(); }
+      onClose:function(){ closeAdvance(); }
     });
   }
-  function celebrate(skipLight){
+  function celebrate(skipLight, onDone){
     var lightBtn=$('lightBtn');
     if(lightBtn) lightBtn.textContent='✦ 新年已至 · 再放一场烟花';
     function onLand(){
@@ -841,29 +840,28 @@
       setTimeout(function(){burst(W*.36,H*.4,34)},700);
       setTimeout(function(){burst(W*.64,H*.38,34)},820);
     }
-    /* 统一开灯：光球先靠近放大，再升上天空；升空途中天色渐亮，落进天空后炸开这场烟花 */
+    /* 统一开灯：光波荡开、光球靠近放大，再升上天空；落成星、彻底飞稳之后再进入下一幕 */
     if(window.LightUp && !skipLight){
       setTimeout(function(){ document.body.classList.add('arrived'); },1250);
-      window.LightUp.play({ onLanded:onLand });
+      window.LightUp.play({ onLanded:onLand, onDone:function(){ if(onDone){ try{ onDone(); }catch(err){} } } });
     }else{
       onLand();
+      if(onDone){ try{ onDone(); }catch(err){} }
     }
   }
-  var litTimer=null;
   $('lightBtn').addEventListener('click',function(){
     if(!lit){
       lit=true;this.textContent='再看一场烟花 ✦';this.classList.add('done');
       if(!document.body.classList.contains('arrived')){ unlocked=true; hideLock(); document.body.classList.remove('locked'); }
-      celebrate(); toast('新的一年，愿你心里有光 ✦');
-      clearTimeout(litTimer);
-      /* 留出光效与卡片呼吸的时间，再滑入烟花这一幕 */
-      litTimer=setTimeout(function(){ goStep(1); },3100);
+      /* 等灯彻底飞上天空、落成星之后，再滑入烟花这一幕 */
+      celebrate(false, function(){ if(curStep===0) goStep(1); });
+      toast('新的一年，愿你心里有光 ✦');
     }else{
-      clearTimeout(litTimer);
-      goStep(1);
+      if(window.LightUp){ try{ window.LightUp.stop(); }catch(err){} }
+      if(curStep===0) goStep(1);
     }
   });
-  $('showBtn').addEventListener('click',function(){ playShow(curStep===1); });
+  $('showBtn').addEventListener('click',function(){ playShow(!showStarted); });
   $('againBtn').addEventListener('click',function(){ playShow(false); });
   $('next2').addEventListener('click',function(){ goStep(3); });
   $('skipWish').addEventListener('click',function(){ goStep(4); });
@@ -883,7 +881,7 @@
     $('fortuneBody').hidden=false;
     $('next2').hidden=false;
     if(!reduce) burst(W*.5,H*.45,34);
-    setStepTimer(function(){ if(curStep===2) goStep(3); },5200);
+    setStepTimer(function(){ if(curStep===2) goStep(3); },12000);
   });
   /* ---------- 心愿池：系统预置 + NewYearCommon/wishes.json 里收录的心愿 ---------- */
   var SEED_WISHES=[
@@ -981,7 +979,7 @@
     if(openLamp){ openLamp.classList.remove('is-open'); openLamp=null; }
     if(!silent&&curStep===4&&lampOpened){
       lampOpened=false;
-      setLampTimer(function(){ if(curStep===4) goStep(5); },3600);
+      setLampTimer(function(){ if(curStep===4) goStep(5); },7000);
     }
   }
 
@@ -1022,10 +1020,10 @@
       autoShowTimer=setTimeout(function(){
         autoShowTimer=null;
         if(curStep===1 && !showStarted) playShow(true);
-      },3400);
+      },6500);
     }else if(n===4){
       lampOpened=false;
-      setLampTimer(function(){ if(curStep===4) goStep(5); },16000);
+      setLampTimer(function(){ if(curStep===4) goStep(5); },26000);
     }
   }
   if($('lampPopClose')) $('lampPopClose').addEventListener('click',function(e){ e.stopPropagation(); closeLampPop(); });
@@ -1059,7 +1057,7 @@
     if(cryptoPromise) return cryptoPromise;
     cryptoPromise=new Promise(function(resolve,reject){
       var s=document.createElement('script');
-      s.src='https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js?v=20261230144028';
+      s.src='https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js?v=20261230152000';
       s.onload=function(){ if(window.CryptoJS&&window.CryptoJS.AES) resolve(); else reject(new Error('crypto')); };
       s.onerror=function(){ cryptoPromise=null; reject(new Error('crypto network')); };
       document.head.appendChild(s);
@@ -1148,7 +1146,7 @@
     toast('心愿灯已升空 ✦');
     var entry={text:txt,name:displayFrom,time:new Date().toISOString()};
     addWishToField({text:txt,name:displayFrom});
-    setStepTimer(function(){ if(curStep===3) goStep(4); },2200);
+    setStepTimer(function(){ if(curStep===3) goStep(4); },8000);
     saveWishToRepo(entry).then(function(ok){
       if(ok){
         $('wishSaved').textContent='✦ 已收好你写下的那句：'+txt+' · 已放进第四幕的灯海';
