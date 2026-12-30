@@ -29,9 +29,17 @@ def get_commit_data():
         print(f"Error running git log: {e}", file=sys.stderr)
         return []
 
+def get_asset_version():
+    try:
+        with open('version.json', 'r', encoding='utf-8') as f:
+            return json.load(f)['version'].split('-')[0]
+    except Exception:
+        return '20261230182500'
+
 def generate_html(commits):
     repo = os.environ.get('GITHUB_REPOSITORY', 'DyWriteCode/DyWriteCode.github.io')
     json_data = json.dumps(commits, ensure_ascii=False)
+    asset_v = get_asset_version()
 
     html_template = f'''<!DOCTYPE html>
 <html lang="zh-CN">
@@ -39,7 +47,7 @@ def generate_html(commits):
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>📜 提交历史</title>
-    <link rel="stylesheet" href="preview_assets/commit-history.css?v=20261230182500">
+    <link rel="stylesheet" href="preview_assets/commit-history.css?v={asset_v}">
 </head>
 <body>
 <div class="container">

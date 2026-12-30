@@ -109,6 +109,19 @@ def update_html(file_path, short_hash, timestamp):
     else:
         print(f"No changes in {file_path}")
 
+def update_nav_back(timestamp):
+    """nav-back.js 里动态加载资源的版本号（ASSET_V）也随版本自动更新"""
+    nav = Path('preview_assets/nav-back.js')
+    if not nav.exists():
+        return
+    text = nav.read_text(encoding='utf-8')
+    new_text, n = re.subn(r"(var\s+ASSET_V\s*=\s*')([^']*)(')", lambda m: m.group(1) + timestamp + m.group(3), text, count=1)
+    if n and new_text != text:
+        nav.write_text(new_text, encoding='utf-8')
+        print(f"Updated {nav} (ASSET_V)")
+    else:
+        print(f"No changes in {nav}")
+
 def main():
     with open('version.json', 'r') as f:
         data = json.load(f)
@@ -117,10 +130,13 @@ def main():
     short_hash = full_version.split('-')[1] # 短哈希
 
     for html_file in Path('.').rglob('*.html'):
-        if 'original_project' in str(html_file):
+        # original_project 是原始副本；commit-history.html 由单独的工作流生成，避免两个工作流同时修改产生冲突
+        if 'original_project' in str(html_file) or html_file.name == 'commit-history.html':
             continue
         print(f"Processing {html_file}")
         update_html(html_file, short_hash, timestamp)
+
+    update_nav_back(timestamp)
 
 if __name__ == '__main__':
     main()
