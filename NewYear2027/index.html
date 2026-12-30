@@ -68,9 +68,8 @@
       radial-gradient(ellipse 48% 26% at 24% 28%,rgba(124,148,224,.22),transparent 72%),
       radial-gradient(ellipse 44% 22% at 76% 20%,rgba(226,160,146,.16),transparent 72%),
       radial-gradient(ellipse 52% 24% at 52% 46%,rgba(216,164,106,.12),transparent 74%);
-    filter:blur(22px);
-    animation:auroraDrift 18s ease-in-out infinite alternate;
-    transition:opacity 2s ease,filter 2s ease;
+    animation:auroraDrift 24s ease-in-out infinite alternate;
+    transition:opacity 2s ease;
   }
   body.dawn .aurora{
     opacity:.85;
@@ -78,8 +77,8 @@
       radial-gradient(ellipse 54% 30% at 26% 24%,rgba(255,196,150,.34),transparent 72%),
       radial-gradient(ellipse 50% 26% at 76% 18%,rgba(255,228,176,.3),transparent 72%),
       radial-gradient(ellipse 58% 28% at 50% 42%,rgba(244,168,132,.22),transparent 74%);
-    filter:blur(16px);
   }
+  body.lighting .aurora,body.lighting .motes i{animation-play-state:paused}
   @keyframes auroraDrift{
     0%{transform:translate3d(-3%,-2%,0) scale(1) rotate(-2deg)}
     50%{transform:translate3d(2%,3%,0) scale(1.08) rotate(2deg)}
@@ -760,7 +759,7 @@
         <button class="mini-btn" id="wishBtn" type="button">✦ 放一盏心愿灯</button>
         <div class="wish-saved" id="wishSaved"></div>
       </div>
-      <button class="step-skip" id="skipWish" type="button">先不写，直接去尾声 →</button>
+      <button class="step-skip" id="skipWish" type="button">先不写，直接去看灯海 →</button>
     </div>
   </section>
   </div>
@@ -839,8 +838,8 @@
 </div>
 <div class="test-badge" id="testBadge" title="点击恢复时间锁">测试模式 · 点击恢复锁定</div>
 
-<script src="../preview_assets/firework-text.js?v=20261230152033"></script>
-<script src="../preview_assets/light-up.js?v=20261230152033"></script>
+<script src="../preview_assets/firework-text.js?v=20261230235000"></script>
+<script src="../preview_assets/light-up.js?v=20261230235000"></script>
 <script>
 (function(){
   'use strict';
@@ -864,6 +863,7 @@
   function goStep(n){
     n=Math.max(0,Math.min(steps.length-1,n));
     if(n===curStep) return;
+    if(window.LightUp && window.LightUp.isPlaying && window.LightUp.isPlaying()){ try{ window.LightUp.stop(); }catch(err){} }
     clearStepTimer();
     clearLampTimer();
     clearAutoShow();
@@ -999,6 +999,7 @@
   }
   var time=0;
   function loop(){
+    if(document.body.classList.contains('lighting')){ requestAnimationFrame(loop); return; }
     ctx.clearRect(0,0,W,H);
     time++;
     for(var i=0;i<stars.length;i++){
@@ -1282,8 +1283,8 @@
     }
     /* 统一开灯：光波荡开、光球靠近放大，再升上天空；落成星、彻底飞稳之后再进入下一幕 */
     if(window.LightUp && !skipLight){
-      var dawnTimer=setTimeout(function(){ document.body.classList.add('dawn'); },1250);
-      window.LightUp.play({ grand:true, onLanded:function(){ clearTimeout(dawnTimer); burstAll(); }, onDone:function(){ if(onDone){ try{ onDone(); }catch(err){} } } });
+      /* 灯落进天空的那一刻天色渐亮并绽放礼花（避免天亮过渡与光球动画同时抢性能） */
+      window.LightUp.play({ grand:true, onLanded:function(){ burstAll(); }, onDone:function(){ if(onDone){ try{ onDone(); }catch(err){} } } });
     }else{
       burstAll();
       if(onDone){ try{ onDone(); }catch(err){} }
@@ -1354,19 +1355,37 @@
     var txt=(wishInput.value||'').trim();
     if(!txt){ wishInput.focus(); toastWish('先写一句再点灯吧 ✦'); return; }
     try{ localStorage.setItem('ny2027_wish',txt); }catch(err){}
-    wishSaved.textContent='✦ 已收好你写下的那句：'+txt;
+    wishSaved.textContent='✦ 已收好你写下的那句：'+txt+' · 正在放入灯海…';
     wishInput.value='';
-    var lantern=document.createElement('div');
-    lantern.className='wish-lantern';
-    document.body.appendChild(lantern);
-    void lantern.offsetWidth; lantern.classList.add('go');
-    setTimeout(function(){ lantern.remove(); },4400);
-    var x=W*(0.35+Math.random()*0.3), y=H*0.28;
-    if(reduce) launchFirework(x,y);
-    else rockets.push({x:x,y:H*0.88,vy:-8.4,target:y,trail:[]});
     addWishToField({text:txt,name:'丁杨'});
-    toastWish('心愿灯已升空 ✦');
-    setStepTimer(function(){ if(curStep===5) goStep(6); },8000);
+    function afterWish(){
+      /* 等心愿灯完全飞上天空，再进入万家灯火 */
+      setStepTimer(function(){ if(curStep===5) goStep(6); },3200);
+    }
+    if(window.LightUp){
+      /* 心愿灯：光球先靠近屏幕放大，再逐渐远离升上天空 */
+      window.LightUp.play({
+        mode:'wish', grand:true,
+        onLanded:function(){
+          var x=W*(0.35+Math.random()*0.3), y=H*0.28;
+          if(reduce) launchFirework(x,y);
+          else rockets.push({x:x,y:H*0.88,vy:-8.4,target:y,trail:[]});
+          setTimeout(function(){
+            var x2=W*(0.25+Math.random()*0.5), y2=H*0.24;
+            if(reduce) launchFirework(x2,y2);
+            else rockets.push({x:x2,y:H*0.88,vy:-8.0,target:y2,trail:[]});
+          },280);
+          toastWish('心愿灯已升空 ✦');
+        },
+        onDone:afterWish
+      });
+    }else{
+      var x=W*(0.35+Math.random()*0.3), y=H*0.28;
+      if(reduce) launchFirework(x,y);
+      else rockets.push({x:x,y:H*0.88,vy:-8.4,target:y,trail:[]});
+      toastWish('心愿灯已升空 ✦');
+      setTimeout(afterWish,4200);
+    }
   });
   function toastWish(msg){
     var w=document.getElementById('whisper');
@@ -1601,6 +1620,6 @@
   });
 })();
 </script>
-    <script src="../preview_assets/nav-back.js?v=20261230152033" defer></script>
+    <script src="../preview_assets/nav-back.js?v=20261230235000" defer></script>
 </body>
 </html>
