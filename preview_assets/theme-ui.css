@@ -22,18 +22,18 @@ html[data-theme="light"]{
 
 .tu-wrap{position:fixed;right:16px;bottom:16px;z-index:95;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
 .tu-fab{
-  width:46px;height:46px;border-radius:50%;border:1px solid var(--tu-panel-border);
+  width:46px;height:46px;border-radius:50%;border:0 !important;outline:none;
   background:var(--tu-panel-bg);color:var(--tu-accent);font-size:19px;cursor:pointer;
   display:grid;place-items:center;box-shadow:var(--tu-shadow);backdrop-filter:blur(12px);
   transition:transform .25s ease,box-shadow .25s ease,color .25s ease;
-  margin-left:auto;
+  margin-left:auto;appearance:none;-webkit-appearance:none;
 }
 .tu-fab:hover{transform:translateY(-2px) rotate(18deg)}
 .tu-fab.on{color:var(--tu-accent-2)}
 .tu-panel{
   position:absolute;right:0;bottom:58px;width:244px;padding:16px;border-radius:18px;
   background:var(--tu-panel-bg);color:var(--tu-panel-fg);
-  border:1px solid var(--tu-panel-border);box-shadow:var(--tu-shadow);
+  border:0;box-shadow:var(--tu-shadow);
   backdrop-filter:blur(16px);display:none;animation:tuIn .22s ease;
 }
 .tu-panel.show{display:block}
@@ -49,7 +49,7 @@ html[data-theme="light"]{
 html[data-theme="light"] .tu-seg button{opacity:.86}
 .tu-seg button.on{opacity:1;background:var(--tu-item-active);color:var(--tu-accent);font-weight:600}
 .tu-switch{
-  width:44px;height:25px;border-radius:999px;border:1px solid var(--tu-panel-border);
+  width:44px;height:25px;border-radius:999px;border:0;
   background:var(--tu-item-bg);cursor:pointer;position:relative;padding:0;transition:.25s;flex:none;
 }
 .tu-switch i{

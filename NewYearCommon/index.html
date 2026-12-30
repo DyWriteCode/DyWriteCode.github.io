@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#0c1424" />
 <title>2027 · 新年快乐｜给每一个认真生活的人</title>
-<link href="../preview_assets/theme-ui.css?v=20261230101931" rel="stylesheet" />
+<link href="../preview_assets/theme-ui.css?v=20261230182500" rel="stylesheet" />
 <style>
   :root{
     --w:#d8a46a;--w2:#b5654b;
@@ -58,11 +58,53 @@
   #sky{width:100%;height:100%;opacity:.95}
   html[data-theme="light"] #sky{opacity:.18}
 
-  .wrap{
-    position:relative;z-index:1;max-width:720px;margin:0 auto;
-    padding:clamp(54px,9vh,96px) clamp(18px,5vw,32px) 110px;
+  /* ---------- 固定分幕舞台：一屏一幕，不能自由翻页，完成当前幕自动滑入下一幕 ---------- */
+  html,body{height:100%;overflow:hidden}
+  .stage{position:fixed;inset:0;z-index:1;overflow:hidden}
+  .step{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    padding:calc(64px + env(safe-area-inset-top)) 0 calc(74px + env(safe-area-inset-bottom));
+    overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+    opacity:0;pointer-events:none;transform:translateY(100%);
+    transition:transform .86s cubic-bezier(.65,0,.25,1),opacity .5s ease;
+    will-change:transform;
+  }
+  .step.active{opacity:1;pointer-events:auto;transform:none;z-index:2}
+  .step.before{transform:translateY(-100%);opacity:0}
+  .step.after{transform:translateY(100%);opacity:0}
+  .pane{
+    width:100%;max-width:720px;margin:auto;padding:0 clamp(18px,5vw,32px);
     display:flex;flex-direction:column;align-items:center;text-align:center;
   }
+  .flow-dots{
+    position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+    z-index:93;display:flex;gap:6px;align-items:center;padding:7px 12px;border-radius:999px;
+    background:rgba(18,28,46,.5);backdrop-filter:blur(10px);pointer-events:none;
+  }
+  html[data-theme="light"] .flow-dots{background:rgba(255,251,244,.7)}
+  .flow-dots span{width:5px;height:5px;border-radius:99px;background:rgba(245,237,224,.26);transition:width .35s ease,background .35s ease}
+  html[data-theme="light"] .flow-dots span{background:rgba(59,47,38,.22)}
+  .flow-dots span.on{width:18px;background:var(--w)}
+  .step-title{
+    font-family:var(--serif);font-weight:400;font-size:clamp(21px,4.4vw,30px);
+    letter-spacing:.1em;line-height:1.6;margin-top:14px;color:var(--fg);
+  }
+  .step-sub{
+    font-family:var(--serif);font-size:clamp(14px,2.6vw,16px);line-height:2;
+    color:var(--fg-soft);margin-top:14px;
+  }
+  .step-next,.step-skip{
+    margin-top:18px;padding:10px 22px;border-radius:999px;border:0;cursor:pointer;
+    font-family:var(--serif);font-size:13px;letter-spacing:.1em;
+    color:var(--w);background:rgba(216,164,106,.1);
+    transition:background .25s ease,color .25s ease,transform .25s ease;
+  }
+  .step-next:hover,.step-skip:hover{background:rgba(216,164,106,.2);transform:translateY(-2px)}
+  .step-next[hidden]{display:none}
+  .step-skip{background:transparent;color:var(--fg-dim);font-size:12px;padding:9px 14px}
+  .step-skip:hover{background:rgba(216,164,106,.08);color:var(--w)}
+  .flow-hint{margin-top:18px;font-size:11px;letter-spacing:.08em;line-height:1.8;color:var(--fg-dim)}
+  .note{margin-top:12px;font-size:11px;letter-spacing:.08em;line-height:1.7;color:var(--fg-dim)}
   .eyebrow{
     display:inline-flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.32em;color:var(--w);
     animation:rise .9s .05s both;
@@ -103,7 +145,7 @@
   }
   .blessing.fade{opacity:0;transform:translateY(6px)}
   .primary{
-    border:1px solid rgba(216,164,106,.55);border-radius:999px;cursor:pointer;
+    border:0;border-radius:999px;cursor:pointer;
     padding:12px 28px;font-size:14px;letter-spacing:.12em;font-family:var(--serif);
     color:#fff6e8;background:linear-gradient(135deg,#b5654b,#d8a46a);
     box-shadow:0 10px 30px rgba(181,101,75,.32);transition:transform .25s ease,box-shadow .25s ease;
@@ -112,13 +154,15 @@
   .primary.done{background:transparent;color:var(--w);box-shadow:none}
   .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px;animation:rise .9s .45s both}
   .ghost{
-    border:1px solid var(--line);border-radius:999px;cursor:pointer;padding:10px 20px;
-    font-size:13px;letter-spacing:.08em;color:var(--fg-soft);background:var(--card);
-    backdrop-filter:blur(10px);transition:border-color .25s,color .25s,transform .25s;
+    border:0;border-radius:999px;cursor:pointer;padding:10px 20px;
+    font-size:13px;letter-spacing:.08em;color:var(--fg-soft);background:rgba(255,255,255,.07);
+    box-shadow:0 6px 18px rgba(0,0,0,.16);
+    backdrop-filter:blur(10px);transition:color .25s,background .25s,transform .25s;
   }
-  .ghost:hover{border-color:var(--w);color:var(--w);transform:translateY(-2px)}
+  html[data-theme="light"] .ghost{background:rgba(255,255,255,.72);box-shadow:0 6px 18px rgba(110,80,50,.12)}
+  .ghost:hover{color:var(--w);background:rgba(216,164,106,.16);transform:translateY(-2px)}
   .act-label{
-    width:100%;margin-top:38px;font-size:11px;letter-spacing:.28em;color:var(--w);opacity:.85;
+    width:100%;margin-top:0;font-size:11px;letter-spacing:.28em;color:var(--w);opacity:.85;
     display:flex;align-items:center;gap:12px;justify-content:center;
   }
   .act-label::before,.act-label::after{content:'';width:26px;height:1px;background:var(--w);opacity:.45}
@@ -268,7 +312,7 @@
   .toast{
     position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(10px);
     z-index:96;padding:9px 18px;border-radius:999px;font-size:12px;letter-spacing:.06em;
-    background:var(--card);color:var(--fg);border:1px solid var(--line);
+    background:var(--card);color:var(--fg);border:0;box-shadow:0 10px 28px rgba(0,0,0,.24);
     opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;backdrop-filter:blur(10px);
   }
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -328,16 +372,18 @@
   @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
   @keyframes fade{from{opacity:0}to{opacity:1}}
   @media(max-width:540px){
-    .wrap{padding-top:56px;padding-bottom:104px}
-    .card{padding:26px 20px}
+    .step{padding:calc(60px + env(safe-area-inset-top)) 0 calc(70px + env(safe-area-inset-bottom))}
+    .pane{padding:0 18px}
+    .card{padding:24px 20px;margin-top:24px}
     .primary{padding:11px 22px;font-size:13px}
     .actions{gap:10px}
     .ghost{padding:9px 15px;font-size:12px}
     .test-badge{left:12px;bottom:58px;font-size:10px;padding:6px 9px}
     .fortune{min-height:164px;padding:18px 16px}
-    .lamp-sky{height:380px}
+    .lamp-sky{height:360px}
     .lamp-hint{font-size:11px;letter-spacing:.08em}
     .lamp-pop{width:calc(100% - 26px);bottom:38px}
+    .step-title{font-size:21px;margin-top:12px}
   }
   @media(prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
@@ -350,76 +396,111 @@
 <div class="aurora"></div>
 <canvas id="sky"></canvas>
 
-<main class="wrap">
-  <div class="eyebrow">2027 · NEW YEAR</div>
-  <h1>新年快乐</h1>
-  <p class="to-name">致 <strong id="toName">每一位认真生活的人</strong></p>
-  <div class="countdown" id="countdown" aria-label="距离 2027 年倒计时">
-    <div class="cd-item"><div class="cd-num" id="cd-d">--</div><div class="cd-label">天</div></div>
-    <div class="cd-sep">·</div>
-    <div class="cd-item"><div class="cd-num" id="cd-h">--</div><div class="cd-label">时</div></div>
-    <div class="cd-sep">·</div>
-    <div class="cd-item"><div class="cd-num" id="cd-m">--</div><div class="cd-label">分</div></div>
-    <div class="cd-sep">·</div>
-    <div class="cd-item"><div class="cd-num" id="cd-s">--</div><div class="cd-label">秒</div></div>
-  </div>
-  <div class="cd-done">✦ 2027 已经到了，愿你一切顺遂 ✦</div>
+<main class="stage" id="stage">
+  <div class="flow-dots" id="flowDots" aria-hidden="true"></div>
 
-  <section class="card">
-    <div class="quote-mark">“</div>
-    <p class="blessing" id="blessing">新的一年，愿你不必急着成为谁，只管慢慢长成自己喜欢的模样。</p>
-    <button class="primary" id="lightBtn" type="button">点亮新年的第一束光 ✦</button>
-  </section>
-
-  <div class="act-label">第一幕 · 一场烟花</div>
-  <section class="show-box">
-    <div class="star">✦ ✧ ✦</div>
-    <p>烟花升起来的时候，天空会替我把一句话写给你。<br>不问这一年过得顺不顺，只愿你此刻抬起头，<br>认真看一次属于自己的光。</p>
-    <button class="primary" id="showBtn" type="button">✦ 看一场写在夜空里的烟花</button>
-    <div class="note">约 14 秒 · 可重播 · 建议全屏观看</div>
-  </section>
-
-  <div class="act-label">第二幕 · 抽一支签</div>
-  <div class="actions">
-    <button class="ghost" id="drawBtn" type="button">抽一张 2027 新年签</button>
-    <button class="ghost" id="nextBtn" type="button">换一句祝福</button>
-  </div>
-  <section class="fortune" id="fortune">
-    <div class="fortune__placeholder" id="fortuneHint">签文会出现在这里 · 抽一支吧 ✦</div>
-    <div id="fortuneBody" hidden>
-      <div class="fortune__tag">YOUR 2027 FORTUNE</div>
-      <div class="fortune__name" id="fortuneName"></div>
-      <div class="fortune__text" id="fortuneText"></div>
+  <section class="step active" data-step="0" aria-label="序 · 新年快乐">
+    <div class="pane">
+      <div class="eyebrow">2027 · NEW YEAR</div>
+      <h1>新年快乐</h1>
+      <p class="to-name">致 <strong id="toName">每一位认真生活的人</strong></p>
+      <div class="countdown" id="countdown" aria-label="距离 2027 年倒计时">
+        <div class="cd-item"><div class="cd-num" id="cd-d">--</div><div class="cd-label">天</div></div>
+        <div class="cd-sep">·</div>
+        <div class="cd-item"><div class="cd-num" id="cd-h">--</div><div class="cd-label">时</div></div>
+        <div class="cd-sep">·</div>
+        <div class="cd-item"><div class="cd-num" id="cd-m">--</div><div class="cd-label">分</div></div>
+        <div class="cd-sep">·</div>
+        <div class="cd-item"><div class="cd-num" id="cd-s">--</div><div class="cd-label">秒</div></div>
+      </div>
+      <div class="cd-done">✦ 2027 已经到了，愿你一切顺遂 ✦</div>
+      <section class="card">
+        <div class="quote-mark">“</div>
+        <p class="blessing" id="blessing">新的一年，愿你不必急着成为谁，只管慢慢长成自己喜欢的模样。</p>
+        <button class="primary" id="lightBtn" type="button">点亮新年的第一束光 ✦</button>
+      </section>
+      <p class="flow-hint">灯亮之后，会一幕一幕带你往下走</p>
     </div>
   </section>
 
-  <div class="act-label">第三幕 · 留一盏灯</div>
-  <section class="wish-box">
-    <p>把一句想对 2027 说的话放进灯里，看它慢慢升上去。</p>
-    <input id="wishInput" type="text" maxlength="48" placeholder="例如：希望今年也能好好照顾自己" autocomplete="off" />
-    <button class="primary" id="wishBtn" type="button">✦ 放一盏心愿灯</button>
-    <div class="wish-saved" id="wishSaved"></div>
-  </section>
-
-  <div class="act-label">第四幕 · 万家灯火</div>
-  <section class="lamp-sky" id="lampSky" aria-label="万家灯火 · 点击心愿灯查看心愿">
-    <div class="lamp-hint">✦ 点一盏灯，看看里面藏着的心愿 ✦</div>
-    <div class="lamp-field" id="lampField"></div>
-    <div class="lamp-note">此刻已有 <span id="lampCount">--</span> 盏心愿灯在夜空里</div>
-    <div class="lamp-pop" id="lampPop" role="dialog" aria-live="polite" aria-label="心愿灯内容">
-      <button class="lamp-pop__close" id="lampPopClose" type="button" aria-label="关闭">×</button>
-      <div class="lamp-pop__text" id="lampPopText"></div>
-      <div class="lamp-pop__name" id="lampPopName"></div>
+  <section class="step" data-step="1" aria-label="第一幕 · 一场烟花">
+    <div class="pane">
+      <div class="act-label">第一幕 · 一场烟花</div>
+      <h2 class="step-title">这一场烟花，写给此刻的你</h2>
+      <section class="show-box">
+        <div class="star">✦ ✧ ✦</div>
+        <p>烟花升起来的时候，天空会替我把一句话写给你。<br>不问这一年过得顺不顺，只愿你此刻抬起头，<br>认真看一次属于自己的光。</p>
+        <button class="primary" id="showBtn" type="button">✦ 再看一遍</button>
+        <div class="note">演完会自动进入下一幕 · 也可点右上角跳过</div>
+      </section>
     </div>
   </section>
 
-  <div class="act-label">尾声 · 把祝福递出去</div>
-  <div class="actions" style="margin-top:20px">
-    <button class="ghost" id="againBtn" type="button">再看一场烟花 ✦</button>
-    <button class="ghost" id="copyBtn" type="button">复制这份祝福的链接</button>
-  </div>
+  <section class="step" data-step="2" aria-label="第二幕 · 抽一支签">
+    <div class="pane">
+      <div class="act-label">第二幕 · 抽一支签</div>
+      <h2 class="step-title">新的一年，先替自己抽一句好话</h2>
+      <div class="actions">
+        <button class="ghost" id="drawBtn" type="button">抽一张 2027 新年签</button>
+        <button class="ghost" id="nextBtn" type="button">换一句祝福</button>
+      </div>
+      <section class="fortune" id="fortune">
+        <div class="fortune__placeholder" id="fortuneHint">签文会出现在这里 · 抽一支吧 ✦</div>
+        <div id="fortuneBody" hidden>
+          <div class="fortune__tag">YOUR 2027 FORTUNE</div>
+          <div class="fortune__name" id="fortuneName"></div>
+          <div class="fortune__text" id="fortuneText"></div>
+        </div>
+      </section>
+      <button class="step-next" id="next2" type="button" hidden>继续 · 留一盏灯 →</button>
+    </div>
+  </section>
 
-  <p class="foot">—— <strong id="fromName">一位朋友</strong> ——</p>
+  <section class="step" data-step="3" aria-label="第三幕 · 留一盏灯">
+    <div class="pane">
+      <div class="act-label">第三幕 · 留一盏灯</div>
+      <h2 class="step-title">写一句给 2027 的话</h2>
+      <section class="wish-box">
+        <p>把一句想对 2027 说的话放进灯里，看它慢慢升上去。</p>
+        <input id="wishInput" type="text" maxlength="48" placeholder="例如：希望今年也能好好照顾自己" autocomplete="off" />
+        <button class="primary" id="wishBtn" type="button">✦ 放一盏心愿灯</button>
+        <div class="wish-saved" id="wishSaved"></div>
+        <button class="step-skip" id="skipWish" type="button">先不写，直接去看灯海 →</button>
+      </section>
+    </div>
+  </section>
+
+  <section class="step" data-step="4" aria-label="第四幕 · 万家灯火">
+    <div class="pane">
+      <div class="act-label">第四幕 · 万家灯火</div>
+      <h2 class="step-title">去看看别人留下的心愿</h2>
+      <section class="lamp-sky" id="lampSky" aria-label="万家灯火 · 点击心愿灯查看心愿">
+        <div class="lamp-hint">✦ 点一盏灯，看看里面藏着的心愿 ✦</div>
+        <div class="lamp-field" id="lampField"></div>
+        <div class="lamp-note">此刻已有 <span id="lampCount">--</span> 盏心愿灯在夜空里</div>
+        <div class="lamp-pop" id="lampPop" role="dialog" aria-live="polite" aria-label="心愿灯内容">
+          <button class="lamp-pop__close" id="lampPopClose" type="button" aria-label="关闭">×</button>
+          <div class="lamp-pop__text" id="lampPopText"></div>
+          <div class="lamp-pop__name" id="lampPopName"></div>
+        </div>
+      </section>
+      <button class="step-next" id="next4" type="button">看过了，去尾声 →</button>
+      <p class="flow-hint">点一盏灯就能看到里面的心愿 · 稍等片刻会自动进入尾声</p>
+    </div>
+  </section>
+
+  <section class="step" data-step="5" aria-label="尾声 · 把祝福递出去">
+    <div class="pane">
+      <div class="act-label">尾声 · 把祝福递出去</div>
+      <h2 class="step-title">愿你把今晚的光带走</h2>
+      <p class="step-sub">这一页的烟花会记得你来过。<br>把链接递给下一个人，让灯海再多一盏灯。</p>
+      <div class="actions">
+        <button class="ghost" id="againBtn" type="button">再看一场烟花 ✦</button>
+        <button class="ghost" id="copyBtn" type="button">复制这份祝福的链接</button>
+      </div>
+      <p class="foot">—— <strong id="fromName">一位朋友</strong> ——</p>
+    </div>
+  </section>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -462,11 +543,11 @@
 </div>
 <div class="test-badge" id="testBadge" title="点击恢复时间锁">测试模式 · 点击恢复锁定</div>
 
-<script src="../preview_assets/theme-ui.js?v=20261230101931"></script>
-<script src="../preview_assets/nav-back.js?v=20261230101931"></script>
-<script src="../preview_assets/firework-text.js?v=20261230101931"></script>
-<script src="../preview_assets/crypto-js.min.js?v=20261230101931"></script>
-<script src="wish-cipher.js?v=20261230101931"></script>
+<script src="../preview_assets/theme-ui.js?v=20261230182500"></script>
+<script src="../preview_assets/nav-back.js?v=20261230182500"></script>
+<script src="../preview_assets/firework-text.js?v=20261230182500"></script>
+<script src="../preview_assets/crypto-js.min.js?v=20261230182500"></script>
+<script src="wish-cipher.js?v=20261230182500"></script>
 <script>
 (function(){
   'use strict';
@@ -522,7 +603,7 @@
       lateShown=true;
       setTimeout(showLate,550);
     }else{
-      celebrate(); setTimeout(playShow,900);
+      celebrate(); goStep(1);
     }
   }
   function exitTestMode(){
@@ -586,7 +667,8 @@
   }
   $('lateClose').addEventListener('click',function(){
     lateMask.classList.remove('show');
-    celebrate(); setTimeout(playShow,850);
+    celebrate();
+    if(curStep===0) goStep(1); else playShow(true);
   });
   var autoShowed=false;
   try{ autoShowed=localStorage.getItem('nycommon_showed')==='1'; }catch(err){}
@@ -597,7 +679,10 @@
         unlocked=true; markArrived(); hideLock();
         if(!showLateBlessing()){
           celebrate();
-          if(!autoShowed){ autoShowed=true; try{localStorage.setItem('nycommon_showed','1');}catch(err){} setTimeout(playShow,1100); }
+          if(!autoShowed){
+            autoShowed=true; try{localStorage.setItem('nycommon_showed','1');}catch(err){}
+            if(curStep===0){ setTimeout(function(){ if(curStep===0) goStep(1); },1100); }
+          }
         }
       }
       return;
@@ -698,14 +783,32 @@
   }
   resize();window.addEventListener('resize',resize);loop();
 
-  function playShow(){
-    if(!window.FireworkShow){ celebrate(); return; }
+  function playShow(autoAdvance){
+    if(!window.FireworkShow){
+      celebrate();
+      if(autoAdvance) setStepTimer(function(){ if(curStep===1) goStep(2); },900);
+      return;
+    }
     var lines=to?[to,'新年快乐']:['给每一个你','新年快乐'];
+    var advanced=false;
+    function advanceNext(){
+      if(!autoAdvance||advanced) return;
+      advanced=true;
+      setStepTimer(function(){ if(curStep===1) goStep(2); },320);
+    }
     window.FireworkShow.show({
       lines:lines,
       title:'✦ 这一场烟花，送给此刻的你 ✦',
       caption:to?(to+' · 新年快乐'):'新年快乐 · 愿岁岁平安',
-      onEnd:function(){},onClose:function(){}
+      onEnd:function(){
+        if(!autoAdvance) return;
+        /* 演完停留片刻，自动收幕、滑入下一幕 */
+        setTimeout(function(){
+          try{ if(window.FireworkShow && window.FireworkShow.stop) window.FireworkShow.stop(); }catch(e){}
+          advanceNext();
+        },520);
+      },
+      onClose:function(){ advanceNext(); }
     });
   }
   function celebrate(){
@@ -721,13 +824,16 @@
     if(!lit){
       lit=true;this.textContent='再看一场烟花 ✦';this.classList.add('done');
       if(!document.body.classList.contains('arrived')){ unlocked=true; markArrived(); hideLock(); }
-      celebrate(); setTimeout(playShow,650); toast('新的一年，愿你心里有光 ✦');
-    }else{
-      playShow();
+      celebrate(); toast('新的一年，愿你心里有光 ✦');
     }
+    goStep(1);
   });
-  $('showBtn').addEventListener('click',playShow);
-  $('againBtn').addEventListener('click',playShow);
+  $('showBtn').addEventListener('click',function(){ playShow(curStep===1); });
+  $('againBtn').addEventListener('click',function(){ playShow(false); });
+  $('next2').addEventListener('click',function(){ goStep(3); });
+  $('skipWish').addEventListener('click',function(){ goStep(4); });
+  $('next4').addEventListener('click',function(){ goStep(5); });
+  $('wishInput').addEventListener('keydown',function(e){ if(e.key==='Enter') $('wishBtn').click(); });
   $('nextBtn').addEventListener('click',function(){
     bIdx=(bIdx+1)%blessings.length;setBlessing(bIdx);
     if(!reduce) burst(W*.5,H*.4,26);
@@ -744,7 +850,9 @@
     $('fortuneText').textContent=f.text;
     $('fortuneHint').hidden=true;
     $('fortuneBody').hidden=false;
+    $('next2').hidden=false;
     if(!reduce) burst(W*.5,H*.45,34);
+    setStepTimer(function(){ if(curStep===2) goStep(3); },5200);
   });
   /* ---------- 心愿池：系统预置 + NewYearCommon/wishes.json 里收录的心愿 ---------- */
   var SEED_WISHES=[
@@ -830,15 +938,56 @@
   function openLampWish(lamp){
     var w=lamp.__wish;
     if(!w) return;
+    clearLampTimer(); lampOpened=true;
     $('lampPopText').textContent='“'+w.text+'”';
     $('lampPopName').textContent='—— '+w.name;
     if(openLamp&&openLamp!==lamp) openLamp.classList.remove('is-open');
     openLamp=lamp; lamp.classList.add('is-open');
     lampPop.classList.remove('show'); void lampPop.offsetWidth; lampPop.classList.add('show');
   }
-  function closeLampPop(){
+  function closeLampPop(silent){
     lampPop.classList.remove('show');
     if(openLamp){ openLamp.classList.remove('is-open'); openLamp=null; }
+    if(!silent&&curStep===4&&lampOpened){
+      lampOpened=false;
+      setLampTimer(function(){ if(curStep===4) goStep(5); },3600);
+    }
+  }
+
+  /* ---------- 固定流程：一屏一幕，不能自由翻页；完成当前幕自动滑入下一幕 ---------- */
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  var dotsWrap=$('flowDots'), curStep=-1, stepTimer=null, lampTimer=null, lampOpened=false;
+  if(dotsWrap){ steps.forEach(function(){ dotsWrap.appendChild(document.createElement('span')); }); }
+  function clearStepTimer(){ if(stepTimer){ clearTimeout(stepTimer); stepTimer=null; } }
+  function clearLampTimer(){ if(lampTimer){ clearTimeout(lampTimer); lampTimer=null; } }
+  function setStepTimer(fn,ms){ clearStepTimer(); stepTimer=setTimeout(function(){ stepTimer=null; fn(); },ms); }
+  function setLampTimer(fn,ms){ clearLampTimer(); lampTimer=setTimeout(function(){ lampTimer=null; fn(); },ms); }
+  function updateDots(){
+    if(!dotsWrap) return;
+    var ds=dotsWrap.children;
+    for(var i=0;i<ds.length;i++) ds[i].className=(i===curStep?'on':'');
+  }
+  function goStep(n){
+    n=Math.max(0,Math.min(steps.length-1,n));
+    if(n===curStep) return;
+    clearStepTimer(); clearLampTimer();
+    if(curStep===4) closeLampPop(true);
+    curStep=n;
+    steps.forEach(function(s,i){
+      s.classList.toggle('active',i===n);
+      s.classList.toggle('before',i<n);
+      s.classList.toggle('after',i>n);
+      s.setAttribute('aria-hidden',i===n?'false':'true');
+      if(i===n) s.scrollTop=0;
+    });
+    document.body.setAttribute('data-step',String(n));
+    updateDots();
+    if(n===1){
+      setStepTimer(function(){ if(curStep===1) playShow(true); },680);
+    }else if(n===4){
+      lampOpened=false;
+      setLampTimer(function(){ if(curStep===4) goStep(5); },16000);
+    }
   }
   if($('lampPopClose')) $('lampPopClose').addEventListener('click',function(e){ e.stopPropagation(); closeLampPop(); });
   if(lampSky) lampSky.addEventListener('click',function(e){
@@ -871,7 +1020,7 @@
     if(cryptoPromise) return cryptoPromise;
     cryptoPromise=new Promise(function(resolve,reject){
       var s=document.createElement('script');
-      s.src='https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js?v=20261230101931';
+      s.src='https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js?v=20261230182500';
       s.onload=function(){ if(window.CryptoJS&&window.CryptoJS.AES) resolve(); else reject(new Error('crypto')); };
       s.onerror=function(){ cryptoPromise=null; reject(new Error('crypto network')); };
       document.head.appendChild(s);
@@ -960,6 +1109,7 @@
     toast('心愿灯已升空 ✦');
     var entry={text:txt,name:displayFrom,time:new Date().toISOString()};
     addWishToField({text:txt,name:displayFrom});
+    setStepTimer(function(){ if(curStep===3) goStep(4); },2200);
     saveWishToRepo(entry).then(function(ok){
       if(ok){
         $('wishSaved').textContent='✦ 已收好你写下的那句：'+txt+' · 已放进第四幕的灯海';
@@ -995,9 +1145,10 @@
   });
 
   /* 所有变量与函数就绪后再启动时间检查，确保年后真实打开也能正常演出 */
+  goStep(0);
   tick(); setInterval(tick,1000);
   if(forceLate) showLateBlessing();
-  else if(forceAfter && testMode){ unlocked=true; markArrived(); hideLock(); celebrate(); setTimeout(playShow,900); }
+  else if(forceAfter && testMode){ unlocked=true; markArrived(); hideLock(); celebrate(); goStep(1); }
 })();
 </script>
 </body>

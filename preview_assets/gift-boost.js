@@ -40,7 +40,7 @@
   var st = document.createElement('style');
   st.textContent = [
     '.gb-fab{position:fixed;left:16px;bottom:64px;z-index:94;display:inline-flex;align-items:center;gap:6px;',
-    'padding:9px 14px;border-radius:999px;cursor:pointer;font-size:12px;letter-spacing:.04em;line-height:1;border:0;',
+    'padding:9px 14px;border-radius:999px;cursor:pointer;font-size:12px;letter-spacing:.04em;line-height:1;border:0 !important;outline:none;',
     'font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;',
     'background:var(--nb-bg,rgba(18,28,46,.82));color:var(--nb-fg,#f2ece2);',
     'box-shadow:var(--nb-shadow,0 10px 30px rgba(0,0,0,.28));backdrop-filter:blur(12px);',
