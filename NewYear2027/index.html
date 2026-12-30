@@ -287,6 +287,29 @@
     border:1px solid rgba(216,164,106,.32);color:var(--warm);
   }
   .lock-mask.show .lock-icon{animation:shake .55s ease}
+  .lock-icon{user-select:none;-webkit-user-select:none}
+  .test-gate{display:none;margin-top:18px;padding-top:16px;border-top:1px solid rgba(216,164,106,.18)}
+  .test-gate.show{display:block}
+  .test-gate input{
+    width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;
+    border:1px solid rgba(216,164,106,.3);background:rgba(9,15,28,.7);
+    color:#f6efe3;font-size:13px;outline:none;text-align:center;letter-spacing:.06em;
+  }
+  .test-gate input:focus{border-color:var(--warm)}
+  .test-gate button{
+    margin-top:10px;width:100%;padding:9px;border-radius:10px;cursor:pointer;
+    border:1px solid rgba(216,164,106,.35);background:rgba(216,164,106,.14);
+    color:var(--warm);font-size:12px;letter-spacing:.12em;
+  }
+  .test-msg{font-size:11px;color:#e6a89a;min-height:16px;margin-top:6px}
+  .test-badge{
+    display:none;position:fixed;right:12px;bottom:12px;z-index:80;
+    padding:7px 11px;border-radius:999px;cursor:pointer;user-select:none;
+    background:rgba(16,24,40,.82);border:1px solid rgba(216,164,106,.35);
+    color:var(--warm);font-size:11px;letter-spacing:.05em;
+    box-shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+  .test-badge.show{display:block}
   .lock-card h3{font-family:var(--serif);font-size:21px;font-weight:400;letter-spacing:.14em;color:#f6efe3;margin-bottom:14px}
   .lock-card p{font-family:var(--serif);font-size:14px;line-height:2;color:rgba(233,228,220,.78)}
   .lock-card p strong{color:var(--warm);font-weight:500}
@@ -437,7 +460,7 @@
 
 <div class="lock-mask" id="lockMask" role="dialog" aria-modal="true" aria-label="礼物尚未解锁">
   <div class="lock-card">
-    <div class="lock-icon">
+    <div class="lock-icon" id="lockIcon">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="4" y="11" width="16" height="10" rx="2"></rect>
         <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
@@ -448,8 +471,14 @@
     <p>这份礼物要等到 <strong>2027 年 1 月 1 日 0:00</strong><br>才能打开，先收好这份期待吧 ✦</p>
     <div class="lock-clock" id="lockClock">还有 -- 天 -- 时 -- 分 -- 秒</div>
     <button class="lock-close" id="lockClose" type="button">知道了</button>
+    <div class="test-gate" id="testGate">
+      <input type="password" id="testPwd" placeholder="测试口令" autocomplete="off" />
+      <button type="button" id="testOk">进入预览</button>
+      <div class="test-msg" id="testMsg"></div>
+    </div>
   </div>
 </div>
+<div class="test-badge" id="testBadge" title="点击恢复时间锁">测试模式 · 点击恢复锁定</div>
 
 <script>
 (function(){
@@ -548,7 +577,55 @@
   var target = new Date(2027,0,1,0,0,0).getTime();
   var lockMask = document.getElementById('lockMask');
   var lockClock = document.getElementById('lockClock');
-  var unlocked = Date.now() >= target;
+  var testBadge = document.getElementById('testBadge');
+  var testGate = document.getElementById('testGate');
+  var testPwd = document.getElementById('testPwd');
+  var testMsg = document.getElementById('testMsg');
+  var testOk = document.getElementById('testOk');
+
+  /* 仅用于提前预览的隐藏开关；默认完全锁定，不影响正常访问 */
+  var TEST_SIG = 'np4vqt';
+  function testDigest(s){
+    var h=2166136261;
+    for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619)>>>0; }
+    return h.toString(36);
+  }
+  function validTestKey(v){
+    if(!v) return false;
+    var s=String(v).trim();
+    return s===TEST_SIG || testDigest(s)===TEST_SIG;
+  }
+  function isTestMode(){
+    try{
+      var q=new URLSearchParams(location.search);
+      if(validTestKey(q.get('preview')) || validTestKey(q.get('test'))) return true;
+      return validTestKey(localStorage.getItem('ny2027_preview'));
+    }catch(err){ return false; }
+  }
+  var testMode = isTestMode();
+  function showBadge(){ if(testMode) testBadge.classList.add('show'); }
+  function enterTestMode(){
+    testMode = true; unlocked = true;
+    document.body.classList.remove('locked');
+    hideLock();
+    try{ localStorage.setItem('ny2027_preview', TEST_SIG); }catch(err){}
+    showBadge();
+  }
+  function exitTestMode(){
+    try{ localStorage.removeItem('ny2027_preview'); }catch(err){}
+    var u=new URL(location.href);
+    u.searchParams.delete('preview'); u.searchParams.delete('test');
+    location.replace(u.toString());
+  }
+  testBadge.addEventListener('click', function(e){ e.stopPropagation(); exitTestMode(); });
+  var tapCount=0, tapTimer=null;
+  testOk.addEventListener('click', function(){
+    if(validTestKey(testPwd.value)){ enterTestMode(); }
+    else { testMsg.textContent='口令不对'; testPwd.value=''; testPwd.focus(); }
+  });
+  testPwd.addEventListener('keydown', function(e){ if(e.key==='Enter') testOk.click(); });
+
+  var unlocked = Date.now() >= target || testMode;
   function pad(n){return n<10?'0'+n:''+n}
   function updateLockClock(diff){
     var d=Math.floor(diff/86400000);
@@ -564,10 +641,17 @@
   }
   function hideLock(){ lockMask.classList.remove('show'); }
   if(!unlocked) document.body.classList.add('locked');
+  showBadge();
 
   // 未到新年：点击任何按钮都弹出锁蒙版
   document.addEventListener('click', function(e){
     if(unlocked) return;
+    if(e.target.closest('#lockIcon')){
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer=setTimeout(function(){tapCount=0}, 2500);
+      if(tapCount>=5){ tapCount=0; testGate.classList.add('show'); testPwd.focus(); }
+    }
     if(e.target.closest('#lockMask')) return;
     e.preventDefault(); e.stopPropagation();
     showLock();
