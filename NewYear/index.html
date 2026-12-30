@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#101b2e" />
+<title>新年礼物 · New Year Gifts</title>
+<style>
+  :root{
+    --warm:#d8a46a;
+    --paper:#faf5ec;
+    --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",Georgia,"SimSun",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    min-height:100svh;background:#0c1424;color:#e9e4dc;font-family:var(--sans);
+    line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  }
+  .bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 105%,rgba(232,164,104,.24),transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 10%,rgba(120,148,214,.14),transparent 72%),
+      linear-gradient(180deg,#0a1120 0%,#131f36 55%,#1e263b 100%);
+  }
+  .stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.85;
+    background-image:
+      radial-gradient(1px 1px at 12% 18%,#fff6e4,transparent),
+      radial-gradient(1px 1px at 28% 42%,#fff6e4,transparent),
+      radial-gradient(1.5px 1.5px at 44% 12%,#ffe3b3,transparent),
+      radial-gradient(1px 1px at 62% 28%,#fff6e4,transparent),
+      radial-gradient(1px 1px at 78% 15%,#fff6e4,transparent),
+      radial-gradient(1.5px 1.5px at 88% 38%,#ffe3b3,transparent),
+      radial-gradient(1px 1px at 18% 66%,#fff6e4,transparent),
+      radial-gradient(1px 1px at 72% 62%,#fff6e4,transparent);
+    animation:twinkle 5s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{from{opacity:.45}to{opacity:.95}}
+  .wrap{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:clamp(24px,5vw,48px) clamp(18px,4vw,36px) 70px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:clamp(44px,8vw,78px)}
+  .back{font-size:12px;letter-spacing:.16em;color:rgba(233,228,220,.62);text-decoration:none;transition:color .25s}
+  .back:hover{color:var(--warm)}
+  .tag{font-size:11px;letter-spacing:.28em;color:var(--warm)}
+  header{text-align:center;margin-bottom:clamp(40px,7vw,64px);animation:rise .9s .1s both}
+  header h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,6.4vw,52px);letter-spacing:.1em;color:#f6efe3}
+  header .en{font-size:11px;letter-spacing:.34em;color:var(--warm);margin-top:12px}
+  header p{font-family:var(--serif);font-size:14px;color:rgba(233,228,220,.66);margin-top:20px;letter-spacing:.06em}
+  .divider{width:56px;height:1px;margin:26px auto 0;background:linear-gradient(90deg,transparent,var(--warm),transparent);opacity:.7}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:24px}
+  .gift{
+    position:relative;display:block;border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;
+    min-height:380px;background:#1b2942;border:1px solid rgba(216,164,106,.24);
+    box-shadow:0 20px 50px rgba(0,0,0,.35);transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+    animation:rise .9s .25s both;
+  }
+  .gift:hover{transform:translateY(-6px);border-color:rgba(216,164,106,.65);box-shadow:0 28px 66px rgba(0,0,0,.5)}
+  .gift__cover{position:absolute;inset:0;background-size:cover;background-position:center;
+    filter:brightness(.72) saturate(1.1);transition:transform .6s ease,filter .4s ease}
+  .gift:hover .gift__cover{transform:scale(1.07);filter:brightness(.55) saturate(1.15)}
+  .gift__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,26,.15) 0%,rgba(8,14,26,.32) 45%,rgba(8,14,26,.88) 100%)}
+  .gift__body{position:relative;z-index:1;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 26px}
+  .gift__to{font-size:11px;letter-spacing:.28em;color:var(--warm);margin-bottom:10px}
+  .gift__title{font-family:var(--serif);font-weight:400;font-size:25px;letter-spacing:.08em;color:#f6efe3}
+  .gift__desc{font-size:13px;color:rgba(233,228,220,.75);margin-top:10px;line-height:1.9}
+  .gift__go{margin-top:20px;font-size:11px;letter-spacing:.2em;color:var(--warm);display:inline-flex;align-items:center;gap:8px}
+  .gift__go span{transition:transform .25s}
+  .gift:hover .gift__go span{transform:translateX(5px)}
+  .foot{text-align:center;margin-top:56px;font-family:var(--serif);font-size:13px;letter-spacing:.14em;color:rgba(233,228,220,.42)}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+  @media(max-width:520px){
+    .gift,.gift__body{min-height:340px}
+    .gift__title{font-size:22px}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="stars"></div>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../index.html">← 返回主页</a>
+    <div class="tag">NEW YEAR · 2027</div>
+  </div>
+  <header>
+    <h1>新年礼物</h1>
+    <div class="en">NEW YEAR GIFTS</div>
+    <p>把想说的话，包进一份小小的礼物里 ✦</p>
+    <div class="divider"></div>
+  </header>
+  <div class="grid" id="grid"></div>
+  <div class="foot">更多新年礼物，会慢慢添进来 ✦</div>
+</div>
+<script>
+/* 新增其他人的新年礼物：在下面数组追加一项即可，每个礼物可以是任意独立页面/文件夹 */
+var GIFTS = [
+  {
+    to: 'FOR XIN ER',
+    title: '给芯尔的新年礼物',
+    desc: '一封写给旧友的便签，等到零点再拆开。',
+    href: '../NewYear2027/index.html',
+    cover: '../NewYear2027/cover.jpg'
+  }
+  /* 示例：
+  ,{
+    to: 'FOR SOMEONE',
+    title: '给某某的新年礼物',
+    desc: '一句话介绍这份礼物',
+    href: '../NewYear2027/someone/index.html',
+    cover: '../NewYear2027/someone/cover.jpg'
+  }
+  */
+];
+(function(){
+  var grid=document.getElementById('grid');
+  GIFTS.forEach(function(g){
+    var a=document.createElement('a');
+    a.className='gift';a.href=g.href;
+    var cover=document.createElement('div');
+    cover.className='gift__cover';cover.style.backgroundImage='url('+g.cover+')';
+    var shade=document.createElement('div');shade.className='gift__shade';
+    var body=document.createElement('div');body.className='gift__body';
+    var to=document.createElement('div');to.className='gift__to';to.textContent=g.to;
+    var title=document.createElement('div');title.className='gift__title';title.textContent=g.title;
+    var desc=document.createElement('div');desc.className='gift__desc';desc.textContent=g.desc;
+    var go=document.createElement('div');go.className='gift__go';go.innerHTML='打开这份礼物 <span>→</span>';
+    body.appendChild(to);body.appendChild(title);body.appendChild(desc);body.appendChild(go);
+    a.appendChild(cover);a.appendChild(shade);a.appendChild(body);
+    grid.appendChild(a);
+  });
+})();
+</script>
+</body>
+</html>
