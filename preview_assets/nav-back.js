@@ -111,6 +111,13 @@
       document.documentElement.setAttribute('data-theme', t);
       document.documentElement.setAttribute('data-festive', f);
     } catch (e) {}
+    /* 全站暗色兜底：修正老页面硬编码亮色，必须后于页面原样式加载 */
+    if (!document.querySelector('link[href*="dark-fix.css"]')) {
+      var dk = document.createElement('link');
+      dk.rel = 'stylesheet';
+      dk.href = prefix + 'preview_assets/dark-fix.css';
+      document.head.appendChild(dk);
+    }
     if (document.getElementById('tuWrap')) return;
     if (document.querySelector('link[href*="theme-ui.css"],script[src*="theme-ui.js"]')) return;
     var link = document.createElement('link');

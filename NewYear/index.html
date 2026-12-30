@@ -95,8 +95,9 @@
   }
 </style>
 <link href="../preview_assets/theme-ui.css?v=20261230143500" rel="stylesheet" />
+<link href="../preview_assets/hub-ui.css?v=20261230143500" rel="stylesheet" />
 </head>
-<body>
+<body class="hub-page">
 <div class="bg"></div>
 <div class="stars"></div>
 <div class="wrap">
@@ -105,9 +106,9 @@
     <div class="tag">NEW YEAR · 2027</div>
   </div>
   <header>
+    <div class="h-eyebrow">NEW YEAR · 祝福合集</div>
     <h1>新年礼物</h1>
-    <div class="en">NEW YEAR GIFTS</div>
-    <p>把想说的话，包进一份小小的礼物里 ✦</p>
+    <p class="hub-sub">把想说的话，包进一份小小的礼物里 ✦</p>
     <div class="divider"></div>
   </header>
   <div class="grid" id="grid"></div>
@@ -126,7 +127,7 @@ var GIFTS = [
   ,{
     to: 'FOR EVERYONE',
     title: '给每一个人的元旦礼物',
-    desc: '不写名字、不限对象的一份通用祝福，也可以改成任意称呼与署名转赠。',
+    desc: '不写名字、不限对象的一份通用祝福，可以在地址栏自定义称呼转赠。',
     href: '../NewYearCommon/index.html',
     cover: '../NewYear2027/cover.jpg',
     filter: 'brightness(.72) saturate(1.25) sepia(.2)'
@@ -143,7 +144,8 @@ var GIFTS = [
 ];
 (function(){
   var grid=document.getElementById('grid');
-  GIFTS.forEach(function(g){
+  GIFTS.forEach(function(g,idx){
+    var goLabels=['拆开这封便签','打开这份祝福','打开这份礼物'];
     var a=document.createElement('a');
     a.className='gift';a.href=g.href;
     var cover=document.createElement('div');
@@ -154,7 +156,7 @@ var GIFTS = [
     var to=document.createElement('div');to.className='gift__to';to.textContent=g.to;
     var title=document.createElement('div');title.className='gift__title';title.textContent=g.title;
     var desc=document.createElement('div');desc.className='gift__desc';desc.textContent=g.desc;
-    var go=document.createElement('div');go.className='gift__go';go.innerHTML='打开这份礼物 <span>→</span>';
+    var go=document.createElement('div');go.className='gift__go';go.innerHTML=(goLabels[idx]||'打开这份礼物')+' <span>→</span>';
     body.appendChild(to);body.appendChild(title);body.appendChild(desc);body.appendChild(go);
     a.appendChild(cover);a.appendChild(shade);a.appendChild(body);
     grid.appendChild(a);
