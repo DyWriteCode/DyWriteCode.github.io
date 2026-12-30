@@ -317,6 +317,42 @@
   }
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+  /* ---------- 点亮第一束光：光核 / 光波 / 金色射线 / 晨曦 ---------- */
+  body.arrived .bg{
+    background:
+      radial-gradient(ellipse 92% 60% at 50% 106%,rgba(255,214,150,.55),transparent 70%),
+      radial-gradient(ellipse 62% 44% at 20% 20%,rgba(244,160,120,.18),transparent 72%),
+      linear-gradient(180deg,#16233c 0%,#3a3550 42%,#8a5e58 74%,#d99a6c 100%);
+  }
+  html[data-theme="light"] body.arrived .bg{
+    background:
+      radial-gradient(92% 60% at 50% 106%,rgba(255,200,120,.55),transparent 70%),
+      linear-gradient(180deg,#fffaf2 0%,#fbeedb 55%,#f3ddc0 100%);
+  }
+  body.arrived .card{
+    box-shadow:0 24px 60px rgba(0,0,0,.3),0 0 64px rgba(255,206,140,.32);
+    border-color:rgba(255,214,160,.62);
+    transition:box-shadow 1.4s ease,border-color 1.4s ease;
+  }
+  body.arrived .cd-done{animation:doneGlow 2.6s ease-in-out infinite}
+  @keyframes doneGlow{0%,100%{text-shadow:0 0 0 rgba(216,164,106,0)}50%{text-shadow:0 0 22px rgba(255,214,150,.85)}}
+  .light-up{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden;opacity:0;visibility:hidden}
+  .light-up.go{opacity:1;visibility:visible}
+  .lu-flash{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 46%,rgba(255,248,226,.96) 0%,rgba(255,222,170,.72) 20%,rgba(255,196,130,.24) 44%,transparent 72%)}
+  .light-up.go .lu-flash{animation:luFlash 1.7s ease-out forwards}
+  @keyframes luFlash{0%{opacity:0}10%{opacity:1}100%{opacity:0}}
+  .lu-core{position:absolute;left:50%;top:46%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;opacity:0;background:radial-gradient(circle,#fffdf2 0%,#ffe1a8 36%,rgba(255,206,140,.35) 58%,transparent 72%);filter:blur(2px)}
+  .light-up.go .lu-core{animation:luCore 2.4s cubic-bezier(.2,.7,.3,1) forwards}
+  @keyframes luCore{0%{opacity:0;transform:scale(.25)}16%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(4.8)}}
+  .lu-ring{position:absolute;left:50%;top:46%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:2px solid rgba(255,228,176,.9);box-shadow:0 0 44px rgba(255,206,146,.55),inset 0 0 30px rgba(255,214,160,.32);opacity:0}
+  .light-up.go .lu-ring{animation:luRing 2.4s cubic-bezier(.16,.7,.25,1) forwards}
+  .light-up.go .lu-ring.r2{animation-delay:.32s}
+  .light-up.go .lu-ring.r3{animation-delay:.64s}
+  @keyframes luRing{0%{opacity:.95;transform:scale(.12)}65%{opacity:.32}100%{opacity:0;transform:scale(15)}}
+  .lu-rays{position:absolute;left:50%;top:46%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;opacity:0;background:conic-gradient(from 0deg,transparent 0deg,rgba(255,224,168,.3) 7deg,transparent 16deg,transparent 40deg,rgba(255,238,200,.26) 48deg,transparent 58deg,transparent 82deg,rgba(255,214,150,.3) 90deg,transparent 102deg,transparent 126deg,rgba(255,230,180,.26) 134deg,transparent 146deg,transparent 170deg,rgba(255,224,168,.3) 180deg,transparent 190deg,transparent 214deg,rgba(255,238,200,.26) 222deg,transparent 234deg,transparent 258deg,rgba(255,214,150,.3) 266deg,transparent 278deg,transparent 302deg,rgba(255,224,168,.26) 310deg,transparent 322deg,transparent 346deg,rgba(255,224,168,.3) 354deg,transparent 360deg);-webkit-mask-image:radial-gradient(circle,rgba(0,0,0,.9) 0%,transparent 60%);mask-image:radial-gradient(circle,rgba(0,0,0,.9) 0%,transparent 60%)}
+  .light-up.go .lu-rays{animation:luRays 2.6s ease-out forwards}
+  @keyframes luRays{0%{opacity:0;transform:scale(.22) rotate(0deg)}22%{opacity:.95}100%{opacity:0;transform:scale(1) rotate(34deg)}}
+
   /* ---------- 时间锁 / 年后祝福 / 测试入口 ---------- */
   .lock-mask{
     position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
@@ -408,6 +444,14 @@
 <div class="bg"></div>
 <div class="aurora"></div>
 <canvas id="sky"></canvas>
+<div class="light-up" id="lightUp" aria-hidden="true">
+  <div class="lu-rays"></div>
+  <div class="lu-flash"></div>
+  <div class="lu-ring"></div>
+  <div class="lu-ring r2"></div>
+  <div class="lu-ring r3"></div>
+  <div class="lu-core"></div>
+</div>
 
 <main class="stage" id="stage">
   <div class="flow-dots" id="flowDots" aria-hidden="true"></div>
@@ -455,7 +499,6 @@
       <h2 class="step-title">新的一年，先替自己抽一句好话</h2>
       <div class="actions">
         <button class="ghost" id="drawBtn" type="button">抽一张 2027 新年签</button>
-        <button class="ghost" id="nextBtn" type="button">换一句祝福</button>
       </div>
       <section class="fortune" id="fortune">
         <div class="fortune__placeholder" id="fortuneHint">签文会出现在这里 · 抽一支吧 ✦</div>
@@ -694,7 +737,7 @@
           celebrate();
           if(!autoShowed){
             autoShowed=true; try{localStorage.setItem('nycommon_showed','1');}catch(err){}
-            if(curStep===0){ setTimeout(function(){ if(curStep===0) goStep(1); },1100); }
+            if(curStep===0){ setTimeout(function(){ if(curStep===0) goStep(1); },3000); }
           }
         }
       }
@@ -715,20 +758,6 @@
   if(to) $('toName').textContent=displayTo;
   $('fromName').textContent=displayFrom;
 
-  var blessings=[
-    '新的一年，愿你不必急着成为谁，只管慢慢长成自己喜欢的模样。',
-    '愿过去那些没被好好接住的时刻，都在这一夜被温柔补上。',
-    '愿你的努力有回响，疲惫有归处，想去的地方终会抵达。',
-    '愿日子有奔头，也有人懂你偶尔的沉默。',
-    '不必事事圆满，平安、自在、有点小欢喜，就已经是很好的一年。',
-    '愿你仍有热爱，也允许自己偶尔停下来，看一场不为谁而放的烟花。',
-    '新的一页翻开了，笔握在你手里，写慢一点也没关系。',
-    '愿所有擦肩而过都变成故事，所有认真付出都不被辜负。',
-    '愿你在忙忙碌碌里，始终留一点时间给喜欢的事和喜欢的人。',
-    '愿你被世界温柔相待，也有温柔对待自己的勇气。',
-    '今年的风会往好的方向吹，你只管往前走，光会跟上。',
-    '愿你睡得安稳，醒得从容，每个平凡日子都藏着一点亮。'
-  ];
   var fortunes=[
     {name:'顺风顺水',text:'想做的事会一件件顺起来，不必太用力，也会有好结果。'},
     {name:'晚风刚好',text:'会有不期而遇的松弛时刻，让紧绷了很久的自己松一口气。'},
@@ -744,14 +773,10 @@
     {name:'小确幸',text:'一封信、一杯热饮、一句问候，小欢喜会慢慢攒成一整年。'}
   ];
 
-  var bIdx=0,bag=[],lit=false,toastTimer=null;
+  var bag=[],lit=false,toastTimer=null;
   function toast(msg){
     var t=$('toast');t.textContent=msg;t.classList.add('show');
     clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},2200);
-  }
-  function setBlessing(i){
-    var el=$('blessing');el.classList.add('fade');
-    setTimeout(function(){el.textContent=blessings[i];el.classList.remove('fade')},180);
   }
 
   var c=$('sky'),ctx=c.getContext('2d'),W=0,H=0,stars=[],parts=[],tickN=0;
@@ -797,6 +822,9 @@
   resize();window.addEventListener('resize',resize);loop();
 
   function playShow(autoAdvance){
+    if(autoAdvance && showStarted) return;
+    showStarted=true;
+    clearAutoShow();
     if(!window.FireworkShow){
       celebrate();
       if(autoAdvance) setStepTimer(function(){ if(curStep===1) goStep(2); },900);
@@ -824,22 +852,40 @@
       onClose:function(){ advanceNext(); }
     });
   }
+  var lightUpTimer=null;
+  function playLightUp(){
+    var lu=$('lightUp');
+    if(!lu) return;
+    lu.classList.remove('go'); void lu.offsetWidth; lu.classList.add('go');
+    clearTimeout(lightUpTimer);
+    lightUpTimer=setTimeout(function(){ lu.classList.remove('go'); },3000);
+  }
   function celebrate(){
     document.body.classList.add('arrived');
     $('lightBtn').textContent='✦ 新年已至 · 再放一场烟花';
+    playLightUp();
     if(!reduce){
-      burst(W*.5,H*.34,90);
-      setTimeout(function(){burst(W*.28,H*.3,48)},260);
-      setTimeout(function(){burst(W*.72,H*.28,48)},480);
+      burst(W*.5,H*.36,120);
+      setTimeout(function(){burst(W*.26,H*.3,54)},180);
+      setTimeout(function(){burst(W*.74,H*.28,54)},340);
+      setTimeout(function(){burst(W*.5,H*.24,46)},520);
+      setTimeout(function(){burst(W*.36,H*.42,34)},700);
+      setTimeout(function(){burst(W*.64,H*.4,34)},820);
     }
   }
+  var litTimer=null;
   $('lightBtn').addEventListener('click',function(){
     if(!lit){
       lit=true;this.textContent='再看一场烟花 ✦';this.classList.add('done');
       if(!document.body.classList.contains('arrived')){ unlocked=true; markArrived(); hideLock(); }
       celebrate(); toast('新的一年，愿你心里有光 ✦');
+      clearTimeout(litTimer);
+      /* 留出光效与卡片呼吸的时间，再滑入烟花这一幕 */
+      litTimer=setTimeout(function(){ goStep(1); },2700);
+    }else{
+      clearTimeout(litTimer);
+      goStep(1);
     }
-    goStep(1);
   });
   $('showBtn').addEventListener('click',function(){ playShow(curStep===1); });
   $('againBtn').addEventListener('click',function(){ playShow(false); });
@@ -847,10 +893,6 @@
   $('skipWish').addEventListener('click',function(){ goStep(4); });
   $('next4').addEventListener('click',function(){ goStep(5); });
   $('wishInput').addEventListener('keydown',function(e){ if(e.key==='Enter') $('wishBtn').click(); });
-  $('nextBtn').addEventListener('click',function(){
-    bIdx=(bIdx+1)%blessings.length;setBlessing(bIdx);
-    if(!reduce) burst(W*.5,H*.4,26);
-  });
   $('drawBtn').addEventListener('click',function(){
     if(!bag.length){
       bag=fortunes.map(function(_,i){return i});
@@ -970,6 +1012,8 @@
   /* ---------- 固定流程：一屏一幕，不能自由翻页；完成当前幕自动滑入下一幕 ---------- */
   var steps=[].slice.call(document.querySelectorAll('.step'));
   var dotsWrap=$('flowDots'), curStep=-1, stepTimer=null, lampTimer=null, lampOpened=false;
+  var autoShowTimer=null, showStarted=false;
+  function clearAutoShow(){ if(autoShowTimer){ clearTimeout(autoShowTimer); autoShowTimer=null; } }
   if(dotsWrap){ steps.forEach(function(){ dotsWrap.appendChild(document.createElement('span')); }); }
   function clearStepTimer(){ if(stepTimer){ clearTimeout(stepTimer); stepTimer=null; } }
   function clearLampTimer(){ if(lampTimer){ clearTimeout(lampTimer); lampTimer=null; } }
@@ -983,7 +1027,7 @@
   function goStep(n){
     n=Math.max(0,Math.min(steps.length-1,n));
     if(n===curStep) return;
-    clearStepTimer(); clearLampTimer();
+    clearStepTimer(); clearLampTimer(); clearAutoShow();
     if(curStep===4) closeLampPop(true);
     curStep=n;
     steps.forEach(function(s,i){
@@ -996,7 +1040,13 @@
     document.body.setAttribute('data-step',String(n));
     updateDots();
     if(n===1){
-      setStepTimer(function(){ if(curStep===1) playShow(true); },680);
+      /* 先让这一幕的卡片停留可读，再自动开场烟花秀 */
+      showStarted=false;
+      clearAutoShow();
+      autoShowTimer=setTimeout(function(){
+        autoShowTimer=null;
+        if(curStep===1 && !showStarted) playShow(true);
+      },3400);
     }else if(n===4){
       lampOpened=false;
       setLampTimer(function(){ if(curStep===4) goStep(5); },16000);

@@ -92,6 +92,7 @@
     box-shadow:0 0 60px rgba(255,206,146,.45),inset 0 0 40px rgba(255,206,146,.2);
   }
   .lightwave.go{animation:lightwave 1.9s cubic-bezier(.16,.7,.25,1) forwards}
+  .lightwave.extra{animation-duration:2.6s;border-color:rgba(255,224,170,.85);box-shadow:0 0 70px rgba(255,196,120,.5),inset 0 0 40px rgba(255,206,146,.24)}
   @keyframes lightwave{
     0%{opacity:.9;transform:translate(-50%,-50%) scale(0)}
     70%{opacity:.45}
@@ -127,6 +128,17 @@
   .content{position:fixed;inset:0;z-index:2;overflow:hidden;overflow:clip}
 
   /* ---------- 固定分幕：一屏一幕，完成当前幕自动滑入下一幕 ---------- */
+  /* ---------- 晨曦光尘：特别礼物独有的金色浮尘 ---------- */
+  .motes{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 2.2s ease}
+  body.dawn .motes{opacity:1}
+  .motes i{position:absolute;bottom:-14px;border-radius:50%;background:radial-gradient(circle,#fff6dc 0%,#ffd08a 55%,rgba(255,200,130,0) 74%);box-shadow:0 0 12px 3px rgba(255,204,130,.4);opacity:0;animation:moteRise linear infinite}
+  @keyframes moteRise{
+    0%{transform:translate3d(0,0,0) scale(.55);opacity:0}
+    12%{opacity:.9}
+    78%{opacity:.55}
+    100%{transform:translate3d(var(--dx,14px),-106vh,0) scale(1.2);opacity:0}
+  }
+
   .flow-dots{
     position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
     z-index:93;display:flex;gap:6px;align-items:center;padding:7px 11px;border-radius:999px;
@@ -554,6 +566,7 @@
 <div class="wash"></div>
 <div class="aurora"></div>
 <canvas id="sky"></canvas>
+<div class="motes" id="motes" aria-hidden="true"></div>
 <div class="dawn-glow"></div>
 <div class="lightwave" id="lightwave"></div>
 <div class="flash" id="flash"></div>
@@ -610,7 +623,7 @@
         <p>小时候总以为，烟花只是为了热闹。<br>后来才明白，有人愿意把一整片夜空留给你，<br>把你的名字一笔一画写进光里，才是难得的认真。</p>
         <p style="margin-top:14px">等零点一到，就让这束光替我说一句：<br><strong style="color:var(--warm);font-weight:400">钟芯尔，新年快乐。</strong></p>
         <button class="btn btn-main" id="showMainBtn" type="button">✦ 看一场写有名字的烟花</button>
-        <div class="note">演完会自动进入下一幕 · 约 14 秒 · 可跳过</div>
+        <div class="note">卡片停留片刻后自动开场 · 演出约 14 秒 · 可跳过</div>
       </div>
     </div>
   </section>
@@ -750,9 +763,10 @@
   /* ---------- 固定分幕流程：一屏一幕，不能自由翻页，完成后自动滑入下一幕 ---------- */
   var steps=[].slice.call(document.querySelectorAll('.step'));
   var dotsWrap=document.getElementById('flowDots');
-  var curStep=-1, stepTimer=null;
+  var curStep=-1, stepTimer=null, autoShowTimer=null, showStarted=false;
   if(dotsWrap){ steps.forEach(function(){ dotsWrap.appendChild(document.createElement('span')); }); }
   function clearStepTimer(){ if(stepTimer){ clearTimeout(stepTimer); stepTimer=null; } }
+  function clearAutoShow(){ if(autoShowTimer){ clearTimeout(autoShowTimer); autoShowTimer=null; } }
   function setStepTimer(fn,ms){ clearStepTimer(); stepTimer=setTimeout(function(){ stepTimer=null; fn(); },ms); }
   function updateDots(){
     if(!dotsWrap) return;
@@ -763,6 +777,7 @@
     n=Math.max(0,Math.min(steps.length-1,n));
     if(n===curStep) return;
     clearStepTimer();
+    clearAutoShow();
     curStep=n;
     steps.forEach(function(s,i){
       s.classList.toggle('active',i===n);
@@ -774,10 +789,15 @@
     document.body.setAttribute('data-step',String(n));
     updateDots();
     if(n===1){
-      setStepTimer(function(){ if(curStep===1) playShow(true); },680);
+      /* 先让这幕的文字卡片停留一会儿，再自动开场烟花秀，别一闪而过 */
+      showStarted=false;
+      autoShowTimer=setTimeout(function(){
+        autoShowTimer=null;
+        if(curStep===1 && !showStarted) playShow(true);
+      },6500);
     }else if(n===2){
       /* 记忆碎片：留足阅读时间后自动前进 */
-      setStepTimer(function(){ if(curStep===2) goStep(3); },12000);
+      setStepTimer(function(){ if(curStep===2) goStep(3); },18000);
     }else if(n===3){
       /* 长信：进入后缓缓自动向下滚动，读完可点“读完了”，45 秒后也会自动前进 */
       setStepTimer(function(){ if(curStep===3) goStep(4); },45000);
@@ -803,6 +823,20 @@
       }
     }
   }
+  (function initMotes(){
+    var m=document.getElementById('motes');
+    if(!m) return;
+    for(var i=0;i<26;i++){
+      var sp=document.createElement('i');
+      sp.style.left=(Math.random()*100).toFixed(2)+'%';
+      var sz=(2+Math.random()*3.2).toFixed(1);
+      sp.style.width=sz+'px'; sp.style.height=sz+'px';
+      sp.style.animationDuration=(11+Math.random()*13).toFixed(1)+'s';
+      sp.style.animationDelay=(-Math.random()*20).toFixed(1)+'s';
+      sp.style.setProperty('--dx',((Math.random()*2-1)*70).toFixed(0)+'px');
+      m.appendChild(sp);
+    }
+  })();
   goStep(0);
   var canvas = document.getElementById('sky');
   var ctx = canvas.getContext('2d');
@@ -1140,6 +1174,22 @@
     [wave,flash].forEach(function(el){
       el.classList.remove('go');void el.offsetWidth;el.classList.add('go');
     });
+    /* 层层荡开的金色光波，让点亮更隆重 */
+    if(wave){
+      for(var k=0;k<3;k++){
+        (function(idx){
+          setTimeout(function(){
+            var c=wave.cloneNode(false);
+            c.removeAttribute('id');
+            c.className='lightwave extra';
+            document.body.appendChild(c);
+            void c.offsetWidth;
+            c.classList.add('go');
+            setTimeout(function(){ if(c.parentNode) c.parentNode.removeChild(c); },2800);
+          },240+idx*300);
+        })(k);
+      }
+    }
   }
   function celebrate(){
     document.body.classList.add('dawn');
@@ -1158,6 +1208,9 @@
     });
   }
   function playShow(autoAdvance){
+    if(autoAdvance && showStarted) return;
+    showStarted=true;
+    clearAutoShow();
     if(!window.FireworkShow){
       celebrate();
       if(autoAdvance) setStepTimer(function(){ if(curStep===1) goStep(2); },900);
@@ -1170,6 +1223,7 @@
       setStepTimer(function(){ if(curStep===1) goStep(2); },320);
     }
     window.FireworkShow.show({
+      grand:true,
       lines:['钟芯尔','新年快乐'],
       title:'✦ 这一场烟花，专门为你而放 ✦',
       caption:'钟芯尔 · 新年快乐',
