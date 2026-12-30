@@ -147,10 +147,32 @@
     }
   }
 
+  /* 为各选择页下的礼物子页面补充烟花秀入口 */
+  var fwWait = 0;
+  function syncFirework() {
+    var prefix = rootPrefix();
+    if (document.querySelector('script[src*="firework-text.js"]')) {
+      if (window.FireworkShow || ++fwWait > 20) loadBoost();
+      else setTimeout(syncFirework, 120);
+      return;
+    }
+    var fw = document.createElement('script');
+    fw.src = prefix + 'preview_assets/firework-text.js';
+    (document.head || document.body).appendChild(fw);
+    loadBoost();
+  }
+  function loadBoost() {
+    if (document.querySelector('script[src*="gift-boost.js"]')) return;
+    var gb = document.createElement('script');
+    gb.src = rootPrefix() + 'preview_assets/gift-boost.js';
+    (document.head || document.body).appendChild(gb);
+  }
+
   function mount() {
     if (!document.body || document.getElementById('nbWrap')) return;
     document.body.appendChild(wrap);
     syncUi();
+    syncFirework();
     setTimeout(avoidOverlap, 500);
     window.addEventListener('load', function () { setTimeout(avoidOverlap, 250); });
   }

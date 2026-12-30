@@ -301,6 +301,48 @@
   }
   .mini-btn:hover{background:rgba(216,164,106,.15)}
 
+  /* ---------- 烟花秀与许愿灯 ---------- */
+  .show-card{
+    max-width:620px;margin:0 auto;text-align:center;padding:clamp(30px,5vw,46px) clamp(20px,4vw,38px);
+    border-radius:22px;background:linear-gradient(160deg,rgba(30,42,68,.62),rgba(16,24,42,.72));
+    border:1px solid rgba(216,164,106,.34);box-shadow:0 22px 60px rgba(0,0,0,.3),0 0 42px rgba(216,164,106,.1);
+    backdrop-filter:blur(10px);
+  }
+  .show-card .star-line{font-size:20px;color:var(--warm);letter-spacing:.4em;margin-bottom:16px}
+  .show-card p{font-family:var(--serif);font-size:clamp(14px,2.6vw,17px);line-height:2.1;color:rgba(243,237,228,.82)}
+  .show-card .note{margin-top:16px;font-size:12px;letter-spacing:.12em;color:rgba(233,228,220,.52)}
+  .show-card .btn{margin-top:26px}
+  .wish-box{
+    max-width:520px;margin:0 auto;text-align:center;padding:clamp(24px,4vw,36px);
+    border-radius:20px;background:rgba(255,255,255,.045);border:1px solid rgba(233,228,220,.16);
+    backdrop-filter:blur(8px);
+  }
+  .wish-box input{
+    width:100%;box-sizing:border-box;margin-top:18px;padding:12px 14px;border-radius:12px;
+    border:1px solid rgba(216,164,106,.32);background:rgba(9,15,28,.55);
+    color:#f5ede0;font-family:var(--serif);font-size:15px;outline:none;text-align:center;
+  }
+  .wish-box input:focus{border-color:var(--warm)}
+  .wish-box input::placeholder{color:rgba(233,228,220,.42)}
+  .wish-box .mini-btn{margin-top:14px}
+  .wish-saved{
+    margin-top:18px;font-family:var(--serif);font-size:15px;line-height:1.9;color:var(--warm);
+    letter-spacing:.04em;min-height:0;
+  }
+  .wish-lantern{
+    position:fixed;left:50%;bottom:-80px;z-index:45;pointer-events:none;
+    width:26px;height:34px;border-radius:48% 48% 44% 44%;
+    background:radial-gradient(circle at 50% 38%,#fff6d2,#f4b96b 65%,#d97c50);
+    box-shadow:0 0 30px 12px rgba(255,200,120,.42);opacity:0;
+  }
+  .wish-lantern.go{animation:lanternRise 4.2s ease-in forwards}
+  @keyframes lanternRise{
+    0%{opacity:0;transform:translateX(-50%) translateY(0) scale(.85)}
+    12%{opacity:1}
+    80%{opacity:.85}
+    100%{opacity:0;transform:translateX(-42%) translateY(-105vh) scale(.55)}
+  }
+
   /* ---------- 结尾 ---------- */
   .ending{text-align:center;padding-bottom:clamp(80px,14vw,140px)}
   .ending .big{
@@ -363,9 +405,12 @@
     border:1px solid rgba(216,164,106,.35);background:rgba(216,164,106,.14);
     color:var(--warm);font-size:12px;letter-spacing:.12em;
   }
+  .test-gate .test-choice{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .test-gate .test-choice button{margin-top:0;font-size:11px;letter-spacing:.04em;padding:9px 6px}
+  .test-gate .test-tip{font-size:10px;color:rgba(233,228,220,.48);margin-top:9px;line-height:1.6}
   .test-msg{font-size:11px;color:#e6a89a;min-height:16px;margin-top:6px}
   .test-badge{
-    display:none;position:fixed;right:12px;bottom:12px;z-index:80;
+    display:none;position:fixed;left:16px;bottom:64px;z-index:80;
     padding:7px 11px;border-radius:999px;cursor:pointer;user-select:none;
     background:rgba(16,24,40,.82);border:1px solid rgba(216,164,106,.35);
     color:var(--warm);font-size:11px;letter-spacing:.05em;
@@ -409,6 +454,7 @@
     .hero{padding-top:88px}
     .letter .stamp{display:none}
     .topbar .mark{font-size:11px;letter-spacing:.16em}
+    .test-badge{left:12px;bottom:58px;font-size:10px;padding:6px 9px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -458,10 +504,25 @@
     <div class="dawn-note">✦ 天亮了，新的一年开始了 ✦</div>
     <div class="hero-actions">
       <button class="btn btn-main" id="lightBtn">✧ 点亮新年的第一束光</button>
+      <button class="btn btn-ghost" id="showBtn">✦ 看烟花写下的名字</button>
       <a class="btn btn-ghost" href="#letter">读一封信 ↓</a>
     </div>
     <div class="scroll-hint"><span class="hint-locked">🔒 新年那天解锁</span><span class="hint-open">向下翻</span></div>
   </header>
+
+  <section id="show">
+    <div class="wrap reveal">
+      <div class="sec-label">A FIREWORK SHOW FOR YOU</div>
+      <h2 class="sec-title">这一场烟花，专门为你而放</h2>
+      <div class="show-card">
+        <div class="star-line">✦ ✧ ✦</div>
+        <p>小时候总以为，烟花只是为了热闹。<br>后来才明白，有人愿意把一整片夜空留给你，<br>把你的名字一笔一画写进光里，才是难得的认真。</p>
+        <p style="margin-top:14px">等零点一到，就让这束光替我说一句：<br><strong style="color:var(--warm);font-weight:400">钟芯尔，新年快乐。</strong></p>
+        <button class="btn btn-main" id="showMainBtn" type="button">✦ 看一场写有名字的烟花</button>
+        <div class="note">建议横屏或全屏观看 · 约 14 秒 · 可重播</div>
+      </div>
+    </div>
+  </section>
 
   <section id="memories">
     <div class="wrap reveal">
@@ -510,11 +571,24 @@
     </div>
   </section>
 
+  <section id="wish">
+    <div class="wrap reveal">
+      <div class="sec-label">A LANTERN FOR 2027</div>
+      <h2 class="sec-title">写一句给 2027 的话</h2>
+      <div class="wish-box">
+        <p style="font-family:var(--serif);font-size:15px;color:rgba(243,237,228,.78)">不用写给谁看，只把这一刻的心愿，轻轻放进灯里。</p>
+        <input id="wishInput" type="text" maxlength="48" placeholder="例如：希望明年也能从容一点" autocomplete="off" />
+        <button class="mini-btn" id="wishBtn" type="button">✦ 放一盏心愿灯</button>
+        <div class="wish-saved" id="wishSaved"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="ending">
     <div class="wrap reveal">
       <div class="big">2027，慢慢来就好</div>
       <div class="small">愿你在自己的节奏里，过得自在、明亮。</div>
-      <button class="btn btn-ghost" id="againBtn">✧ 再放一朵烟花</button>
+      <button class="btn btn-ghost" id="againBtn">✧ 再看一场烟花秀</button>
     </div>
   </section>
 
@@ -538,8 +612,12 @@
     <button class="lock-close" id="lockClose" type="button">知道了</button>
     <div class="test-gate" id="testGate">
       <input type="password" id="testPwd" placeholder="测试口令" autocomplete="off" />
-      <button type="button" id="testOk">进入预览</button>
+      <div class="test-choice">
+        <button type="button" id="testAfter">按零点解锁</button>
+        <button type="button" id="testLate">模拟年后首开</button>
+      </div>
       <div class="test-msg" id="testMsg"></div>
+      <div class="test-tip">两个入口都会解锁预览：「按零点解锁」直接放烟花；「模拟年后首开」先看迟来祝福弹窗，再放烟花。</div>
     </div>
   </div>
 </div>
@@ -558,6 +636,7 @@
 </div>
 <div class="test-badge" id="testBadge" title="点击恢复时间锁">测试模式 · 点击恢复锁定</div>
 
+<script src="../preview_assets/firework-text.js?v=20261230143500"></script>
 <script>
 (function(){
   'use strict';
@@ -723,7 +802,8 @@
   var testGate = document.getElementById('testGate');
   var testPwd = document.getElementById('testPwd');
   var testMsg = document.getElementById('testMsg');
-  var testOk = document.getElementById('testOk');
+  var testAfter = document.getElementById('testAfter');
+  var testLate = document.getElementById('testLate');
 
   /* 仅用于提前预览的隐藏开关；默认完全锁定，不影响正常访问 */
   var TEST_SIG = 'np4vqt';
@@ -746,26 +826,45 @@
   }
   var testMode = isTestMode();
   function showBadge(){ if(testMode) testBadge.classList.add('show'); }
-  function enterTestMode(){
-    testMode = true; unlocked = true;
+  function markArrived(){
     document.body.classList.remove('locked');
+    document.body.classList.add('arrived','dawn');
+    var lb=document.getElementById('lightBtn');
+    if(lb) lb.textContent='✦ 新年已至 · 再看一场烟花秀';
+  }
+  function enterTestMode(kind){
+    testMode = true; unlocked = true;
+    markArrived();
     hideLock();
     try{ localStorage.setItem('ny2027_preview', TEST_SIG); }catch(err){}
     showBadge();
+    testMsg.textContent='';
+    if(kind==='late'){
+      lateShown=true;
+      setTimeout(function(){
+        lateMask.classList.remove('show');void lateMask.offsetWidth;lateMask.classList.add('show');
+      },550);
+    } else {
+      celebrate();
+      setTimeout(playShow, 900);
+    }
   }
   function exitTestMode(){
     try{ localStorage.removeItem('ny2027_preview'); }catch(err){}
     var u=new URL(location.href);
     u.searchParams.delete('preview'); u.searchParams.delete('test');
+    u.searchParams.delete('late'); u.searchParams.delete('after');
     location.replace(u.toString());
   }
   testBadge.addEventListener('click', function(e){ e.stopPropagation(); exitTestMode(); });
   var tapCount=0, tapTimer=null;
-  testOk.addEventListener('click', function(){
-    if(validTestKey(testPwd.value)){ enterTestMode(); }
+  function checkTestKey(kind){
+    if(validTestKey(testPwd.value)){ enterTestMode(kind); }
     else { testMsg.textContent='口令不对'; testPwd.value=''; testPwd.focus(); }
-  });
-  testPwd.addEventListener('keydown', function(e){ if(e.key==='Enter') testOk.click(); });
+  }
+  testAfter.addEventListener('click', function(){ checkTestKey('after'); });
+  testLate.addEventListener('click', function(){ checkTestKey('late'); });
+  testPwd.addEventListener('keydown', function(e){ if(e.key==='Enter') checkTestKey('late'); });
 
   var unlocked = Date.now() >= target || testMode;
   function pad(n){return n<10?'0'+n:''+n}
@@ -829,33 +928,32 @@
     lateShown = true;
     if(!forceLate){ try{ localStorage.setItem('ny2027_late_shown','1'); }catch(err){} }
     unlocked = true;
-    document.body.classList.remove('locked');
-    document.body.classList.add('arrived','dawn');
+    markArrived();
     hideLock();
-    document.getElementById('lightBtn').textContent='✦ 新年已至 · 再放一朵烟花';
     setTimeout(function(){
       lateMask.classList.remove('show');void lateMask.offsetWidth;lateMask.classList.add('show');
-      celebrate();
     },650);
     return true;
   }
   document.getElementById('lateClose').addEventListener('click',function(){
     lateMask.classList.remove('show');
-    var x=W*(0.3+Math.random()*0.4), y=H*0.26;
-    if(reduce) launchFirework(x,y);
-    else rockets.push({x:x,y:H*0.88,vy:-8.5,target:y,trail:[]});
+    celebrate();
+    setTimeout(playShow, 850);
   });
 
+  var autoShowed=false;
+  try{ autoShowed=localStorage.getItem('ny2027_showed')==='1'; }catch(err){}
   function tick(){
     var diff = target - Date.now();
     if(diff<=0){
       if(!document.body.classList.contains('arrived')){
         unlocked = true;
-        document.body.classList.remove('locked');
-        document.body.classList.add('arrived','dawn');
+        markArrived();
         hideLock();
-        document.getElementById('lightBtn').textContent='✦ 新年已至 · 再放一朵烟花';
-        if(!showLateBlessing()) celebrate();
+        if(!showLateBlessing()){
+          celebrate();
+          if(!autoShowed){ autoShowed=true; try{localStorage.setItem('ny2027_showed','1');}catch(err){} setTimeout(playShow,1100); }
+        }
       }
       return;
     }
@@ -870,7 +968,9 @@
     updateLockClock(diff);
   }
   tick();setInterval(tick,1000);
+  var forceAfter = (function(){try{return new URLSearchParams(location.search).get('after')==='1'}catch(err){return false}})();
   if(forceLate) showLateBlessing();
+  else if(forceAfter && testMode){ unlocked=true; markArrived(); hideLock(); celebrate(); setTimeout(playShow,900); }
 
   function pulseLight(){
     var wave=document.getElementById('lightwave'), flash=document.getElementById('flash');
@@ -882,7 +982,7 @@
     document.body.classList.add('dawn');
     pulseLight();
     var lightBtn=document.getElementById('lightBtn');
-    lightBtn.textContent='✦ 新年已点亮 · 再放一朵';
+    lightBtn.textContent='✦ 新年已点亮 · 再看一场烟花秀';
     var spots=[[0.18,0.30],[0.36,0.22],[0.54,0.32],[0.72,0.20],[0.86,0.34],
                [0.28,0.42],[0.48,0.40],[0.66,0.44],[0.80,0.40],
                [0.12,0.46],[0.44,0.18],[0.62,0.26],[0.92,0.44],[0.34,0.36]];
@@ -894,12 +994,58 @@
       },idx*175);
     });
   }
-  document.getElementById('lightBtn').addEventListener('click',celebrate);
-  document.getElementById('againBtn').addEventListener('click',function(){
-    var x=W*(0.25+Math.random()*0.5), y=H*(0.2+Math.random()*0.28);
-    if(reduce) launchFirework(x,y);
-    else rockets.push({x:x,y:H*0.88,vy:-8,target:y});
+  function playShow(){
+    if(!window.FireworkShow){
+      celebrate();
+      return;
+    }
+    window.FireworkShow.show({
+      lines:['钟芯尔','新年快乐'],
+      title:'✦ 这一场烟花，专门为你而放 ✦',
+      caption:'钟芯尔 · 新年快乐',
+      onEnd:function(){},
+      onClose:function(){}
+    });
+  }
+  document.getElementById('showBtn').addEventListener('click',playShow);
+  document.getElementById('showMainBtn').addEventListener('click',playShow);
+  document.getElementById('againBtn').addEventListener('click',playShow);
+  document.getElementById('lightBtn').addEventListener('click',function(){
+    if(!document.body.classList.contains('arrived')){
+      unlocked=true; markArrived(); hideLock();
+    }
+    celebrate();
+    setTimeout(playShow,650);
   });
+
+  /* ---------- 许愿灯（仅保存在本机，不上传） ---------- */
+  var wishInput=document.getElementById('wishInput');
+  var wishSaved=document.getElementById('wishSaved');
+  try{
+    var oldWish=localStorage.getItem('ny2027_wish');
+    if(oldWish) wishSaved.textContent='✦ 已收好你写下的那句：'+oldWish;
+  }catch(err){}
+  document.getElementById('wishBtn').addEventListener('click',function(){
+    var txt=(wishInput.value||'').trim();
+    if(!txt){ wishInput.focus(); toastWish('先写一句再点灯吧 ✦'); return; }
+    try{ localStorage.setItem('ny2027_wish',txt); }catch(err){}
+    wishSaved.textContent='✦ 已收好你写下的那句：'+txt;
+    wishInput.value='';
+    var lantern=document.createElement('div');
+    lantern.className='wish-lantern';
+    document.body.appendChild(lantern);
+    void lantern.offsetWidth; lantern.classList.add('go');
+    setTimeout(function(){ lantern.remove(); },4400);
+    var x=W*(0.35+Math.random()*0.3), y=H*0.28;
+    if(reduce) launchFirework(x,y);
+    else rockets.push({x:x,y:H*0.88,vy:-8.4,target:y,trail:[]});
+    toastWish('心愿灯已升空 ✦');
+  });
+  function toastWish(msg){
+    var w=document.getElementById('whisper');
+    w.textContent=msg; w.classList.add('show');
+    setTimeout(function(){ w.classList.remove('show'); w.textContent='好久不见，老朋友 ✦'; },2200);
+  }
 
   /* ---------- 八音盒（纯 Web Audio 合成，无外部音频） ---------- */
   var audioCtx=null, musicTimer=null, noteIdx=0, playing=false;
@@ -1006,6 +1152,6 @@
   });
 })();
 </script>
-    <script src="../preview_assets/nav-back.js?v=20261230141800" defer></script>
+    <script src="../preview_assets/nav-back.js?v=20261230143500" defer></script>
 </body>
 </html>
