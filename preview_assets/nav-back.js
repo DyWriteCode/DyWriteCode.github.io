@@ -5,7 +5,7 @@
 
   var css = [
     ':root{--nb-bg:rgba(18,28,46,.90);--nb-fg:#f2ece2;--nb-border:rgba(216,164,106,.42);--nb-accent:#e6bc82;--nb-shadow:0 10px 30px rgba(0,0,0,.28)}',
-    'html[data-theme="light"]{--nb-bg:rgba(255,251,244,.94);--nb-fg:#3c3027;--nb-border:rgba(181,101,75,.30);--nb-accent:#a66b43;--nb-shadow:0 10px 30px rgba(90,65,40,.16)}',
+    'html[data-theme="light"]{--nb-bg:rgba(255,251,244,.95);--nb-fg:#3c3027;--nb-border:rgba(156,95,52,.42);--nb-accent:#9c5f34;--nb-shadow:0 10px 30px rgba(90,65,40,.16)}',
     '.nb-wrap{position:fixed;left:16px;bottom:16px;z-index:94;display:flex;gap:8px;align-items:center;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}',
     '.nb-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid var(--nb-border);',
     'background:var(--nb-bg);color:var(--nb-fg);font-size:12px;letter-spacing:.04em;line-height:1;cursor:pointer;',
@@ -102,9 +102,57 @@
     wrap.appendChild(homeBtn);
   }
 
+  /* 同步全站外观设置：未引入 theme-ui 的老页面自动补齐外观面板 */
+  function syncUi() {
+    var prefix = rootPrefix();
+    try {
+      var t = localStorage.getItem('site_theme') === 'light' ? 'light' : 'dark';
+      var f = localStorage.getItem('site_festive') === 'on' ? 'on' : 'off';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.setAttribute('data-festive', f);
+    } catch (e) {}
+    if (document.getElementById('tuWrap')) return;
+    if (document.querySelector('link[href*="theme-ui.css"],script[src*="theme-ui.js"]')) return;
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = prefix + 'preview_assets/theme-ui.css';
+    document.head.appendChild(link);
+    var s = document.createElement('script');
+    s.src = prefix + 'preview_assets/theme-ui.js';
+    (document.head || document.body).appendChild(s);
+  }
+
+  /* 若右下角外观按钮压住了页面原有操作按钮，自动上移避让 */
+  function avoidOverlap() {
+    var wrap = document.getElementById('tuWrap'), fab = document.getElementById('tuFab');
+    if (!wrap || !fab || wrap.getAttribute('data-lift') === '1') return;
+    var r = fab.getBoundingClientRect();
+    var stack = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    var idx = -1;
+    for (var i = 0; i < stack.length; i++) {
+      if (stack[i].closest && stack[i].closest('#tuWrap')) { idx = i; break; }
+    }
+    if (idx < 0) return;
+    var beneath = null;
+    for (var j = idx + 1; j < stack.length; j++) {
+      if (stack[j].closest && stack[j].closest('#tuWrap')) continue;
+      beneath = stack[j];
+      break;
+    }
+    if (!beneath || beneath === document.body || beneath === document.documentElement) return;
+    if (beneath.closest && beneath.closest('button,a,input,select,textarea,[onclick]')) {
+      var base = parseInt(getComputedStyle(wrap).bottom, 10) || 16;
+      wrap.style.bottom = (base + 68) + 'px';
+      wrap.setAttribute('data-lift', '1');
+    }
+  }
+
   function mount() {
     if (!document.body || document.getElementById('nbWrap')) return;
     document.body.appendChild(wrap);
+    syncUi();
+    setTimeout(avoidOverlap, 500);
+    window.addEventListener('load', function () { setTimeout(avoidOverlap, 250); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
