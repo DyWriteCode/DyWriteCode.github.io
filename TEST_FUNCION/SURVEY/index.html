@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>问卷工作台 · TEST_FUNCION</title>
 <style>
-  :root{--line:#e9edf2;--ink:#1e293b;--muted:#64748b;--accent:#c48459;--accent-soft:#fdf3e9;--blue:#3b6fb6;--danger:#dc2626;--ok:#15803d}
+  :root{--line:#e9edf2;--ink:#1e293b;--muted:#52627a;--accent:#9c5f34;--accent-soft:#fdf3e9;--blue:#3b6fb6;--danger:#dc2626;--ok:#15803d}
   *{box-sizing:border-box;margin:0;padding:0}
   body{min-height:100vh;background:#fbfcfe;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:0 0 60px;line-height:1.6}
   .top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
@@ -45,7 +45,7 @@
   .form-card .t{font-size:16px;font-weight:600}
   .form-card .m{font-size:12px;color:var(--muted)}
   .form-card .ops{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px;border-top:1px solid #f1f5f9}
-  .empty{font-size:13px;color:#94a3b8;border:1px dashed #dbe2ea;border-radius:14px;padding:28px;text-align:center}
+  .empty{font-size:13px;color:#52627a;border:1px dashed #dbe2ea;border-radius:14px;padding:28px;text-align:center}
   .qcard{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fcfdff;margin-bottom:12px}
   .qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
   .qhead .idx{font-weight:600;color:var(--accent);font-size:14px}
@@ -496,7 +496,7 @@
 '  }catch(err){document.getElementById("mtitle").textContent="提交未完成";msg.textContent="❌ "+err.message;document.getElementById("dl").style.display="inline-block"}\n});\n'+
 'document.getElementById("close").onclick=function(){modal.classList.remove("show")};\n'+
 'document.getElementById("dl").onclick=function(){var blob=new Blob([jsonText],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="survey-"+CFG.slug+"-"+Date.now()+".json";a.click()};\n'+
-'})();\n</scr'+'ipt>\n</body>\n</html>';
+'})();\n</scr'+'ipt>\n<script src="/preview_assets/nav-back.js" defer></scr'+'ipt>\n</body>\n</html>';
   }
   $('btnPreview').addEventListener('click',function(){
     try{ $('previewFrame').srcdoc=buildSurveyHTML(buildConfig());$('previewBox').classList.add('show') }
@@ -674,5 +674,6 @@
   resetEditor(); updateConn(); loadForms();
 })();
 </script>
+<script src="../../preview_assets/nav-back.js" defer></script>
 </body>
 </html>

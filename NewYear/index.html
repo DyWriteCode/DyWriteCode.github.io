@@ -82,8 +82,11 @@
       linear-gradient(180deg,#fdfaf3 0%,#faf4e8 58%,#f3e8d8 100%);
   }
   html[data-theme="light"] .stars{opacity:.2}
-  html[data-theme="light"] .back{color:rgba(59,47,38,.66)}
-  html[data-theme="light"] header p,.foot{color:rgba(59,47,38,.62)}
+  html[data-theme="light"] .tag,html[data-theme="light"] header .en{color:#9c5f34}
+  html[data-theme="light"] header h1{color:#3b2f26}
+  html[data-theme="light"] .back{color:rgba(59,47,38,.86)}
+  html[data-theme="light"] header p{color:rgba(59,47,38,.82)}
+  html[data-theme="light"] .foot{color:rgba(59,47,38,.74)}
   html[data-festive="on"] .gift{border-color:rgba(231,181,110,.7);box-shadow:0 20px 50px rgba(0,0,0,.35),0 0 36px rgba(226,164,96,.2)}
   html[data-festive="on"] header h1::after{
     content:'2027';display:inline-block;vertical-align:middle;margin-left:12px;
@@ -120,6 +123,14 @@ var GIFTS = [
     href: '../NewYear2027/index.html',
     cover: '../NewYear2027/cover.jpg'
   }
+  ,{
+    to: 'FOR EVERYONE',
+    title: '给每一个人的元旦礼物',
+    desc: '不写名字、不限对象的一份通用祝福，也可以改成任意称呼与署名转赠。',
+    href: '../NewYearCommon/index.html',
+    cover: '../NewYear2027/cover.jpg',
+    filter: 'brightness(.72) saturate(1.25) sepia(.2)'
+  }
   /* 示例：
   ,{
     to: 'FOR SOMEONE',
@@ -137,6 +148,7 @@ var GIFTS = [
     a.className='gift';a.href=g.href;
     var cover=document.createElement('div');
     cover.className='gift__cover';cover.style.backgroundImage='url('+g.cover+')';
+    if(g.filter)cover.style.filter=g.filter;
     var shade=document.createElement('div');shade.className='gift__shade';
     var body=document.createElement('div');body.className='gift__body';
     var to=document.createElement('div');to.className='gift__to';to.textContent=g.to;
@@ -150,5 +162,6 @@ var GIFTS = [
 })();
 </script>
 <script src="../preview_assets/theme-ui.js?v=20261230045842"></script>
+    <script src="../preview_assets/nav-back.js" defer></script>
 </body>
 </html>

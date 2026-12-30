@@ -28,6 +28,7 @@
 
         .hero-section>* {
             width: 100%;
+            box-sizing: border-box;
         }
 
         /* 顶部与底部文字样式 */
@@ -209,6 +210,10 @@
       html[data-theme="dark"] .page-header a{color:#e7b56e;border-bottom-color:rgba(231,181,110,.4)}
       html[data-theme="dark"] .page-footer strong{color:#f0c793;border-bottom-color:rgba(240,199,147,.45)}
       html[data-theme="dark"] .card__background{filter:brightness(.78) saturate(1.08)}
+      html[data-theme="light"] .page-header,
+      html[data-theme="light"] .page-footer{color:#5c4e44}
+      html[data-theme="light"] .page-header a{color:#9c5f34;border-bottom-color:rgba(156,95,52,.42)}
+      html[data-theme="light"] .card__category{color:rgba(255,255,255,.85)}
       html[data-festive="on"] .background_color{
         background:
           radial-gradient(ellipse 90% 55% at 50% 108%,rgba(232,164,104,.36),transparent 72%),
@@ -237,24 +242,24 @@
         <div class="card-grid">
             <a class="card" data-password="20090907" href="dingyang/egg/index.html?v=20261230045842" id="customLink">
                 <div class="card__background"
-                    style="background-image: url(https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@575b37b/birthday/preview_assets/me.jpeg)">
+                    style="background-image: url(preview_assets/me.jpeg), linear-gradient(140deg,#1c2b46,#463142 60%,#6b4534)">
                 </div>
                 <div class="card__content">
                     <p class="card__category">To 自己</p>
                     <h3 class="card__heading">爱你老己</h3>
                     <img class="card__qrcode"
-                        src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@575b37b/birthday/preview_assets/me.jpeg?v=20261230045842" />
+                        src="preview_assets/me.jpeg?v=20261230045842" onerror="this.style.display='none'" />
                 </div>
             </a>
             <a class="card" href="zhongsinger/index.html?v=20261230045842" id="customLink2">
                 <div class="card__background"
-                    style="background-image: url(preview_assets/flower.jpg);">
+                    style="background-image: url(preview_assets/flower.jpg), linear-gradient(140deg,#1c2b46,#463142 60%,#6b4534);">
                 </div>
                 <div class="card__content">
                     <p class="card__category">To 钟芯尔</p>
                     <h3 class="card__heading">我的好朋友</h3>
                     <img class="card__qrcode"
-                        src="preview_assets/flower.jpg?v=20261230045842" />
+                        src="preview_assets/flower.jpg?v=20261230045842" onerror="this.style.display='none'" />
                 </div>
             </a>
         </div>
@@ -301,6 +306,7 @@
     </div>
     <script src="preview_assets/popup.js?v=20261230045842" type="text/javascript"></script>
     <script src="../preview_assets/theme-ui.js?v=20261230045842"></script>
+    <script src="../preview_assets/nav-back.js" defer></script>
 </body>
 
 </html>
