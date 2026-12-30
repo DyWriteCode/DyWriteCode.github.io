@@ -16,6 +16,14 @@
     ['#ffe9b8','#d5a6f2','#fff6e8'],
     ['#ffdaae','#9fd8e8','#fff9ea']
   ];
+  /* 特别礼物专属：在暖金基础上加入玫瑰粉、冰蓝、淡紫、蜜橙与薄荷绿 */
+  var PALETTES_GRAND=PALETTES.concat([
+    ['#ffd1e0','#ff8fb1','#fff0f5'],
+    ['#c9e4ff','#8fc7ff','#ffffff'],
+    ['#e6ccff','#b58cf0','#fff6ff'],
+    ['#ffe2a8','#ff9d6b','#fff3dd'],
+    ['#c8f5e4','#7fd8c0','#f2fffb']
+  ]);
 
   function ensure(){
     if(overlay) return;
@@ -162,26 +170,61 @@
   function flash(x,y,color,strength){
     flashes.push({x:x,y:y,r:8,max:110*(strength||1),life:0,color:color||'rgba(255,236,196,'});
   }
-  function burst(x,y,pal,scale){
+  function burst(x,y,pal,scale,type){
     scale=scale||1;
-    var n=Math.round((64+Math.random()*32)*scale);
-    for(var i=0;i<n;i++){
-      var ang=(Math.PI*2*i)/n+Math.random()*0.2;
-      var sp=(1.4+Math.random()*3.5)*scale;
-      sparks.push({
-        x:x,y:y,px:x,py:y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,
-        life:0,max:58+Math.random()*50,
-        color:i%3===0?pal[2]:(i%2?pal[0]:pal[1]),
-        r:(Math.random()*1.7+0.8)*scale,
-        split:scale>0.7&&Math.random()<0.08,pal:pal
-      });
+    if(type==='ring'){
+      /* 双环金菊：内外两圈同速、同角度均匀排开，炸出一朵规整的圆花 */
+      var ringsDef=[[58,1.0,84],[34,0.5,72]];
+      for(var ri=0;ri<ringsDef.length;ri++){
+        var cnt=Math.round(ringsDef[ri][0]*scale);
+        var kk=ringsDef[ri][1];
+        for(var j=0;j<cnt;j++){
+          var ang=(Math.PI*2*j)/cnt+(ri?Math.PI/cnt:0)+(Math.random()-0.5)*0.04;
+          var sp=(2.5+Math.random()*0.2)*kk*scale;
+          sparks.push({
+            x:x,y:y,px:x,py:y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,
+            life:0,max:ringsDef[ri][2]+Math.random()*20,
+            color:j%3===0?pal[2]:(j%2?pal[0]:pal[1]),
+            r:(Math.random()*0.55+0.72)*scale,
+            split:false,pal:pal,g:0.015,drag:0.983
+          });
+        }
+      }
+    }else if(type==='willow'){
+      /* 金色垂柳：慢速散开后象金丝一样缓缓垂落，拖出长长的光丝 */
+      var cn=Math.round(54*scale);
+      for(var w=0;w<cn;w++){
+        var wa=(Math.PI*2*w)/cn+Math.random()*0.24;
+        var ws=(1.15+Math.random()*1.55)*scale;
+        sparks.push({
+          x:x,y:y,px:x,py:y,
+          vx:Math.cos(wa)*ws, vy:Math.sin(wa)*ws*0.72-0.5,
+          life:0,max:98+Math.random()*56,
+          color:w%4===0?pal[2]:(w%2?pal[0]:pal[1]),
+          r:(Math.random()*0.75+0.8)*scale,
+          split:false,pal:pal,g:0.011,drag:0.987
+        });
+      }
+    }else{
+      var n=Math.round((64+Math.random()*32)*scale);
+      for(var i=0;i<n;i++){
+        var ang2=(Math.PI*2*i)/n+Math.random()*0.2;
+        var sp2=(1.4+Math.random()*3.5)*scale;
+        sparks.push({
+          x:x,y:y,px:x,py:y,vx:Math.cos(ang2)*sp2,vy:Math.sin(ang2)*sp2,
+          life:0,max:58+Math.random()*50,
+          color:i%3===0?pal[2]:(i%2?pal[0]:pal[1]),
+          r:(Math.random()*1.7+0.8)*scale,
+          split:scale>0.7&&Math.random()<0.08,pal:pal
+        });
+      }
     }
     sparks.push({x:x,y:y,px:x,py:y,vx:0,vy:0,life:0,max:16,color:'#fffaf0',r:4.5*scale,split:false,pal:pal});
     flash(x,y,'rgba(255,238,204,',scale);
   }
-  function shell(x,targetY,pal,scale){
-    if(reduce){ burst(x,targetY,pal||PALETTES[0],scale||0.8); return; }
-    rockets.push({x:x,y:H+18,vy:-(8.4+Math.random()*2.8),target:targetY,pal:pal||PALETTES[0],scale:scale||1,trail:[]});
+  function shell(x,targetY,pal,scale,type){
+    if(reduce){ burst(x,targetY,pal||PALETTES[0],scale||0.8,type); return; }
+    rockets.push({x:x,y:H+18,vy:-(8.4+Math.random()*2.8),target:targetY,pal:pal||PALETTES[0],scale:scale||1,type:type||'peony',trail:[]});
   }
   function at(sec,fn){ events.push({at:sec,fn:fn}); }
   function scheduleShow(){
@@ -192,15 +235,25 @@
                [0.15,0.20],[0.70,0.16],[0.34,0.20],[0.50,0.34]];
     slots.forEach(function(s,i){
       at(0.15+i*0.24,function(){
-        shell(W*s[0]+(Math.random()-0.5)*30,H*s[1],PALETTES[i%PALETTES.length],0.8+Math.random()*0.35);
+        if(grand){
+          shell(W*s[0]+(Math.random()-0.5)*30,H*s[1],PALETTES_GRAND[i%PALETTES_GRAND.length],0.9+Math.random()*0.4,i%4===0?'ring':'peony');
+        }else{
+          shell(W*s[0]+(Math.random()-0.5)*30,H*s[1],PALETTES[i%PALETTES.length],0.8+Math.random()*0.35);
+        }
       });
     });
     if(grand){
-      // 特别礼物：开场与中段多加几轮大礼花，整体更热闹
-      at(2.55,function(){ shell(W*0.5,H*0.2,PALETTES[2],1.05); });
-      at(3.12,function(){ shell(W*0.22,H*0.3,PALETTES[4],0.88); shell(W*0.78,H*0.27,PALETTES[0],0.88); });
-      at(3.85,function(){ shell(W*0.5,H*0.15,PALETTES[1],1.0); });
-      at(8.9,function(){ shell(W*0.18,H*0.24,PALETTES[3],0.85); shell(W*0.82,H*0.26,PALETTES[1],0.85); });
+      // 特别礼物：开场正中一轮双环金菊，两侧各自垂下一道金色柳瀑
+      at(0.55,function(){ shell(W*0.5,H*0.24,PALETTES_GRAND[0],1.35,'ring'); });
+      at(0.82,function(){ shell(W*0.22,H*0.34,PALETTES_GRAND[1],1.05,'willow'); shell(W*0.78,H*0.34,PALETTES_GRAND[6],1.05,'willow'); });
+      at(1.15,function(){ shell(W*0.5,H*0.16,PALETTES_GRAND[7],1.1,'ring'); });
+      // 中段：双环与垂柳交错，层层叠满整片夜空
+      at(2.45,function(){ shell(W*0.33,H*0.22,PALETTES_GRAND[2],1.0,'ring'); shell(W*0.67,H*0.22,PALETTES_GRAND[3],1.0,'ring'); });
+      at(2.95,function(){ shell(W*0.5,H*0.3,PALETTES_GRAND[4],1.15,'willow'); });
+      at(3.45,function(){ shell(W*0.14,H*0.3,PALETTES_GRAND[5],0.95,'ring'); shell(W*0.86,H*0.3,PALETTES_GRAND[0],0.95,'ring'); });
+      // 文字成形期间，左右再垂两帘金色柳瀑
+      at(8.75,function(){ shell(W*0.18,H*0.26,PALETTES_GRAND[2],1.05,'willow'); shell(W*0.82,H*0.26,PALETTES_GRAND[5],1.05,'willow'); });
+      at(9.35,function(){ shell(W*0.5,H*0.18,PALETTES_GRAND[3],1.2,'ring'); });
     }
     // 文字烟花：多束小礼花在文字将要出现的高度炸开，火星被字形轻轻收拢
     var pts=sampleLetters(opts.lines||['新年快乐']);
@@ -248,27 +301,42 @@
     var aroundEnd=grand?11.4:10.8;
     var aroundGap=grand?0.58:0.68;
     for(var t=5.6;t<aroundEnd;t+=aroundGap){
-      (function(k){
+      (function(k,seq){
         at(k,function(){
-          shell(W*(0.12+Math.random()*0.76),H*(0.14+Math.random()*0.36),PALETTES[Math.floor(Math.random()*PALETTES.length)],grand?0.68:0.55);
+          var pl=grand?PALETTES_GRAND[seq%PALETTES_GRAND.length]:PALETTES[Math.floor(Math.random()*PALETTES.length)];
+          shell(W*(0.12+Math.random()*0.76),H*(0.14+Math.random()*0.36),pl,grand?0.72:0.55,grand&&seq%3===0?'ring':undefined);
         });
-      })(t);
+      })(t,Math.round(t*100));
     }
     at(11.25,function(){
       var now=(performance.now()-t0)/1000;
       letters.forEach(function(p){ p.mode='fall'; p.fellAt=now; p.vx=(Math.random()-0.5)*0.9; p.vy=-0.3+Math.random()*0.5; });
     });
     at(11.35,function(){
-      var n=grand?10:7;
+      var n=grand?12:7;
       for(var i=0;i<n;i++){
-        (function(k){ setTimeout(function(){ shell(W*(0.08+0.84*k/Math.max(1,n-1)),H*(0.2+Math.random()*0.26),PALETTES[k%PALETTES.length],grand?1.1:0.95); },k*105); })(i);
+        (function(k){
+          setTimeout(function(){
+            var sx=W*(0.08+0.84*k/Math.max(1,n-1)), sy=H*(0.2+Math.random()*0.26);
+            if(grand){
+              var gpal=PALETTES_GRAND[Math.floor(Math.random()*PALETTES_GRAND.length)];
+              var gtype=k%3===1?'ring':(k%3===2?'willow':'peony');
+              shell(sx,sy,gpal,1.15,gtype);
+            }else{
+              shell(sx,sy,PALETTES[k%PALETTES.length],0.95);
+            }
+          },k*(grand?118:105));
+        })(i);
       }
     });
     if(grand){
-      at(12.15,function(){ shell(W*0.5,H*0.2,PALETTES[0],1.3); });
-      at(12.75,function(){ shell(W*0.3,H*0.3,PALETTES[4],1.0); shell(W*0.7,H*0.32,PALETTES[3],1.0); });
+      // 特别礼物的终章：中央巨型金柳垂落，左右双环齐放，正中再补两轮金菊收尾
+      at(12.35,function(){ shell(W*0.5,H*0.18,PALETTES_GRAND[0],1.5,'willow'); });
+      at(12.85,function(){ shell(W*0.24,H*0.28,PALETTES_GRAND[2],1.15,'ring'); shell(W*0.76,H*0.28,PALETTES_GRAND[5],1.15,'ring'); });
+      at(13.35,function(){ shell(W*0.38,H*0.2,PALETTES_GRAND[3],1.0,'ring'); shell(W*0.62,H*0.2,PALETTES_GRAND[1],1.0,'ring'); });
+      at(13.95,function(){ shell(W*0.5,H*0.24,PALETTES_GRAND[7],1.35,'willow'); });
     }
-    at(grand?14.4:13.8,function(){ finish(); });
+    at(grand?15.6:13.8,function(){ finish(); });
     events.sort(function(a,b){ return a.at-b.at; });
   }
 
@@ -344,21 +412,27 @@
       ro.y+=ro.vy; ro.vy+=0.024;
       ctx.fillStyle='#fff8e4';
       ctx.beginPath();ctx.arc(ro.x,ro.y,2.2,0,Math.PI*2);ctx.fill();
-      if(ro.y<=ro.target){ burst(ro.x,ro.y,ro.pal,ro.scale); rockets.splice(r,1); }
+      if(ro.y<=ro.target){ burst(ro.x,ro.y,ro.pal,ro.scale,ro.type); rockets.splice(r,1); }
     }
     // 普通烟花粒子
     for(var s=sparks.length-1;s>=0;s--){
       var sp=sparks[s];
       sp.px=sp.x; sp.py=sp.y;
+      var sdr=sp.drag||0.981, sgr=(sp.g===undefined?0.018:sp.g);
       sp.x+=sp.vx; sp.y+=sp.vy;
-      sp.vx*=0.981; sp.vy*=0.981; sp.vy+=0.018; sp.life++;
+      sp.vx*=sdr; sp.vy=sp.vy*sdr+sgr; sp.life++;
       var a=Math.max(0,1-sp.life/sp.max);
       ctx.globalAlpha=a*a;
       ctx.strokeStyle=sp.color; ctx.lineWidth=Math.max(0.5,sp.r*0.9);
-      ctx.beginPath();ctx.moveTo(sp.px,sp.py);ctx.lineTo(sp.x,sp.y);ctx.stroke();
+      if(sp.g!==undefined && sp.g<0.014){
+        /* 垂柳金丝：多拖出一小截光尾 */
+        ctx.beginPath();ctx.moveTo(sp.x-sp.vx*2.6,sp.y-sp.vy*2.6);ctx.lineTo(sp.x,sp.y);ctx.stroke();
+      }else{
+        ctx.beginPath();ctx.moveTo(sp.px,sp.py);ctx.lineTo(sp.x,sp.y);ctx.stroke();
+      }
       ctx.fillStyle=sp.color;
       ctx.beginPath();ctx.arc(sp.x,sp.y,sp.r*(0.35+0.65*a),0,Math.PI*2);ctx.fill();
-      if(sp.split && sp.life===Math.round(sp.max*0.5) && sparks.length<1100){
+      if(sp.split && sp.life===Math.round(sp.max*0.5) && sparks.length<(grand?1500:1100)){
         sp.split=false;
         for(var k=0;k<5;k++){
           var ka=Math.PI*2*k/5+Math.random()*0.4, ks=0.8+Math.random()*0.9;

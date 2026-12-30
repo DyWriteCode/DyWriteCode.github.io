@@ -35,6 +35,8 @@
   #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;transition:opacity 1.8s ease}
   body.dawn #sky{opacity:.22}
   body.dawn .hero .subtitle{color:#3f3028}
+  body.dawn .hero h1{color:#3a2c22;text-shadow:0 4px 24px rgba(255,246,230,.35)}
+  body.dawn .hero h1 .year{color:#9c5f34}
   body.dawn .btn-ghost{color:#4a3728;border-color:rgba(74,55,40,.38);background:rgba(255,248,236,.42)}
   body.dawn .scroll-hint{color:rgba(74,55,40,.58)}
   .wash{
@@ -82,31 +84,6 @@
     0%{transform:translate3d(-3%,-2%,0) scale(1) rotate(-2deg)}
     50%{transform:translate3d(2%,3%,0) scale(1.08) rotate(2deg)}
     100%{transform:translate3d(4%,-3%,0) scale(1.04) rotate(-1deg)}
-  }
-
-  /* 点亮瞬间的柔光波纹 */
-  .lightwave{
-    position:fixed;left:50%;top:52%;width:40px;height:40px;border-radius:50%;
-    transform:translate(-50%,-50%) scale(0);z-index:3;pointer-events:none;opacity:0;
-    border:1.5px solid rgba(255,224,172,.75);
-    box-shadow:0 0 60px rgba(255,206,146,.45),inset 0 0 40px rgba(255,206,146,.2);
-  }
-  .lightwave.go{animation:lightwave 1.9s cubic-bezier(.16,.7,.25,1) forwards}
-  .lightwave.extra{animation-duration:2.6s;border-color:rgba(255,224,170,.85);box-shadow:0 0 70px rgba(255,196,120,.5),inset 0 0 40px rgba(255,206,146,.24)}
-  @keyframes lightwave{
-    0%{opacity:.9;transform:translate(-50%,-50%) scale(0)}
-    70%{opacity:.45}
-    100%{opacity:0;transform:translate(-50%,-50%) scale(34)}
-  }
-  .flash{
-    position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;
-    background:radial-gradient(ellipse at 50% 52%,rgba(255,238,202,.6),transparent 65%);
-  }
-  .flash.go{animation:flashOnce 1.4s ease-out forwards}
-  @keyframes flashOnce{
-    0%{opacity:0}
-    18%{opacity:.75}
-    100%{opacity:0}
   }
 
   /* 地平线剪影 */
@@ -568,8 +545,6 @@
 <canvas id="sky"></canvas>
 <div class="motes" id="motes" aria-hidden="true"></div>
 <div class="dawn-glow"></div>
-<div class="lightwave" id="lightwave"></div>
-<div class="flash" id="flash"></div>
 <div class="horizon">
   <svg viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0,130 L0,92 Q120,66 240,88 T480,78 Q600,52 720,82 T980,76 Q1120,50 1260,84 T1440,80 L1440,130 Z" fill="rgba(8,14,25,.88)"/>
@@ -755,6 +730,7 @@
 <div class="test-badge" id="testBadge" title="点击恢复时间锁">测试模式 · 点击恢复锁定</div>
 
 <script src="../preview_assets/firework-text.js?v=20261230142437"></script>
+<script src="../preview_assets/light-up.js"></script>
 <script>
 (function(){
   'use strict';
@@ -1042,7 +1018,7 @@
         lateMask.classList.remove('show');void lateMask.offsetWidth;lateMask.classList.add('show');
       },550);
     } else {
-      celebrate();
+      celebrate(true);
       goStep(1);
     }
   }
@@ -1167,52 +1143,40 @@
   tick();setInterval(tick,1000);
   var forceAfter = (function(){try{return new URLSearchParams(location.search).get('after')==='1'}catch(err){return false}})();
   if(forceLate) showLateBlessing();
-  else if(forceAfter && testMode){ unlocked=true; markArrived(); hideLock(); celebrate(); goStep(1); }
+  else if(forceAfter && testMode){ unlocked=true; markArrived(); hideLock(); celebrate(true); goStep(1); }
 
-  function pulseLight(){
-    var wave=document.getElementById('lightwave'), flash=document.getElementById('flash');
-    [wave,flash].forEach(function(el){
-      el.classList.remove('go');void el.offsetWidth;el.classList.add('go');
-    });
-    /* 层层荡开的金色光波，让点亮更隆重 */
-    if(wave){
-      for(var k=0;k<3;k++){
-        (function(idx){
-          setTimeout(function(){
-            var c=wave.cloneNode(false);
-            c.removeAttribute('id');
-            c.className='lightwave extra';
-            document.body.appendChild(c);
-            void c.offsetWidth;
-            c.classList.add('go');
-            setTimeout(function(){ if(c.parentNode) c.parentNode.removeChild(c); },2800);
-          },240+idx*300);
-        })(k);
-      }
-    }
-  }
-  function celebrate(){
-    document.body.classList.add('dawn');
-    pulseLight();
+  function celebrate(skipLight){
     var lightBtn=document.getElementById('lightBtn');
-    lightBtn.textContent='✦ 新年已点亮 · 再看一场烟花秀';
-    var spots=[[0.18,0.30],[0.36,0.22],[0.54,0.32],[0.72,0.20],[0.86,0.34],
-               [0.28,0.42],[0.48,0.40],[0.66,0.44],[0.80,0.40],
-               [0.12,0.46],[0.44,0.18],[0.62,0.26],[0.92,0.44],[0.34,0.36]];
-    spots.forEach(function(pt,idx){
-      setTimeout(function(){
-        var x=W*pt[0], y=H*pt[1];
-        if(reduce) launchFirework(x,y);
-        else rockets.push({x:x,y:H*0.88,vy:-(8.6+Math.random()*2.4),target:y,trail:[]});
-      },idx*175);
-    });
+    if(lightBtn) lightBtn.textContent='✦ 新年已点亮 · 再看一场烟花秀';
+    var launched=false;
+    function burstAll(){
+      if(launched) return; launched=true;
+      document.body.classList.add('dawn');
+      var spots=[[0.18,0.30],[0.36,0.22],[0.54,0.32],[0.72,0.20],[0.86,0.34],
+                 [0.28,0.42],[0.48,0.40],[0.66,0.44],[0.80,0.40],
+                 [0.12,0.46],[0.44,0.18],[0.62,0.26],[0.92,0.44],[0.34,0.36]];
+      spots.forEach(function(pt,idx){
+        setTimeout(function(){
+          var x=W*pt[0], y=H*pt[1];
+          if(reduce) launchFirework(x,y);
+          else rockets.push({x:x,y:H*0.88,vy:-(8.6+Math.random()*2.4),target:y,trail:[]});
+        },idx*175);
+      });
+    }
+    /* 统一开灯：光球先靠近放大，再升上天空；升空途中天色渐亮，落进天空时绽放礼花 */
+    if(window.LightUp && !skipLight){
+      var dawnTimer=setTimeout(function(){ document.body.classList.add('dawn'); },1250);
+      window.LightUp.play({ grand:true, onLanded:function(){ clearTimeout(dawnTimer); burstAll(); } });
+    }else{
+      burstAll();
+    }
   }
   function playShow(autoAdvance){
     if(autoAdvance && showStarted) return;
     showStarted=true;
     clearAutoShow();
     if(!window.FireworkShow){
-      celebrate();
+      celebrate(true);
       if(autoAdvance) setStepTimer(function(){ if(curStep===1) goStep(2); },900);
       return;
     }
@@ -1246,10 +1210,15 @@
   document.getElementById('skipWish').addEventListener('click',function(){ goStep(6); });
   document.getElementById('lightBtn').addEventListener('click',function(){
     if(!document.body.classList.contains('arrived')){
-      unlocked=true; markArrived(); hideLock();
+      unlocked=true; hideLock();
+      document.body.classList.remove('locked');
+      document.body.classList.add('arrived');
+      var lb=document.getElementById('lightBtn');
+      if(lb) lb.textContent='✦ 新年已点亮 · 再看一场烟花秀';
     }
     celebrate();
-    goStep(1);
+    /* 等光球升上天空，再滑入第一幕 */
+    setTimeout(function(){ if(curStep===0) goStep(1); },3100);
   });
 
   /* ---------- 许愿灯（仅保存在本机，不上传） ---------- */
