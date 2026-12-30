@@ -1,0 +1,92 @@
+/* 全站外观设置面板与新年风格装饰层（独立作用域，不改动页面原有结构） */
+:root{
+  --tu-accent:#d8a46a;
+  --tu-accent-2:#b5654b;
+  --tu-panel-bg:rgba(18,28,46,.94);
+  --tu-panel-fg:#f2ece2;
+  --tu-panel-border:rgba(216,164,106,.38);
+  --tu-item-bg:rgba(255,255,255,.06);
+  --tu-item-active:rgba(216,164,106,.28);
+  --tu-shadow:0 18px 50px rgba(0,0,0,.34);
+}
+html[data-theme="light"]{
+  --tu-panel-bg:rgba(255,251,244,.96);
+  --tu-panel-fg:#3c3027;
+  --tu-panel-border:rgba(181,101,75,.28);
+  --tu-item-bg:rgba(120,90,60,.07);
+  --tu-item-active:rgba(216,164,106,.34);
+  --tu-shadow:0 18px 50px rgba(90,65,40,.16);
+}
+
+.tu-wrap{position:fixed;right:16px;bottom:16px;z-index:95;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.tu-fab{
+  width:46px;height:46px;border-radius:50%;border:1px solid var(--tu-panel-border);
+  background:var(--tu-panel-bg);color:var(--tu-accent);font-size:19px;cursor:pointer;
+  display:grid;place-items:center;box-shadow:var(--tu-shadow);backdrop-filter:blur(12px);
+  transition:transform .25s ease,box-shadow .25s ease,color .25s ease;
+  margin-left:auto;
+}
+.tu-fab:hover{transform:translateY(-2px) rotate(18deg)}
+.tu-fab.on{color:var(--tu-accent-2)}
+.tu-panel{
+  position:absolute;right:0;bottom:58px;width:226px;padding:16px;border-radius:18px;
+  background:var(--tu-panel-bg);color:var(--tu-panel-fg);
+  border:1px solid var(--tu-panel-border);box-shadow:var(--tu-shadow);
+  backdrop-filter:blur(16px);display:none;animation:tuIn .22s ease;
+}
+.tu-panel.show{display:block}
+@keyframes tuIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.tu-title{font-size:11px;letter-spacing:.22em;color:var(--tu-accent);margin-bottom:14px;text-align:center}
+.tu-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px}
+.tu-seg{display:flex;gap:4px;padding:3px;border-radius:10px;background:var(--tu-item-bg)}
+.tu-seg button{
+  border:0;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;
+  color:var(--tu-panel-fg);opacity:.65;background:transparent;transition:.2s;white-space:nowrap;
+}
+.tu-seg button.on{opacity:1;background:var(--tu-item-active);color:var(--tu-accent)}
+.tu-switch{
+  width:44px;height:25px;border-radius:999px;border:1px solid var(--tu-panel-border);
+  background:var(--tu-item-bg);cursor:pointer;position:relative;padding:0;transition:.25s;flex:none;
+}
+.tu-switch i{
+  position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;
+  background:var(--tu-panel-fg);opacity:.5;transition:.25s;
+}
+.tu-switch.on{background:var(--tu-item-active)}
+.tu-switch.on i{left:21px;opacity:1;background:var(--tu-accent)}
+.tu-hint{font-size:11px;opacity:.55;margin-top:12px;text-align:center;line-height:1.6}
+
+/* 新年风格装饰层：顶部金红丝带 + 缓慢飘落的小星与灯笼 */
+.tu-festive{
+  display:none;position:fixed;inset:0;z-index:92;pointer-events:none;overflow:hidden;
+}
+html[data-festive="on"] .tu-festive{display:block}
+.tu-festive::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,#b5453b,#e7b56e,#c94f43,#f0c98a,#b5453b);
+  box-shadow:0 2px 18px rgba(226,164,96,.45);
+}
+.tu-festive::after{
+  content:'✦ 2027 · 新年快乐 ✦';position:absolute;top:8px;left:50%;transform:translateX(-50%);
+  font-size:11px;letter-spacing:.22em;color:#e7b56e;white-space:nowrap;
+  text-shadow:0 1px 10px rgba(0,0,0,.45);opacity:.9;
+}
+.tu-flake{
+  position:absolute;top:-8vh;font-size:var(--tu-size,14px);color:var(--tu-color,#f0c98a);
+  opacity:var(--tu-op,.7);animation:tuFall var(--tu-dur,16s) linear infinite;
+  animation-delay:var(--tu-delay,0s);will-change:transform;
+}
+@keyframes tuFall{
+  0%{transform:translate3d(0,-10vh,0) rotate(0deg)}
+  50%{transform:translate3d(var(--tu-sway,20px),52vh,0) rotate(180deg)}
+  100%{transform:translate3d(0,112vh,0) rotate(360deg)}
+}
+@media(max-width:540px){
+  .tu-wrap{right:12px;bottom:12px}
+  .tu-fab{width:42px;height:42px;font-size:17px}
+  .tu-panel{width:210px;bottom:54px}
+}
+@media(prefers-reduced-motion:reduce){
+  .tu-flake{animation:none;display:none}
+  .tu-panel,.tu-fab{animation:none;transition:none}
+}
