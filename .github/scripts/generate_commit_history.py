@@ -39,65 +39,7 @@ def generate_html(commits):
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>📜 提交历史</title>
-    <style>
-        * {{ box-sizing: border-box; margin: 0; padding: 0; }}
-        body {{ font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: #f4f6f9; padding: 30px 20px; color: #1e293b; }}
-        .container {{ max-width: 1300px; margin: 0 auto; background: #ffffff; border-radius: 24px; box-shadow: 0 12px 40px rgba(0,0,0,0.06); padding: 28px 30px 36px; }}
-        .header {{ display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; border-bottom: 2px solid #edf2f7; padding-bottom: 16px; }}
-        .header h1 {{ font-size: 26px; font-weight: 600; display: flex; align-items: center; gap: 10px; }}
-        .header h1 small {{ font-size: 16px; font-weight: 400; color: #6b7a8f; }}
-        .commit-count {{ background: #eef2f6; padding: 6px 16px; border-radius: 40px; font-size: 14px; color: #334155; font-weight: 500; }}
-        .search-area {{
-            position: sticky;
-            top: 0;
-            z-index: 10;
-            background: #f8fafc;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 22px;
-            padding: 6px 16px 6px 20px;
-            border-radius: 60px;
-            border: 1px solid #e2e8f0;
-            transition: border-color 0.2s, box-shadow 0.2s;
-            backdrop-filter: blur(4px);
-            border-bottom: 1px solid #d1d9e6;
-        }}
-        .search-area:focus-within {{ border-color: #3b82f6; box-shadow: 0 0 0 4px rgba(59,130,246,0.12); }}
-        .search-area .search-icon {{ font-size: 18px; color: #94a3b8; flex-shrink: 0; }}
-        .search-area input {{ flex: 1; border: none; background: transparent; padding: 12px 0; font-size: 16px; outline: none; color: #0f172a; min-width: 160px; }}
-        .search-area input::placeholder {{ color: #94a3b8; font-weight: 400; }}
-        .search-meta {{ display: flex; align-items: center; gap: 10px; flex-shrink: 0; }}
-        .search-meta .match-info {{ font-size: 14px; color: #475569; min-width: 60px; text-align: center; user-select: none; }}
-        .search-meta .nav-btn {{ background: transparent; border: 1px solid #d1d9e6; border-radius: 6px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; color: #334155; transition: background 0.15s, border-color 0.15s; }}
-        .search-meta .nav-btn:hover:not(:disabled) {{ background: #eef2f6; border-color: #b0c0d0; }}
-        .search-meta .nav-btn:disabled {{ opacity: 0.3; cursor: not-allowed; }}
-        .search-meta .clear-btn {{ background: transparent; border: none; color: #94a3b8; font-size: 18px; cursor: pointer; padding: 0 4px; transition: color 0.15s; display: none; }}
-        .search-meta .clear-btn.visible {{ display: inline-block; }}
-        .search-meta .clear-btn:hover {{ color: #475569; }}
-        .table-wrap {{ overflow-x: auto; border-radius: 16px; border: 1px solid #edf2f7; background: #ffffff; }}
-        table {{ width: 100%; border-collapse: collapse; font-size: 14px; min-width: 600px; }}
-        th {{ text-align: left; padding: 14px 18px; background: #f8fafc; font-weight: 600; color: #1e293b; border-bottom: 2px solid #e2e8f0; position: sticky; top: 0; z-index: 2; }}
-        td {{ padding: 12px 18px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; transition: background 0.15s; cursor: default; }}
-        tr:last-child td {{ border-bottom: none; }}
-        tr.hidden {{ display: none; }}
-        tr.current-match td {{ background: #fef9e7 !important; outline: 2px solid #facc15; outline-offset: -2px; }}
-        tr[data-hash] {{ cursor: pointer; }}
-        tr[data-hash]:hover td {{ background: #f1f5f9; }}
-        .highlight {{ background: #fde047; padding: 0 2px; border-radius: 2px; font-weight: 500; }}
-        .author-tag {{ display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 8px; border-radius: 40px; font-weight: 500; font-size: 13px; background: #eef2f6; color: #1e293b; }}
-        .author-tag .avatar {{ width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #fff; flex-shrink: 0; }}
-        .hash {{ font-family: 'JetBrains Mono', 'Cascadia Code', monospace; background: #f1f5f9; padding: 2px 8px; border-radius: 12px; font-size: 13px; color: #1e293b; letter-spacing: 0.2px; }}
-        .date {{ color: #475569; font-size: 13px; white-space: nowrap; }}
-        .subject {{ max-width: 380px; word-break: break-word; }}
-        .no-results {{ text-align: center; padding: 40px 20px; color: #94a3b8; font-size: 16px; }}
-        @media (max-width: 680px) {{ .container {{ padding: 18px 14px; }} .header {{ flex-direction: column; align-items: stretch; }} .header h1 {{ font-size: 22px; }} .search-area {{ padding: 4px 12px 4px 16px; border-radius: 40px; }} .search-meta .match-info {{ min-width: 44px; font-size: 13px; }} .search-meta .nav-btn {{ width: 28px; height: 28px; font-size: 14px; }} th, td {{ padding: 10px 12px; font-size: 13px; }} .author-tag {{ font-size: 12px; padding: 2px 10px 2px 6px; }} .hash {{ font-size: 12px; }} }}
-        @media (max-width: 480px) {{ .table-wrap {{ border-radius: 12px; }} table {{ font-size: 12px; min-width: 480px; }} .subject {{ max-width: 140px; }} }}
-        .table-wrap::-webkit-scrollbar {{ height: 6px; }}
-        .table-wrap::-webkit-scrollbar-thumb {{ background: #d1d9e6; border-radius: 12px; }}
-        .table-wrap::-webkit-scrollbar-track {{ background: #f1f5f9; }}
-    </style>
+    <link rel="stylesheet" href="preview_assets/commit-history.css?v=20261230182500">
 </head>
 <body>
 <div class="container">
@@ -107,7 +49,7 @@ def generate_html(commits):
     </div>
     <div class="search-area">
         <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="搜索哈希、作者、备注或日期… (支持 hash:|h:, author:|a:, subject:|s:, date:|d: 前缀)" autofocus>
+        <input type="text" id="searchInput" placeholder="搜索哈希、作者、备注或日期…" title="支持 hash: / h:、author: / a:、subject: / s:、date: / d: 前缀" autofocus>
         <div class="search-meta">
             <span class="match-info" id="matchInfo">0 / 0</span>
             <button class="nav-btn" id="prevBtn" title="上一个匹配 (Shift+Enter)">↑</button>
@@ -117,7 +59,7 @@ def generate_html(commits):
     </div>
     <div class="table-wrap">
         <table>
-            <thead><tr><th style="width:12%;">哈希</th><th style="width:16%;">作者</th><th style="width:22%;">日期</th><th style="flex:1;">备注</th></tr></thead>
+            <thead><tr><th style="width:10%;">哈希</th><th style="width:19%;">作者</th><th style="width:21%;">日期</th><th style="flex:1;">备注</th></tr></thead>
             <tbody id="commitBody"></tbody>
         </table>
         <div id="noResult" class="no-results" style="display:none;">🔎 没有匹配的提交</div>

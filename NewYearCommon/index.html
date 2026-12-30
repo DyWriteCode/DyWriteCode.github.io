@@ -60,7 +60,7 @@
 
   /* ---------- 固定分幕舞台：一屏一幕，不能自由翻页，完成当前幕自动滑入下一幕 ---------- */
   html,body{height:100%;overflow:hidden}
-  .stage{position:fixed;inset:0;z-index:1;overflow:hidden}
+  .stage{position:fixed;inset:0;z-index:1;overflow:hidden;overflow:clip}
   .step{
     position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
     padding:calc(64px + env(safe-area-inset-top)) 0 calc(74px + env(safe-area-inset-bottom));
@@ -384,6 +384,19 @@
     .lamp-hint{font-size:11px;letter-spacing:.08em}
     .lamp-pop{width:calc(100% - 26px);bottom:38px}
     .step-title{font-size:21px;margin-top:12px}
+  }
+  /* 较矮的电脑窗口（如 1280×720 / 1366×768）收紧纵向间距，保证每幕完整可见 */
+  @media(max-height:780px){
+    .step{padding-top:52px;padding-bottom:56px}
+    .step-title{font-size:clamp(20px,2.4vw,26px);margin-top:8px;line-height:1.4}
+    .lamp-sky{height:296px}
+    .lamp-sky{margin-top:14px}
+    .step-next{margin-top:12px;padding:8px 18px}
+    .flow-hint{margin-top:12px}
+    .show-box,.wish-box{margin-top:14px;padding:20px 24px}
+    .card{margin-top:20px}
+    .fortune{margin-top:14px;min-height:150px}
+    .lamp-pop{bottom:30px;padding:12px 16px 10px}
   }
   @media(prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
