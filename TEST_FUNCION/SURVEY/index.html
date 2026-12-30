@@ -199,8 +199,8 @@
   </div>
 </div>
 
-<script src="./assets/cipher.js?v=20261230144028"></script>
-<script src="./assets/common.js?v=20261230144028"></script>
+<script src="./assets/cipher.js?v=20261230152033"></script>
+<script src="./assets/common.js?v=20261230152033"></script>
 <script>
 (function(){
   var C=window.SurveyCommon, BASE='TEST_FUNCION/SURVEY/FORMS/', DATA='TEST_FUNCION/SURVEY/DATA/';
@@ -419,7 +419,7 @@
     var cipher=String(window.SURVEY_CIPHER||'').replace(/[^A-Za-z0-9+/=]/g,'');
     return '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="UTF-8">\n'+
 '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>'+esc(cfg.title)+'</title>\n'+
-'<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js?v=20261230144028"></scr'+'ipt>\n'+
+'<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js?v=20261230152033"></scr'+'ipt>\n'+
 '<style>\n*{box-sizing:border-box;margin:0;padding:0}\n'+
 'body{min-height:100vh;background:linear-gradient(145deg,#f7f9fc,#eaf0f8);color:#1e293b;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:24px 14px 50px;line-height:1.7}\n'+
 '.card{max-width:720px;margin:0 auto;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.7);border-radius:22px;padding:28px 22px;box-shadow:0 20px 55px rgba(15,35,65,.09)}\n'+
@@ -496,7 +496,7 @@
 '  }catch(err){document.getElementById("mtitle").textContent="提交未完成";msg.textContent="❌ "+err.message;document.getElementById("dl").style.display="inline-block"}\n});\n'+
 'document.getElementById("close").onclick=function(){modal.classList.remove("show")};\n'+
 'document.getElementById("dl").onclick=function(){var blob=new Blob([jsonText],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="survey-"+CFG.slug+"-"+Date.now()+".json";a.click()};\n'+
-'})();\n</scr'+'ipt>\n<script src="/preview_assets/nav-back.js?v=20261230144028" defer></scr'+'ipt>\n</body>\n</html>';
+'})();\n</scr'+'ipt>\n<script src="/preview_assets/nav-back.js?v=20261230152033" defer></scr'+'ipt>\n</body>\n</html>';
   }
   $('btnPreview').addEventListener('click',function(){
     try{ $('previewFrame').srcdoc=buildSurveyHTML(buildConfig());$('previewBox').classList.add('show') }
@@ -674,6 +674,6 @@
   resetEditor(); updateConn(); loadForms();
 })();
 </script>
-<script src="../../preview_assets/nav-back.js?v=20261230144028" defer></script>
+<script src="../../preview_assets/nav-back.js?v=20261230152033" defer></script>
 </body>
 </html>
