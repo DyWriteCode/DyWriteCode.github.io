@@ -98,7 +98,43 @@
     vg.addColorStop(1,'rgba(255,180,110,0)');
     vc.fillStyle=vg; vc.fillRect(0,0,256,256);
 
-    SPR={orb:orb, spark:sp, star:star, wave:wave, vig:vig};
+    /* 心愿灯：与万家灯火 .lamp 完全一致的造型（暖色灯体 + 底部小尾巴 + 柔光晕）
+       256×256 贴图，灯体高 21×2.4=50.4px，中心在 (128,128) */
+    var lantern=mk(256), lc=lantern.getContext('2d');
+    var LS=2.4, bw=15*LS, bh=21*LS, lx0=128, ly0=128;
+    /* 对应 box-shadow: 0 0 30px 12px rgba(255,170,90,.16) 与 0 0 14px 5px rgba(255,196,120,.45) */
+    var LR2=bh*0.5+42*LS;
+    var lg2=lc.createRadialGradient(lx0,ly0,0,lx0,ly0,LR2);
+    lg2.addColorStop(0,'rgba(255,170,90,0.17)');
+    lg2.addColorStop(0.5,'rgba(255,170,90,0.11)');
+    lg2.addColorStop(1,'rgba(255,170,90,0)');
+    lc.fillStyle=lg2; lc.fillRect(0,0,256,256);
+    var LR1=bh*0.5+19*LS;
+    var lg1=lc.createRadialGradient(lx0,ly0,0,lx0,ly0,LR1);
+    lg1.addColorStop(0,'rgba(255,196,120,0.46)');
+    lg1.addColorStop(0.55,'rgba(255,196,120,0.30)');
+    lg1.addColorStop(1,'rgba(255,196,120,0)');
+    lc.fillStyle=lg1; lc.fillRect(0,0,256,256);
+    /* .lamp__glow：46×46 的柔光晕 */
+    var LG=46*LS*0.5;
+    var lgg=lc.createRadialGradient(lx0,ly0,0,lx0,ly0,LG);
+    lgg.addColorStop(0,'rgba(255,206,132,0.34)');
+    lgg.addColorStop(0.42,'rgba(255,186,110,0.14)');
+    lgg.addColorStop(0.7,'rgba(255,186,110,0)');
+    lgg.addColorStop(1,'rgba(255,186,110,0)');
+    lc.fillStyle=lgg; lc.beginPath(); lc.arc(lx0,ly0,LG,0,TAU); lc.fill();
+    /* 底部小尾巴 */
+    lc.fillStyle='rgba(255,220,170,0.62)';
+    lc.beginPath(); lc.ellipse(lx0, ly0+bh/2+2*LS, 1*LS, 2*LS, 0, 0, TAU); lc.fill();
+    /* 灯体：radial-gradient(circle at 50% 34%, #fff8dc, #f8bd6d 60%, #d97c50) */
+    var lbg=lc.createRadialGradient(lx0,ly0-0.16*bh,0,lx0,ly0-0.16*bh,bh*1.16);
+    lbg.addColorStop(0,'#fff8dc');
+    lbg.addColorStop(0.6,'#f8bd6d');
+    lbg.addColorStop(1,'#d97c50');
+    lc.fillStyle=lbg;
+    lc.beginPath(); lc.ellipse(lx0,ly0,bw/2,bh/2,0,0,TAU); lc.fill();
+
+    SPR={orb:orb, spark:sp, star:star, wave:wave, vig:vig, lantern:lantern};
     return SPR;
   }
 
@@ -161,15 +197,43 @@
     var g=st.grand, TT=st.times, wish=st.mode==='wish';
 
     var Rmax=wish
-      ? Math.min(W*0.27,H*0.21,215)*(g?1.08:1)
+      ? Math.min(W*0.30,H*0.26,170)
       : Math.min(W*0.32,H*0.24,250)*(g?1.08:1);
     var tcx=W*0.5, tcy=H*0.58, skyX=st.skyX, skyY=st.skyY;
 
     ctx.clearRect(0,0,W,H);
     ctx.globalCompositeOperation='lighter';
 
-    var phase=0, x=tcx, y=tcy, r=0, bright=0, v=0;
-    if(t<TT.ignite){
+    var phase=0, x=tcx, y=tcy, r=0, bright=0, v=0, lampH=0, rot=0, swayX=0;
+    if(wish){
+      /* 心愿灯：全程都是“万家灯火”里那种暖色小灯——点亮 → 靠近放大 → 远离升空 → 落进夜空 */
+      if(t<TT.ignite){
+        var w0=t/TT.ignite;
+        lampH=20+18*w0; bright=0.45+0.4*w0; phase=0;
+        y=tcy-H*0.02;
+      }else if(t<TT.near){
+        var w1=(t-TT.ignite)/(TT.near-TT.ignite), we=smooth(w1);
+        lampH=38+(Rmax-38)*we;
+        bright=0.85+0.15*we; phase=1;
+        y=tcy-H*0.02-H*0.04*we;
+        rot=Math.sin(t*2.6)*0.05*we;
+        swayX=Math.sin(t*2.2)*lampH*0.06*we;
+      }else if(t<TT.land){
+        v=(t-TT.near)/(TT.land-TT.near);
+        var we2=1-Math.pow(1-v,2.2);
+        lampH=Math.max(28,Rmax*Math.pow(1-we2,2.0)+28);
+        x=tcx+(skyX-tcx)*we2;
+        y=(tcy-H*0.02-H*0.04)+(skyY-(tcy-H*0.02-H*0.04))*we2;
+        bright=1-0.06*v; phase=2;
+        rot=Math.sin(t*3.0)*(0.05+0.06*v);
+        swayX=Math.sin(t*2.4)*lampH*0.14*(0.35+v*0.65);
+        trail.push({x:x,y:y,r:lampH*0.34});
+        if(trail.length>28) trail.shift();
+      }else{
+        phase=3; lampH=24;
+      }
+      r=lampH*0.34;
+    }else if(t<TT.ignite){
       var u0=t/TT.ignite;
       r=5+10*u0; bright=0.3+0.4*u0; phase=0;
     }else if(t<TT.near){
@@ -217,14 +281,14 @@
     }
 
     /* 靠近途中：从光球处一圈圈荡开的小光波 */
-    while(t>st.nextRing && phase<3){
+    while(!wish && t>st.nextRing && phase<3){
       rings.push({born:t,x:x,y:y,r:Math.max(r*0.95,12),dur:wish?1.05:0.95});
       st.nextRing += wish?0.42:(g?0.26:0.34);
     }
 
     /* 1) 环境泛光：越靠近屏幕，画面被照得越亮 */
     if(phase>0 && phase<3){
-      var near=Math.min(1,r/Rmax);
+      var near=wish?Math.min(1,lampH/Rmax):Math.min(1,r/Rmax);
       var va=(phase===1?0.24:0.24*Math.max(0,1-v*0.75))*Math.pow(near,1.5)*bright*(wish?0.62:1);
       if(va>0.006){
         ctx.globalAlpha=va;
@@ -274,8 +338,8 @@
       }
     }
 
-    /* 5) 光球本体 + 十字星芒 */
-    if(phase<3){
+    /* 5) 光球本体 + 十字星芒（首屏“点亮第一束光”） */
+    if(phase<3 && !wish){
       var orbSize=r*7;
       ctx.globalAlpha=Math.min(1,bright);
       ctx.drawImage(SPR.orb, x-orbSize/2, y-orbSize/2, orbSize, orbSize);
@@ -298,6 +362,19 @@
         ctx.setLineDash([]);
         ctx.restore();
       }
+    }
+
+    /* 5b) 心愿灯：直接画万家灯火里的那盏灯（暖色灯体 + 小尾巴 + 柔光晕） */
+    if(wish && phase<3){
+      var lsize=lampH*(256/(21*2.4));
+      ctx.globalCompositeOperation='source-over';
+      ctx.globalAlpha=Math.min(1,bright);
+      ctx.save();
+      ctx.translate(x+swayX, y);
+      ctx.rotate(rot);
+      ctx.drawImage(SPR.lantern, -lsize/2, -lsize/2, lsize, lsize);
+      ctx.restore();
+      ctx.globalCompositeOperation='lighter';
     }
 
     /* 6) 溅出的细碎星火 */
@@ -327,22 +404,38 @@
         st.landed=true;
         trail.length=0;
         document.body.classList.remove('lighting');
-        rings.push({born:t,x:skyX,y:skyY,r:14,dur:1.2});
-        emitSparks(skyX,skyY,4,0,0,g?36:22,1.5,g);
+        if(!wish) rings.push({born:t,x:skyX,y:skyY,r:14,dur:1.2});
+        emitSparks(skyX,skyY,4,0,0,wish?(g?12:8):(g?36:22),1.5,g);
         if(st.onLanded){ try{ st.onLanded(); }catch(err){} }
       }
       var age=t-TT.land;
-      var fade = age<0.3 ? age/0.3 : (age>st.hold ? Math.max(0,1-(age-st.hold)/0.5) : 1);
+      /* 心愿灯升空后直接悬在夜空里（不再淡入，避免闪一下），停留片刻后淡出 */
+      var fade = wish ? (age>st.hold ? Math.max(0,1-(age-st.hold)/0.5) : 1)
+                      : (age<0.3 ? age/0.3 : (age>st.hold ? Math.max(0,1-(age-st.hold)/0.5) : 1));
       if(fade>0){
-        var tw=0.76+0.24*Math.sin(t*5.2);
-        var a=fade*tw;
-        var R=wish?(g?78:58):(g?92:70);
-        ctx.globalAlpha=Math.min(1,a*0.8);
-        var gs=R*3.2;
-        ctx.drawImage(SPR.orb, skyX-gs/2, skyY-gs/2, gs, gs);
-        var stSize=R*5.4;
-        ctx.globalAlpha=Math.min(1,a);
-        ctx.drawImage(SPR.star, skyX-stSize/2, skyY-stSize/2, stSize, stSize);
+        if(wish){
+          var lsz=24*(256/(21*2.4));
+          var lsw=Math.sin(t*2.4)*24*0.16;
+          var lrot=Math.sin(t*2.8)*0.075;
+          ctx.globalCompositeOperation='source-over';
+          ctx.globalAlpha=fade;
+          ctx.save();
+          ctx.translate(skyX+lsw, skyY+Math.sin(t*1.7)*4);
+          ctx.rotate(lrot);
+          ctx.drawImage(SPR.lantern, -lsz/2, -lsz/2, lsz, lsz);
+          ctx.restore();
+          ctx.globalCompositeOperation='lighter';
+        }else{
+          var tw=0.76+0.24*Math.sin(t*5.2);
+          var a=fade*tw;
+          var R=g?92:70;
+          ctx.globalAlpha=Math.min(1,a*0.8);
+          var gs=R*3.2;
+          ctx.drawImage(SPR.orb, skyX-gs/2, skyY-gs/2, gs, gs);
+          var stSize=R*5.4;
+          ctx.globalAlpha=Math.min(1,a);
+          ctx.drawImage(SPR.star, skyX-stSize/2, skyY-stSize/2, stSize, stSize);
+        }
       }
     }
 
