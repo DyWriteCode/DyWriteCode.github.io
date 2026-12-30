@@ -40,13 +40,12 @@
   var st = document.createElement('style');
   st.textContent = [
     '.gb-fab{position:fixed;left:16px;bottom:64px;z-index:94;display:inline-flex;align-items:center;gap:6px;',
-    'padding:9px 14px;border-radius:999px;cursor:pointer;font-size:12px;letter-spacing:.04em;line-height:1;',
+    'padding:9px 14px;border-radius:999px;cursor:pointer;font-size:12px;letter-spacing:.04em;line-height:1;border:0;',
     'font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;',
-    'background:var(--nb-bg,rgba(18,28,46,.9));color:var(--nb-fg,#f2ece2);',
-    'border:1px solid var(--nb-border,rgba(216,164,106,.42));',
+    'background:var(--nb-bg,rgba(18,28,46,.82));color:var(--nb-fg,#f2ece2);',
     'box-shadow:var(--nb-shadow,0 10px 30px rgba(0,0,0,.28));backdrop-filter:blur(12px);',
-    'transition:transform .22s ease,border-color .22s ease,color .22s ease}',
-    '.gb-fab:hover{transform:translateY(-2px);border-color:var(--nb-accent,#e6bc82);color:var(--nb-accent,#e6bc82)}',
+    'transition:transform .22s ease,color .22s ease}',
+    '.gb-fab:hover{transform:translateY(-2px);color:var(--nb-accent,#e6bc82)}',
     '.gb-fab .gb-ico{font-size:14px;line-height:1;color:var(--nb-accent,#e6bc82)}',
     '@media(max-width:540px){.gb-fab{left:12px;bottom:58px;padding:8px 11px;font-size:11px}}'
   ].join('');

@@ -137,7 +137,7 @@
   }
   html[data-theme="light"] .wish-box input{background:rgba(255,255,255,.75)}
   .wish-box input:focus{border-color:var(--w)}
-  .wish-saved{margin-top:14px;font-family:var(--serif);font-size:14px;color:var(--w);line-height:1.8}
+  .wish-saved{margin-top:14px;min-height:26px;font-family:var(--serif);font-size:14px;color:var(--w);line-height:1.8}
   .wish-lantern{
     position:fixed;left:50%;bottom:-80px;z-index:45;pointer-events:none;
     width:26px;height:34px;border-radius:48% 48% 44% 44%;
@@ -151,10 +151,112 @@
     100%{opacity:0;transform:translateX(-42%) translateY(-105vh) scale(.55)}
   }
   .fortune{
-    width:100%;margin-top:20px;padding:22px 24px;border-radius:18px;
+    width:100%;margin-top:20px;padding:22px 24px;border-radius:18px;min-height:172px;
+    display:flex;flex-direction:column;justify-content:center;
     border:1px dashed var(--line);background:var(--card);animation:rise .5s both;
   }
   .fortune[hidden]{display:none}
+  .fortune__placeholder{font-family:var(--serif);font-size:13px;letter-spacing:.12em;color:var(--fg-dim);line-height:1.9;text-align:center}
+  .fortune__placeholder[hidden]{display:none}
+  #fortuneBody[hidden]{display:none}
+
+  /* ---------- 固定流程 · 第四幕 万家灯火（心愿灯弹幕） ---------- */
+  .lamp-sky{
+    position:relative;width:100%;height:420px;margin-top:20px;border-radius:24px;overflow:hidden;
+    border:1px solid var(--line);isolation:isolate;animation:rise .6s both;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 100%,rgba(232,164,104,.24),transparent 72%),
+      radial-gradient(ellipse 60% 45% at 18% 12%,rgba(120,148,214,.16),transparent 70%),
+      linear-gradient(180deg,rgba(5,10,22,.94) 0%,rgba(12,23,46,.92) 55%,rgba(24,32,52,.9) 100%);
+    box-shadow:inset 0 0 80px rgba(0,0,0,.35);
+  }
+  html[data-theme="light"] .lamp-sky{
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 100%,rgba(232,164,104,.3),transparent 72%),
+      linear-gradient(180deg,rgba(58,49,74,.94) 0%,rgba(49,58,86,.92) 55%,rgba(78,66,72,.9) 100%);
+    box-shadow:inset 0 0 60px rgba(0,0,0,.18);
+  }
+  .lamp-sky::before{
+    content:'';position:absolute;inset:0;pointer-events:none;opacity:.75;
+    background-image:
+      radial-gradient(1.2px 1.2px at 12% 18%,rgba(255,244,222,.8),transparent),
+      radial-gradient(1px 1px at 28% 8%,rgba(255,244,222,.55),transparent),
+      radial-gradient(1.4px 1.4px at 44% 24%,rgba(255,244,222,.7),transparent),
+      radial-gradient(1px 1px at 62% 12%,rgba(255,244,222,.6),transparent),
+      radial-gradient(1.2px 1.2px at 78% 20%,rgba(255,244,222,.75),transparent),
+      radial-gradient(1px 1px at 90% 9%,rgba(255,244,222,.5),transparent),
+      radial-gradient(1px 1px at 8% 42%,rgba(255,244,222,.45),transparent),
+      radial-gradient(1.2px 1.2px at 70% 38%,rgba(255,244,222,.5),transparent);
+  }
+  .lamp-field{position:absolute;inset:0;overflow:hidden;z-index:1}
+  .lamp{
+    position:absolute;bottom:-56px;left:var(--x,50%);width:46px;height:46px;padding:0;margin-left:-23px;
+    border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:2;
+    animation:lampRise var(--dur,18s) linear var(--delay,0s) infinite;
+  }
+  .lamp__inner{
+    position:absolute;inset:0;display:grid;place-items:center;
+    animation:lampSway var(--sway,6s) ease-in-out infinite alternate;
+  }
+  .lamp__glow{
+    position:absolute;width:46px;height:46px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,206,132,.34) 0%,rgba(255,186,110,.14) 42%,transparent 70%);
+    transition:transform .25s ease,opacity .25s ease;
+  }
+  .lamp__body{
+    position:relative;width:15px;height:21px;border-radius:50% 50% 46% 46%;
+    background:radial-gradient(circle at 50% 34%,#fff8dc,#f8bd6d 60%,#d97c50);
+    box-shadow:0 0 14px 5px rgba(255,196,120,.45),0 0 30px 12px rgba(255,170,90,.16);
+    transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .lamp__body::after{
+    content:'';position:absolute;left:50%;bottom:-4px;width:2px;height:4px;border-radius:2px;
+    background:rgba(255,220,170,.6);transform:translateX(-50%);
+  }
+  .lamp:hover .lamp__body,.lamp:focus-visible .lamp__body{
+    transform:scale(1.18);box-shadow:0 0 20px 8px rgba(255,206,140,.62),0 0 44px 18px rgba(255,170,90,.24);
+  }
+  .lamp.is-open{animation-play-state:paused}
+  .lamp.is-open .lamp__inner{animation-play-state:paused}
+  .lamp.is-open .lamp__body{
+    transform:scale(1.22);box-shadow:0 0 22px 9px rgba(255,214,150,.72),0 0 48px 20px rgba(255,176,96,.28);
+  }
+  @keyframes lampRise{
+    0%{transform:translateY(0);opacity:0}
+    7%{opacity:.95}
+    84%{opacity:.92}
+    100%{transform:translateY(calc(-1 * var(--rise,470px)));opacity:0}
+  }
+  @keyframes lampSway{from{transform:translateX(-13px) rotate(-5deg)}to{transform:translateX(13px) rotate(5deg)}}
+  .lamp-hint{
+    position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:3;white-space:nowrap;
+    font-family:var(--serif);font-size:12px;letter-spacing:.14em;color:rgba(255,236,208,.72);
+    text-shadow:0 2px 12px rgba(0,0,0,.5);pointer-events:none;
+  }
+  html[data-theme="light"] .lamp-hint{color:rgba(255,246,232,.86)}
+  .lamp-note{
+    position:absolute;left:0;right:0;bottom:12px;z-index:3;text-align:center;pointer-events:none;
+    font-size:10px;letter-spacing:.12em;color:rgba(255,236,208,.5);
+  }
+  .lamp-pop{
+    position:absolute;left:50%;bottom:44px;transform:translateX(-50%) translateY(8px);z-index:6;
+    width:min(86%,360px);padding:16px 18px 14px;border-radius:16px;text-align:left;
+    background:rgba(16,25,42,.92);border:1px solid rgba(232,188,130,.3);
+    box-shadow:0 18px 46px rgba(0,0,0,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    opacity:0;pointer-events:none;transition:opacity .28s ease,transform .28s ease;
+  }
+  html[data-theme="light"] .lamp-pop{background:rgba(255,251,244,.96);border-color:rgba(156,95,52,.28)}
+  .lamp-pop.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+  .lamp-pop__text{font-family:var(--serif);font-size:15px;line-height:1.9;letter-spacing:.04em;color:#f5ede0;padding-right:18px}
+  html[data-theme="light"] .lamp-pop__text{color:#3b2f26}
+  .lamp-pop__name{margin-top:8px;font-size:11px;letter-spacing:.12em;color:#e9bd86;text-align:right}
+  html[data-theme="light"] .lamp-pop__name{color:#9c5f34}
+  .lamp-pop__close{
+    position:absolute;right:8px;top:6px;width:28px;height:28px;border-radius:50%;border:0;cursor:pointer;
+    background:transparent;color:rgba(255,236,208,.6);font-size:16px;line-height:1;
+  }
+  html[data-theme="light"] .lamp-pop__close{color:rgba(59,47,38,.55)}
+  .lamp-pop__close:hover{color:var(--w)}
   .fortune__tag{font-size:11px;letter-spacing:.28em;color:var(--w)}
   .fortune__name{
     font-family:var(--serif);font-size:clamp(22px,4vw,28px);letter-spacing:.14em;
@@ -217,7 +319,7 @@
   .test-badge{
     display:none;position:fixed;left:16px;bottom:64px;z-index:80;
     padding:7px 11px;border-radius:999px;cursor:pointer;user-select:none;
-    background:rgba(16,24,40,.82);border:1px solid rgba(216,164,106,.35);
+    background:rgba(16,24,40,.74);border:0;
     color:#e9bd86;font-size:11px;letter-spacing:.05em;box-shadow:0 8px 24px rgba(0,0,0,.35);
   }
   .test-badge.show{display:block}
@@ -232,8 +334,15 @@
     .actions{gap:10px}
     .ghost{padding:9px 15px;font-size:12px}
     .test-badge{left:12px;bottom:58px;font-size:10px;padding:6px 9px}
+    .fortune{min-height:164px;padding:18px 16px}
+    .lamp-sky{height:380px}
+    .lamp-hint{font-size:11px;letter-spacing:.08em}
+    .lamp-pop{width:calc(100% - 26px);bottom:38px}
   }
-  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .lamp{bottom:auto;top:var(--top,50%)}
+  }
 </style>
 </head>
 <body>
@@ -275,10 +384,13 @@
     <button class="ghost" id="drawBtn" type="button">抽一张 2027 新年签</button>
     <button class="ghost" id="nextBtn" type="button">换一句祝福</button>
   </div>
-  <section class="fortune" id="fortune" hidden>
-    <div class="fortune__tag">YOUR 2027 FORTUNE</div>
-    <div class="fortune__name" id="fortuneName"></div>
-    <div class="fortune__text" id="fortuneText"></div>
+  <section class="fortune" id="fortune">
+    <div class="fortune__placeholder" id="fortuneHint">签文会出现在这里 · 抽一支吧 ✦</div>
+    <div id="fortuneBody" hidden>
+      <div class="fortune__tag">YOUR 2027 FORTUNE</div>
+      <div class="fortune__name" id="fortuneName"></div>
+      <div class="fortune__text" id="fortuneText"></div>
+    </div>
   </section>
 
   <div class="act-label">第三幕 · 留一盏灯</div>
@@ -289,7 +401,20 @@
     <div class="wish-saved" id="wishSaved"></div>
   </section>
 
-  <div class="actions" style="margin-top:30px">
+  <div class="act-label">第四幕 · 万家灯火</div>
+  <section class="lamp-sky" id="lampSky" aria-label="万家灯火 · 点击心愿灯查看心愿">
+    <div class="lamp-hint">✦ 点一盏灯，看看里面藏着的心愿 ✦</div>
+    <div class="lamp-field" id="lampField"></div>
+    <div class="lamp-note">此刻已有 <span id="lampCount">--</span> 盏心愿灯在夜空里</div>
+    <div class="lamp-pop" id="lampPop" role="dialog" aria-live="polite" aria-label="心愿灯内容">
+      <button class="lamp-pop__close" id="lampPopClose" type="button" aria-label="关闭">×</button>
+      <div class="lamp-pop__text" id="lampPopText"></div>
+      <div class="lamp-pop__name" id="lampPopName"></div>
+    </div>
+  </section>
+
+  <div class="act-label">尾声 · 把祝福递出去</div>
+  <div class="actions" style="margin-top:20px">
     <button class="ghost" id="againBtn" type="button">再看一场烟花 ✦</button>
     <button class="ghost" id="copyBtn" type="button">复制这份祝福的链接</button>
   </div>
@@ -340,6 +465,8 @@
 <script src="../preview_assets/theme-ui.js?v=20261230095115"></script>
 <script src="../preview_assets/nav-back.js?v=20261230095115"></script>
 <script src="../preview_assets/firework-text.js?v=20261230095115"></script>
+<script src="../preview_assets/crypto-js.min.js"></script>
+<script src="wish-cipher.js"></script>
 <script>
 (function(){
   'use strict';
@@ -481,12 +608,14 @@
     $('cd-s').textContent=pad(Math.floor(diff%60000/1000));
     updateLockClock(diff);
   }
-  /* ---------- 自定义称呼（URL 参数，页面不显示编辑提示） ---------- */
+  /* ---------- 称呼与署名（URL 参数：to=收件人，from/name=署名） ---------- */
   var qs=new URLSearchParams(location.search);
-  var to=(qs.get('to')||'').trim(), from=(qs.get('from')||'').trim();
+  var to=(qs.get('to')||'').trim(), from=(qs.get('from')||'').trim(), viaName=(qs.get('name')||'').trim();
+  var sign=from||viaName||to;                       // 署名优先取 from/name，其次 to
   var displayTo=to?to.slice(0,24):'每一位认真生活的人';
+  var displayFrom=sign?sign.slice(0,24):'一位朋友';
   if(to) $('toName').textContent=displayTo;
-  if(from) $('fromName').textContent=from.slice(0,24);
+  $('fromName').textContent=displayFrom;
 
   var blessings=[
     '新的一年，愿你不必急着成为谁，只管慢慢长成自己喜欢的模样。',
@@ -613,26 +742,254 @@
     var f=fortunes[bag.pop()];
     $('fortuneName').textContent='「'+f.name+'」';
     $('fortuneText').textContent=f.text;
-    $('fortune').hidden=false;
+    $('fortuneHint').hidden=true;
+    $('fortuneBody').hidden=false;
     if(!reduce) burst(W*.5,H*.45,34);
   });
-  /* 许愿灯（仅本机保存） */
+  /* ---------- 心愿池：系统预置 + NewYearCommon/wishes.json 里收录的心愿 ---------- */
+  var SEED_WISHES=[
+    {text:'希望明年少熬一点夜，早上能看见真正的日出。',name:'夜行列车'},
+    {text:'想学会做三道拿手菜，年底做给家里人吃。',name:'小满'},
+    {text:'愿爸妈的体检单上都是好消息，腿脚一直利索。',name:'阿树'},
+    {text:'想把拖延很久的书单读完，一本一本慢慢来。',name:'拾光'},
+    {text:'希望今年的存款能多一点，底气也足一点。',name:'南风'},
+    {text:'想去看一次海，最好是傍晚，风不要太大。',name:'橘子汽水'},
+    {text:'愿朋友都平安顺利，见面的时候还能笑得很响。',name:'一只猹'},
+    {text:'希望认真做的小事能被看见，慢慢也有回响。',name:'北纬三十度'},
+    {text:'想把字练好，写出来的名字能让自己满意。',name:'慢慢'},
+    {text:'愿今年少一点内耗，多一点说走就走。',name:'云边'},
+    {text:'希望顺利抢到回家的票，年夜饭一个都不缺席。',name:'归人'},
+    {text:'想养一盆植物，看它从春天绿到冬天。',name:'豆芽'},
+    {text:'愿新的一年，能遇到愿意一起慢慢走路的人。',name:'山楂'},
+    {text:'希望英语口语不再卡壳，敢一个人出国走走。',name:'早八人'},
+    {text:'愿家里那盏灯一直亮着，晚归也有热饭。',name:'巷口'},
+    {text:'想存钱买一台相机，把四季都拍下来。',name:'光圈'},
+    {text:'希望工作顺利，但也留得出时间给自己。',name:'木木'},
+    {text:'愿身边的人都健康，包括我自己。',name:'一颗汤圆'},
+    {text:'想学会游泳，哪怕先在浅水区游上五米。',name:'夏天'},
+    {text:'希望明年这个时候回头看，会觉得这一年过得值得。',name:'十二月'},
+    {text:'愿想见的人都能见到，想去的地方都能到达。',name:'月光邮差'},
+    {text:'希望猫猫狗狗都平安，仓鼠也胖胖的。',name:'铲屎官'},
+    {text:'想早一点睡，多一点笑，少一点后悔。',name:'晚风'},
+    {text:'愿可以不必那么努力，也不被生活为难。',name:'安安'}
+  ];
+  var wishPool=[];
+  function normalizeWish(w){
+    if(!w||typeof w.text!=='string') return null;
+    var text=w.text.replace(/\s+/g,' ').trim().slice(0,60);
+    if(!text) return null;
+    var name=String(w.name||'一位朋友').replace(/\s+/g,' ').trim().slice(0,20)||'一位朋友';
+    return {text:text,name:name};
+  }
+  function mergeWishes(base,seeds){
+    var out=[],seen={};
+    (base||[]).concat(seeds||[]).forEach(function(item){
+      var w=normalizeWish(item); if(!w) return;
+      var key=w.name+'|'+w.text; if(seen[key]) return; seen[key]=1; out.push(w);
+    });
+    return out;
+  }
+  wishPool=mergeWishes([],SEED_WISHES);
+
+  /* ---------- 第四幕 · 万家灯火：可点击的心愿灯弹幕 ---------- */
+  var lampSky=$('lampSky'), lampField=$('lampField'), lampPop=$('lampPop');
+  var openLamp=null;
+  function makeLamp(idx,slot,total){
+    var b=document.createElement('button');
+    b.type='button'; b.className='lamp';
+    b.setAttribute('aria-label','心愿灯，点击查看心愿');
+    var x=(slot!=null&&total) ? 4+((slot+0.5)/total)*92+(Math.random()-0.5)*4 : 6+Math.random()*88;
+    var dur=15+Math.random()*11;
+    var delay=-(Math.random()*dur);
+    var h=(lampSky.clientHeight||420)+80;
+    b.style.setProperty('--x',x.toFixed(1)+'%');
+    b.style.setProperty('--dur',dur.toFixed(2)+'s');
+    b.style.setProperty('--delay',delay.toFixed(2)+'s');
+    b.style.setProperty('--sway',(4.2+Math.random()*3.2).toFixed(2)+'s');
+    b.style.setProperty('--rise',h+'px');
+    b.style.setProperty('--top',(8+Math.random()*64).toFixed(1)+'%');
+    b.__wish=wishPool[idx]||null;
+    b.innerHTML='<span class="lamp__inner"><span class="lamp__glow"></span><span class="lamp__body"></span></span>';
+    b.addEventListener('click',function(ev){ ev.stopPropagation(); openLampWish(b); });
+    return b;
+  }
+  function updateLampCount(){
+    var c=$('lampCount'); if(c) c.textContent=String(wishPool.length);
+  }
+  function buildLampField(){
+    if(!lampField) return;
+    lampField.innerHTML=''; openLamp=null;
+    var count=window.innerWidth<540?13:19;
+    var total=Math.max(1,wishPool.length);
+    for(var i=0;i<count;i++){
+      var idx=(i*7+Math.floor(Math.random()*total))%total;
+      lampField.appendChild(makeLamp(idx,i,count));
+    }
+    updateLampCount();
+  }
+  function openLampWish(lamp){
+    var w=lamp.__wish;
+    if(!w) return;
+    $('lampPopText').textContent='“'+w.text+'”';
+    $('lampPopName').textContent='—— '+w.name;
+    if(openLamp&&openLamp!==lamp) openLamp.classList.remove('is-open');
+    openLamp=lamp; lamp.classList.add('is-open');
+    lampPop.classList.remove('show'); void lampPop.offsetWidth; lampPop.classList.add('show');
+  }
+  function closeLampPop(){
+    lampPop.classList.remove('show');
+    if(openLamp){ openLamp.classList.remove('is-open'); openLamp=null; }
+  }
+  if($('lampPopClose')) $('lampPopClose').addEventListener('click',function(e){ e.stopPropagation(); closeLampPop(); });
+  if(lampSky) lampSky.addEventListener('click',function(e){
+    if(!e.target.closest('.lamp')&&!e.target.closest('.lamp-pop')) closeLampPop();
+  });
+  function addWishToField(w){
+    wishPool.unshift(w);
+    if(lampField){
+      var lamp=makeLamp(0);
+      lamp.style.setProperty('--delay','0s');
+      lamp.style.setProperty('--dur',(12+Math.random()*3).toFixed(2)+'s');
+      lampField.appendChild(lamp);
+    }
+    updateLampCount();
+  }
+  function loadWishesFile(){
+    fetch('wishes.json?ts='+Date.now(),{cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('no file'); return r.json(); })
+      .then(function(list){ if(Array.isArray(list)) wishPool=mergeWishes(list,SEED_WISHES); })
+      .catch(function(){ wishPool=mergeWishes([],SEED_WISHES); })
+      .then(buildLampField);
+  }
+  loadWishesFile();
+
+  /* ---------- 心愿落盘到 NewYearCommon/wishes.json（静态站无后端，沿用问卷的加密凭证方式） ---------- */
+  var WISH_API='https://api.github.com/repos/DyWriteCode/DyWriteCode.github.io/contents/NewYearCommon/wishes.json';
+  var cryptoPromise=null;
+  function ensureCryptoJs(){
+    if(window.CryptoJS&&window.CryptoJS.AES) return Promise.resolve();
+    if(cryptoPromise) return cryptoPromise;
+    cryptoPromise=new Promise(function(resolve,reject){
+      var s=document.createElement('script');
+      s.src='https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js';
+      s.onload=function(){ if(window.CryptoJS&&window.CryptoJS.AES) resolve(); else reject(new Error('crypto')); };
+      s.onerror=function(){ cryptoPromise=null; reject(new Error('crypto network')); };
+      document.head.appendChild(s);
+    });
+    return cryptoPromise;
+  }
+  function decryptWishToken(){
+    var data=String(window.WISH_CIPHER||'').replace(/[^A-Za-z0-9+/=]/g,'');
+    if(!data) throw new Error('no cipher');
+    var pwd='Dy'+'20090918', iv=window.CryptoJS.enc.Utf8.parse('0123456789abcdef');
+    for(var i=0;i<10;i++){
+      var d=window.CryptoJS.AES.decrypt(data,pwd,{iv:iv,mode:window.CryptoJS.mode.CBC,padding:window.CryptoJS.pad.Pkcs7});
+      if(d.sigBytes<=0) throw new Error('bad cipher');
+      data=d.toString(window.CryptoJS.enc.Utf8);
+    }
+    var token=data.trim();
+    if(token.indexOf('github_pat_')!==0) throw new Error('bad token');
+    return token;
+  }
+  function b64EncodeText(str){
+    var bytes=new TextEncoder().encode(str), bin='';
+    for(var i=0;i<bytes.length;i++) bin+=String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64DecodeText(content){
+    var clean=String(content||'').replace(/\s+/g,'');
+    var bin=atob(clean), bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function canPersistWish(){
+    return /(^|\.)github\.io$/i.test(location.hostname) || qs.has('persistTest');
+  }
+  function readWishFile(token){
+    return fetch(WISH_API+'?ts='+Date.now(),{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'},cache:'no-store'})
+      .then(function(r){
+        if(r.status===404) return {list:[],sha:null};
+        if(!r.ok) throw new Error('read '+r.status);
+        return r.json().then(function(d){
+          var list=[];
+          try{ list=JSON.parse(b64DecodeText(d.content)); }catch(e){ list=[]; }
+          return {list:Array.isArray(list)?list:[],sha:d.sha};
+        });
+      });
+  }
+  function putWishFile(token,list,sha,entry){
+    var body={message:'wish: 收录 '+entry.name+' 的心愿灯',content:b64EncodeText(JSON.stringify(list,null,2)),branch:'main'};
+    if(sha) body.sha=sha;
+    return fetch(WISH_API,{method:'PUT',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify(body)});
+  }
+  function saveWishToRepo(entry){
+    if(!canPersistWish()) return Promise.resolve(false);
+    return ensureCryptoJs().then(function(){
+      var token=decryptWishToken();
+      return readWishFile(token).then(function(cur){
+        var list=cur.list.filter(function(it){ return it&&typeof it.text==='string'&&it.text.trim(); });
+        list.push(entry);
+        return putWishFile(token,list,cur.sha,entry).then(function(res){
+          if(res.ok) return true;
+          if(res.status===409||res.status===422){
+            return readWishFile(token).then(function(fresh){
+              var list2=fresh.list.filter(function(it){ return it&&typeof it.text==='string'&&it.text.trim(); });
+              list2.push(entry);
+              return putWishFile(token,list2,fresh.sha,entry).then(function(r2){ return r2.ok; });
+            });
+          }
+          return false;
+        });
+      });
+    }).catch(function(){ return false; });
+  }
+
+  /* ---------- 第三幕 · 许愿灯 ---------- */
   try{ var oldWish=localStorage.getItem('nycommon_wish'); if(oldWish) $('wishSaved').textContent='✦ 已收好你写下的那句：'+oldWish; }catch(err){}
   $('wishBtn').addEventListener('click',function(){
     var txt=($('wishInput').value||'').trim();
     if(!txt){ $('wishInput').focus(); toast('先写一句再点灯吧 ✦'); return; }
+    txt=txt.slice(0,48);
     try{ localStorage.setItem('nycommon_wish',txt); }catch(err){}
-    $('wishSaved').textContent='✦ 已收好你写下的那句：'+txt;
+    $('wishSaved').textContent='✦ 已收好你写下的那句：'+txt+' · 正在放入灯海…';
     $('wishInput').value='';
     var lantern=document.createElement('div');lantern.className='wish-lantern';
     document.body.appendChild(lantern);void lantern.offsetWidth;lantern.classList.add('go');
     setTimeout(function(){lantern.remove()},4400);
     if(!reduce) burst(W*(.35+Math.random()*.3),H*.28,38);
     toast('心愿灯已升空 ✦');
+    var entry={text:txt,name:displayFrom,time:new Date().toISOString()};
+    addWishToField({text:txt,name:displayFrom});
+    saveWishToRepo(entry).then(function(ok){
+      if(ok){
+        $('wishSaved').textContent='✦ 已收好你写下的那句：'+txt+' · 已放进第四幕的灯海';
+        toast('心愿已收入灯海 ✦');
+      }else{
+        $('wishSaved').textContent='✦ 已收好你写下的那句：'+txt+' · 已留在本机灯海';
+      }
+    });
   });
+
+  /* ---------- 尾声 · 分享链接自动带上署名参数（主礼物页不参与） ---------- */
+  function buildShareUrl(){
+    var u=new URL(location.href);
+    ['preview','test','late','after','persistTest'].forEach(function(k){ u.searchParams.delete(k); });
+    if(u.searchParams.get('from')){
+      u.searchParams.delete('name');
+    }else if(u.searchParams.get('to')){
+      u.searchParams.set('from',u.searchParams.get('to'));
+      u.searchParams.delete('to');
+      u.searchParams.delete('name');
+    }else{
+      u.searchParams.set('from',displayFrom);
+      u.searchParams.delete('name');
+    }
+    return u.toString();
+  }
   $('copyBtn').addEventListener('click',function(){
+    var share=buildShareUrl();
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(location.href).then(function(){toast('链接已复制，可以转赠给朋友啦')},
+      navigator.clipboard.writeText(share).then(function(){toast('链接已复制，署名会一起带过去 ✦')},
         function(){toast('请直接复制浏览器地址栏链接')});
     }else{ toast('请直接复制浏览器地址栏链接'); }
   });

@@ -58,7 +58,8 @@ html[data-theme="dark"] :is(.error,.danger,.red,.warn){color:#f3a196 !important}
 
 /* 全站注入组件不被页面样式污染 */
 html[data-theme="dark"] .nb-wrap{background:transparent !important}
-html[data-theme="dark"] .nb-btn{background:rgba(18,28,46,.92) !important;color:#f2ece2 !important}
+html[data-theme="dark"] .nb-btn{background:rgba(18,28,46,.80) !important;color:#f2ece2 !important}
+html[data-theme="dark"] .nb-btn:hover{color:#e6bc82 !important}
 
 /* 剩余的零散硬编码亮色块 */
 html[data-theme="dark"] html{background-color:#0e1626 !important}
