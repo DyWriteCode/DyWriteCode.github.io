@@ -288,10 +288,12 @@
   .polaroid:nth-child(3){transform:rotate(3.4deg)}
   .polaroid:hover{transform:rotate(0) translateY(-4px);box-shadow:0 18px 36px rgba(10,14,28,.38)}
   .polaroid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px;background:#efe6d6}
+  .polaroid.wide{width:clamp(104px,29vw,178px)}
   .polaroid figcaption{
     font-family:var(--serif);font-size:10.5px;letter-spacing:.08em;color:#7a5a42;
     text-align:center;padding-top:6px;line-height:1.4;
   }
+  @media(max-width:360px){ .polaroid{width:80px} .polaroid.wide{width:96px} }
   body.dawn .polaroid{box-shadow:0 14px 30px rgba(90,60,40,.18)}
   body.dawn .polaroid:hover{box-shadow:0 18px 36px rgba(90,60,40,.24)}
 
@@ -715,10 +717,10 @@
     <div class="wrap reveal">
       <div class="sec-label">A FEW SMALL THINGS</div>
       <h2 class="sec-title">那些留在旧书桌上的小事</h2>
-      <div class="polaroids" aria-label="生日礼物里的几张旧照片">
+      <div class="polaroids" aria-label="旧时光里的几张拍立得">
         <figure class="polaroid"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@663696a/birthday/zhongsinger/2025/images/sunshine.jpeg?v=20261231112916" alt="阳光穿过树叶" loading="lazy" onerror="this.onerror=null;this.src='../birthday/zhongsinger/2025/images/sunshine.jpeg?v=20261231112916'"><figcaption>那天的光</figcaption></figure>
-        <figure class="polaroid"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@663696a/birthday/preview_assets/me.jpeg?v=20261231112916" alt="夜里开的白花" loading="lazy" onerror="this.onerror=null;this.src='../birthday/preview_assets/me.jpeg?v=20261231112916'"><figcaption>开在夜里的花</figcaption></figure>
-        <figure class="polaroid"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@663696a/birthday/preview_assets/flower.jpg?v=20261231112916" alt="白色花束" loading="lazy" onerror="this.onerror=null;this.src='../birthday/preview_assets/flower.jpg?v=20261231112916'"><figcaption>送你的那一束</figcaption></figure>
+        <figure class="polaroid wide"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@663696a/birthday/zhongsinger/2025/images/history1.png?v=20261231112916" alt="讲地理题的聊天记录" loading="lazy" style="aspect-ratio:3/2" onerror="this.onerror=null;this.src='../birthday/zhongsinger/2025/images/history1.png?v=20261231112916'"><figcaption>讲题的下午</figcaption></figure>
+        <figure class="polaroid wide"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@663696a/birthday/zhongsinger/2025/images/history3.jpg?v=20261231112916" alt="朋友圈里写下的一句话" loading="lazy" style="aspect-ratio:4/3" onerror="this.onerror=null;this.src='../birthday/zhongsinger/2025/images/history3.jpg?v=20261231112916'"><figcaption>一句关心</figcaption></figure>
       </div>
       <div class="chips">
         <div class="chip"><div class="tag">2022 · 初见</div><p>初中的第一抹阳光落进走廊，从此多了一位能一起笑、一起犯难的老朋友。</p></div>
@@ -1321,8 +1323,8 @@
   function preloadPhotos(){
     var srcs=[
       'https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@663696a/birthday/zhongsinger/2025/images/sunshine.jpeg',
-      'https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@663696a/birthday/preview_assets/me.jpeg',
-      'https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@663696a/birthday/preview_assets/flower.jpg'
+      'https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@663696a/birthday/zhongsinger/2025/images/history1.png',
+      'https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@663696a/birthday/zhongsinger/2025/images/history3.jpg'
     ];
     for(var pi=0;pi<srcs.length;pi++){
       if(__polaroidCache[pi]) continue;
