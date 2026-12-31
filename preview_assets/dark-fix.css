@@ -21,12 +21,12 @@ a.btn-main,
 /* 全站暗色兜底：修正老页面硬编码的亮色背景与深色文字（仅 data-theme="dark" 生效） */
 html[data-theme="dark"]{color-scheme:dark}
 
-html[data-theme="dark"] body:not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *),
+html[data-theme="dark"] body:not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *):not([data-nspk] *),
 html[data-theme="dark"] .pagebg,
 html[data-theme="dark"] .hero-section.background_color{
   background-color:#0e1626 !important;
 }
-html[data-theme="dark"] body:not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *){color:#e8e1d5 !important}
+html[data-theme="dark"] body:not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *):not([data-nspk] *){color:#e8e1d5 !important}
 
 html[data-theme="dark"] :is(
   .container,#app,#mobile,#mobile-head,#title-bar,#mobile-body,#mobile-foot,
@@ -38,7 +38,7 @@ html[data-theme="dark"] :is(
   .formula-source,.note-box,.memory-card,.message-bubble,.input-area,
   .message-input,.formula-input,.result-box,.preview,.editor,
   .btn-secondary,#vditor,#app .vditor
-):not(#tuWrap *):not(#nbWrap *):not(#fwShow *):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *){
+):not(#tuWrap *):not(#nbWrap *):not(#fwShow *):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *):not([data-nspk] *){
   background-color:#172236 !important;
   color:#e8e1d5 !important;
   border-color:rgba(216,164,106,.22) !important;
@@ -49,21 +49,21 @@ html[data-theme="dark"] :is(
   table,th,td,input,textarea,select,pre,code,blockquote,hr,
   .form-control,.form-input,.input,.select,.textarea,.tag,.badge,
   .example,.hint,.tip,.info,.alert,.box,.section,.item,.row,.field
-):not(#tuWrap *):not(#nbWrap *):not(#fwShow *):not(.nb-btn):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *){
+):not(#tuWrap *):not(#nbWrap *):not(#fwShow *):not(.nb-btn):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *):not([data-nspk] *){
   background-color:#1b273c !important;
   color:#e8e1d5 !important;
   border-color:rgba(216,164,106,.22) !important;
 }
-html[data-theme="dark"] input:not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *)::placeholder,
-html[data-theme="dark"] textarea:not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *)::placeholder{color:rgba(232,225,213,.52) !important}
-html[data-theme="dark"] table:not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *) tr:nth-child(even) td{background-color:#1d2a40 !important}
+html[data-theme="dark"] input:not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *):not([data-nspk] *)::placeholder,
+html[data-theme="dark"] textarea:not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *):not([data-nspk] *)::placeholder{color:rgba(232,225,213,.52) !important}
+html[data-theme="dark"] table:not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *):not([data-nspk] *) tr:nth-child(even) td{background-color:#1d2a40 !important}
 
 /* 老页面内部大量硬编码 color:#333 / #000，用 inherit 统一拉回浅色正文 */
 html[data-theme="dark"] :is(
   body,.container,#app,#mobile,.app-container,.panel,.card,.table-wrap,
   .math-block,.derivation-step,.theory-card,.memory-card,.quote,.poem,
   .code-block,.result-area,.log-area,.note-box,.message-bubble
-):not(#tuWrap *):not(#nbWrap *):not(#fwShow *):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *) :is(
+):not(#tuWrap *):not(#nbWrap *):not(#fwShow *):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *):not([data-nspk] *) :is(
   h1,h2,h3,h4,h5,h6,p,span,li,dt,dd,label,small,strong,b,em,i,code,pre,
   td,th,div,section,article,header,footer,main,aside,nav,form,blockquote,
   a,button,input,textarea,select
@@ -71,10 +71,10 @@ html[data-theme="dark"] :is(
   color:inherit !important;
 }
 /* 保留强调色与交互态 */
-html[data-theme="dark"] a:not(.nb-btn):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *){color:#e6bc82 !important}
-html[data-theme="dark"] :is(.primary,.accent,.warm,.eyebrow,.tag,.badge,.highlight,mark):not(#tuWrap *):not(#nbWrap *):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *){color:#f0c793 !important}
-html[data-theme="dark"] :is(.success,.ok,.green):not(.conn):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *){color:#8ddba6 !important}
-html[data-theme="dark"] :is(.error,.danger,.red,.warn):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *){color:#f3a196 !important}
+html[data-theme="dark"] a:not(.nb-btn):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *):not([data-nspk] *){color:#e6bc82 !important}
+html[data-theme="dark"] :is(.primary,.accent,.warm,.eyebrow,.tag,.badge,.highlight,mark):not(#tuWrap *):not(#nbWrap *):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *):not([data-nspk] *){color:#f0c793 !important}
+html[data-theme="dark"] :is(.success,.ok,.green):not(.conn):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *):not([data-nspk] *){color:#8ddba6 !important}
+html[data-theme="dark"] :is(.error,.danger,.red,.warn):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *):not([data-nspk] *){color:#f3a196 !important}
 
 /* 全站注入组件不被页面样式污染 */
 html[data-theme="dark"] .nb-wrap{background:transparent !important}
@@ -83,7 +83,7 @@ html[data-theme="dark"] .nb-btn:hover{color:#e6bc82 !important}
 
 /* 剩余的零散硬编码亮色块 */
 html[data-theme="dark"] html{background-color:#0e1626 !important}
-html[data-theme="dark"] :is(.suggestion,article.letter,.whisper,#math-field-container,body>nav,body>a):not(#tuWrap *):not(#nbWrap *):not(#fwShow *):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *){
+html[data-theme="dark"] :is(.suggestion,article.letter,.whisper,#math-field-container,body>nav,body>a):not(#tuWrap *):not(#nbWrap *):not(#fwShow *):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *):not([data-nspk] *){
   background-color:#1b273c !important;
   color:#e8e1d5 !important;
   border-color:rgba(216,164,106,.22) !important;
@@ -100,7 +100,7 @@ html[data-theme="dark"] :not(.hub-page) .grid a{
 }
 
 /* 登录卡片与代码编辑器残留的白色容器（内联样式 / 动态样式） */
-html[data-theme="dark"] :is([style*="background: rgb(255, 255, 255)"],[style*="background-color: rgb(255, 255, 255)"],#editor-container):not(#tuWrap *):not(#nbWrap *):not(#fwShow *):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *){
+html[data-theme="dark"] :is([style*="background: rgb(255, 255, 255)"],[style*="background-color: rgb(255, 255, 255)"],#editor-container):not(#tuWrap *):not(#nbWrap *):not(#fwShow *):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *):not([data-nspk] *){
   background-color:#172236 !important;
   background-image:none !important;
   color:#e8e1d5 !important;
@@ -118,4 +118,4 @@ html[data-theme="dark"] .btn.btn-warning{background:#b45309 !important;color:#ff
 
 html[data-theme="dark"] .var-button--disabled{background:#2a3448 !important;color:#aab4c5 !important}
 html[data-theme="dark"] .voice-toggle-btn.disabled{background:#2a3448 !important;color:#aab4c5 !important}
-html[data-theme="dark"] :is(.btn-outline,.btn-ghost):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *){background-color:#1b273c !important;color:#e8e1d5 !important;border-color:rgba(216,164,106,.35) !important}
+html[data-theme="dark"] :is(.btn-outline,.btn-ghost):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *):not([data-nspk] *){background-color:#1b273c !important;color:#e8e1d5 !important;border-color:rgba(216,164,106,.35) !important}

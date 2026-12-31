@@ -50,6 +50,10 @@
   header .en{font-size:11px;letter-spacing:.34em;color:var(--warm);margin-top:12px}
   header p{font-family:var(--serif);font-size:14px;color:rgba(233,228,220,.66);margin-top:20px;letter-spacing:.06em}
   .divider{width:56px;height:1px;margin:26px auto 0;background:linear-gradient(90deg,transparent,var(--warm),transparent);opacity:.7}
+  .hub-now{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;margin-top:16px;padding:7px 16px;border-radius:999px;border:1px solid rgba(216,164,106,.32);background:rgba(216,164,106,.08);font-family:var(--serif);font-size:12px;letter-spacing:.06em;color:rgba(233,228,220,.82)}
+  .hub-now b{font-weight:400;color:var(--warm)}
+  html[data-theme="light"] .hub-now{color:rgba(59,47,38,.82);background:rgba(216,164,106,.12)}
+  html[data-theme="light"] .hub-now b{color:#9c5f34}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:24px}
   .gift{
     position:relative;display:block;border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;
@@ -112,6 +116,7 @@
     <div class="h-eyebrow">NEW YEAR · 祝福合集</div>
     <h1>新年礼物</h1>
     <p class="hub-sub">把想说的话，包进一份小小的礼物里 ✦</p>
+    <div class="hub-now"><span>近况 · <b>第 42 届肇庆市青少年科技创新大赛二等奖</b></span><span>·</span><span>年级 <b>200–300</b> 名</span></div>
     <div class="divider"></div>
   </header>
   <div class="grid" id="grid"></div>
@@ -154,6 +159,15 @@ var GIFTS = [
     cover: 'https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@2699452/MiddleSchoolYearBook/img/huanghun.jpg',
     localCover: '../MiddleSchoolYearBook/img/huanghun.jpg',
     filter: 'brightness(.8) saturate(1.22) hue-rotate(-12deg)'
+  }
+  ,{
+    to: 'FOR SPARK TEACHERS',
+    title: '给星火网校老师们的新年礼物',
+    desc: '初中那几年网课里的耐心，到现在还在用——谢谢你们陪我走过初中。',
+    href: '../NewYearSpark/index.html',
+    cover: 'https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@latest/NewYearSpark/cover.jpg',
+    localCover: '../NewYearSpark/cover.jpg',
+    filter: 'brightness(.86) saturate(1.05)'
   }
   ,{
     to: 'FOR EVERYONE',

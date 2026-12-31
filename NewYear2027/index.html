@@ -645,6 +645,37 @@
     *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
     .reveal{opacity:1;transform:none}
   }
+  /* ---------- 我的近况 ---------- */
+  .now{display:flex;flex-direction:column;gap:14px;align-items:center}
+  .now-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:14px;width:100%}
+  .now-card{background:rgba(255,255,255,.045);border:1px solid rgba(233,228,220,.12);border-radius:16px;padding:18px 20px;backdrop-filter:blur(6px);text-align:left}
+  .now-kicker{font-size:11px;letter-spacing:.2em;color:var(--warm);margin-bottom:4px}
+  .now-medal{display:inline-block;margin-top:8px;padding:3px 13px;border-radius:999px;border:1px solid rgba(216,164,106,.4);font-family:var(--serif);font-size:15px;letter-spacing:.16em;color:var(--warm)}
+  .now-award__name{font-family:var(--serif);font-size:clamp(17px,2.7vw,20px);line-height:1.6;letter-spacing:.04em;color:#f3ede4;margin-top:10px}
+  .now-award__cat{font-size:12px;letter-spacing:.08em;color:rgba(243,237,228,.58);margin-top:4px}
+  .now-award__work{font-family:var(--serif);font-size:13.5px;line-height:1.8;color:rgba(243,237,228,.82);margin-top:8px}
+  .now-grade__num{font-family:var(--serif);font-size:clamp(21px,3.6vw,27px);letter-spacing:.04em;color:#f3ede4;margin-top:10px}
+  .now-grade__num b{font-weight:400;color:var(--warm)}
+  .now-grade__note{font-family:var(--serif);font-size:13.5px;line-height:1.85;color:rgba(243,237,228,.82);margin-top:8px}
+  .now-photos{display:flex;justify-content:center;align-items:flex-start;gap:clamp(8px,2.2vw,16px);width:100%}
+  .now-photo{margin:0;width:clamp(92px,29%,170px);padding:5px 5px 6px;background:#fffdf8;border-radius:4px;box-shadow:0 14px 30px rgba(10,14,28,.32);transform:rotate(-2deg)}
+  .now-photo:nth-child(2){transform:rotate(1.4deg) translateY(-4px)}
+  .now-photo:nth-child(3){transform:rotate(2.6deg)}
+  .now-photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:2px;background:#e9e0d0}
+  .now-photo.medal{width:clamp(78px,22%,118px)}
+  .now-photo.medal figcaption{white-space:nowrap}
+  .now-photo.medal img{aspect-ratio:3/4}
+  .now-photo figcaption{font-family:var(--serif);font-size:10.5px;letter-spacing:.08em;color:#7a5a42;text-align:center;padding-top:4px}
+  .now-tail{font-family:var(--serif);font-size:13px;letter-spacing:.06em;color:rgba(243,237,228,.56);text-align:center}
+  #now .sec-title{margin-bottom:14px}
+  #now .now{gap:10px}
+  @media(max-width:560px){
+    .now-grid{grid-template-columns:1fr;gap:8px}
+    .now-card{padding:13px 15px;border-radius:14px}
+    .now-award__name{font-size:16px;margin-top:8px}
+    .now-grade__num{font-size:21px;margin-top:8px}
+    .now-photo{width:clamp(82px,29%,150px)}
+  }
 </style>
 </head>
 <body>
@@ -727,12 +758,44 @@
         <div class="chip"><div class="tag">2024 · 地理与物理</div><p>一个一窍不通的「地理废物」，一个基础不牢的物理「天才」，互相讲题的午后倒也热闹。</p></div>
         <div class="chip"><div class="tag">2025 · 一句关心</div><p>原来平常地问候一句，也会被认真记很久。谢谢那时把话告诉我的你。</p></div>
       </div>
-      <button class="step-next" id="nextMem" type="button">继续 · 读一封信 →</button>
+      <button class="step-next" id="nextMem" type="button">继续 · 说说近况 →</button>
     </div>
   </section>
   </div>
 
   <div class="step" data-step="3">
+  <section id="now">
+    <div class="wrap reveal">
+      <div class="sec-label">HOW I AM DOING</div>
+      <h2 class="sec-title">顺便告诉你，我现在的样子</h2>
+      <section class="now" aria-label="我的近况：今年的获奖与现在的成绩">
+        <div class="now-grid">
+          <article class="now-card">
+            <div class="now-kicker">今年的一件小事</div>
+            <div class="now-medal">二等奖</div>
+            <div class="now-award__name">第 42 届肇庆市青少年科技创新大赛</div>
+            <div class="now-award__cat">青少年科技创新成果竞赛 · 制作类</div>
+            <div class="now-award__work">《基于物联网技术的智能交互机器人设计与实践》</div>
+          </article>
+          <article class="now-card">
+            <div class="now-kicker">现在的成绩</div>
+            <div class="now-grade__num">年级 <b>200–300</b> 名</div>
+            <div class="now-grade__note">有一点起落，但整体还算稳得住，也在一点点往前挪。</div>
+          </article>
+        </div>
+        <div class="now-photos">
+          <figure class="now-photo"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@latest/preview_assets/now/award-demo.jpg" alt="比赛现场演示智能交互机器人" loading="lazy" onerror="this.onerror=null;this.src='../preview_assets/now/award-demo.jpg'"><figcaption>现场演示</figcaption></figure>
+          <figure class="now-photo"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@latest/preview_assets/now/award-stage.jpg" alt="第 42 届肇庆市青少年科技创新大赛颁奖典礼" loading="lazy" onerror="this.onerror=null;this.src='../preview_assets/now/award-stage.jpg'"><figcaption>颁奖典礼</figcaption></figure>
+          <figure class="now-photo medal"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@latest/preview_assets/now/award-medal.jpg" alt="大赛二等奖奖牌" loading="lazy" onerror="this.onerror=null;this.src='../preview_assets/now/award-medal.jpg'"><figcaption>二等奖奖牌</figcaption></figure>
+        </div>
+        <p class="now-tail">下次见面，再细说这一年的起起落落。</p>
+      </section>
+      <button class="step-next" id="nextNow" type="button">继续 · 读一封信 →</button>
+    </div>
+  </section>
+  </div>
+
+  <div class="step" data-step="4">
   <section id="letter">
     <div class="wrap reveal">
       <div class="sec-label">A LETTER FOR 2027</div>
@@ -753,7 +816,7 @@
   </section>
   </div>
 
-  <div class="step" data-step="4">
+  <div class="step" data-step="5">
   <section id="fortune">
     <div class="wrap reveal">
       <div class="sec-label">NEW YEAR FORTUNE</div>
@@ -773,7 +836,7 @@
   </section>
   </div>
 
-  <div class="step" data-step="5">
+  <div class="step" data-step="6">
   <section id="wish">
     <div class="wrap reveal">
       <div class="sec-label">A LANTERN FOR 2027</div>
@@ -790,7 +853,7 @@
   </section>
   </div>
 
-  <div class="step" data-step="6">
+  <div class="step" data-step="7">
   <section id="lamps">
     <div class="wrap reveal">
       <div class="sec-label">A SEA OF LANTERNS</div>
@@ -811,7 +874,7 @@
   </section>
   </div>
 
-  <div class="step" data-step="7">
+  <div class="step" data-step="8">
   <section class="ending">
     <div class="wrap reveal">
       <div class="big">2027，慢慢来就好</div>
@@ -895,7 +958,7 @@
     clearStepTimer();
     clearLampTimer();
     clearAutoShow();
-    if(curStep===6) closeLampPop(true);
+    if(curStep===7) closeLampPop(true);
     curStep=n;
     steps.forEach(function(s,i){
       s.classList.toggle('active',i===n);
@@ -906,6 +969,7 @@
     });
     document.body.setAttribute('data-step',String(n));
     updateDots();
+    if(n===3){ setStepTimer(function(){ if(curStep===3) goStep(4); },22000); }
     if(n===1){
       /* 先让这幕的文字卡片停留一会儿，再自动开场烟花秀，别一闪而过 */
       showStarted=false;
@@ -918,16 +982,16 @@
       setStepTimer(function(){ if(curStep===2) goStep(3); },32000);
     }else if(n===3){
       /* 长信：进入后缓缓自动向下滚动，读完可点“读完了”，50 秒后也会自动前进 */
-      setStepTimer(function(){ if(curStep===3) goStep(4); },50000);
+      setStepTimer(function(){ if(curStep===4) goStep(5); },50000);
       if(!reduce){
-        var pane=steps[3];
+        var pane=steps[4];
         setTimeout(function(){
-          if(curStep!==3) return;
+          if(curStep!==4) return;
           var max=pane.scrollHeight-pane.clientHeight;
           if(max<=40) return;
           var px=Math.max(1.1, max/420);
           var timer=setInterval(function(){
-            if(curStep!==3 || pane.scrollTop>=max-1){ clearInterval(timer); return; }
+            if(curStep!==4 || pane.scrollTop>=max-1){ clearInterval(timer); return; }
             pane.scrollTop=Math.min(max, pane.scrollTop+px);
           },50);
           var stop=function(){
@@ -942,7 +1006,7 @@
     }else if(n===6){
       /* 万家灯火：留足看灯的时间，稍后自动进入尾声 */
       lampOpened=false;
-      setLampTimer(function(){ if(curStep===6) goStep(7); },26000);
+      setLampTimer(function(){ if(curStep===7) goStep(8); },26000);
     }
   }
   (function initMotes(){
@@ -1376,10 +1440,11 @@
   document.getElementById('showMainBtn').addEventListener('click',function(){ playShow(!showStarted); });
   document.getElementById('againBtn').addEventListener('click',function(){ playShow(false); });
   document.getElementById('nextMem').addEventListener('click',function(){ goStep(3); });
-  document.getElementById('nextLetter').addEventListener('click',function(){ goStep(4); });
-  document.getElementById('nextFortune').addEventListener('click',function(){ goStep(5); });
-  document.getElementById('skipWish').addEventListener('click',function(){ goStep(6); });
-  document.getElementById('nextLamps').addEventListener('click',function(){ goStep(7); });
+  document.getElementById('nextLetter').addEventListener('click',function(){ goStep(5); });
+  document.getElementById('nextNow').addEventListener('click',function(){ goStep(4); });
+  document.getElementById('nextFortune').addEventListener('click',function(){ goStep(6); });
+  document.getElementById('skipWish').addEventListener('click',function(){ goStep(7); });
+  document.getElementById('nextLamps').addEventListener('click',function(){ goStep(8); });
   document.getElementById('lightBtn').addEventListener('click',function(){
     preloadPhotos();
     if(!document.body.classList.contains('arrived')){
@@ -1509,7 +1574,7 @@
     });
     function afterWish(){
       /* 等心愿灯完全飞上天空，再进入万家灯火 */
-      setStepTimer(function(){ if(curStep===5) goStep(6); },3200);
+      setStepTimer(function(){ if(curStep===6) goStep(7); },3200);
     }
     if(window.LightUp){
       /* 心愿灯：光球先靠近屏幕放大，再逐渐远离升上天空 */
@@ -1632,9 +1697,9 @@
   function closeLampPop(silent){
     lampPop.classList.remove('show');
     if(openLamp){ openLamp.classList.remove('is-open'); openLamp=null; }
-    if(!silent&&curStep===6&&lampOpened){
+    if(!silent&&curStep===7&&lampOpened){
       lampOpened=false;
-      setLampTimer(function(){ if(curStep===6) goStep(7); },7000);
+      setLampTimer(function(){ if(curStep===7) goStep(8); },7000);
     }
   }
   function addWishToField(w){
@@ -1761,7 +1826,7 @@
     }
     var nf=document.getElementById('nextFortune');
     if(nf) nf.hidden=false;
-    setStepTimer(function(){ if(curStep===4) goStep(5); },12000);
+    setStepTimer(function(){ if(curStep===5) goStep(6); },12000);
   });
 
   /* ---------- 滚动渐显 ---------- */

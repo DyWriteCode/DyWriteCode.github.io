@@ -461,7 +461,7 @@
     .subj p{font-size:14px;line-height:1.8;margin-top:8px}
   }
 
-  /* ---------- 第三幕 · 一封信 ---------- */
+  /* ---------- 第四幕 · 一封信 ---------- */
   .t-letter{
     position:relative;width:100%;max-width:620px;margin:16px auto 0;text-align:left;
     padding:clamp(22px,4.6vw,40px) clamp(20px,4.4vw,38px);border-radius:18px;
@@ -581,6 +581,38 @@
     .book-note-pane .bn-f{font-size:12px;padding:7px 8px}
   }
 
+  /* ---------- 我的近况 ---------- */
+  .now{width:100%;margin-top:18px;display:flex;flex-direction:column;gap:14px;align-items:center}
+  .now-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:14px;width:100%}
+  .now-card{padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 16px 38px rgba(0,0,0,.24);text-align:left;animation:rise .7s both}
+  .now-card:nth-child(2){animation-delay:.1s}
+  .now-kicker{font-size:11px;letter-spacing:.24em;color:var(--w);opacity:.92}
+  .now-medal{display:inline-block;margin-top:10px;padding:3px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-family:var(--serif);font-size:15px;letter-spacing:.16em;color:var(--w)}
+  html[data-theme="light"] .now-medal{background:rgba(0,0,0,.03)}
+  .now-award__name{font-family:var(--serif);font-size:clamp(17px,2.7vw,20px);line-height:1.6;letter-spacing:.04em;color:var(--fg);margin-top:10px}
+  .now-award__cat{font-size:12px;letter-spacing:.08em;color:var(--fg-dim);margin-top:4px}
+  .now-award__work{font-family:var(--serif);font-size:13.5px;line-height:1.8;color:var(--fg-soft);margin-top:8px}
+  .now-grade__num{font-family:var(--serif);font-size:clamp(21px,3.6vw,27px);letter-spacing:.04em;color:var(--fg);margin-top:12px}
+  .now-grade__num b{font-weight:400;color:var(--w)}
+  .now-grade__note{font-family:var(--serif);font-size:13.5px;line-height:1.85;color:var(--fg-soft);margin-top:8px}
+  .now-photos{display:flex;justify-content:center;align-items:flex-start;gap:clamp(8px,2.2vw,16px);width:100%;margin-top:4px}
+  .now-photo{margin:0;width:clamp(92px,29%,170px);padding:5px 5px 6px;background:#fffdf8;border-radius:4px;box-shadow:0 12px 26px rgba(0,0,0,.3);transform:rotate(-2deg);animation:rise .7s both}
+  .now-photo:nth-child(2){transform:rotate(1.4deg) translateY(-4px)}
+  .now-photo:nth-child(3){transform:rotate(2.6deg)}
+  .now-photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:2px;background:#e9e0d0}
+  .now-photo.medal{width:clamp(78px,22%,118px)}
+  .now-photo.medal figcaption{white-space:nowrap}
+  .now-photo.medal img{aspect-ratio:3/4}
+  .now-photo figcaption{font-family:var(--serif);font-size:10.5px;letter-spacing:.08em;color:#7a5a42;text-align:center;padding-top:4px}
+  .now-tail{font-family:var(--serif);font-size:13px;letter-spacing:.06em;color:var(--fg-dim);margin-top:2px}
+  @media(max-width:560px){
+    .now{margin-top:10px;gap:10px}
+    .now-grid{grid-template-columns:1fr;gap:8px}
+    .now-card{padding:13px 15px;border-radius:15px}
+    .now-award__name{font-size:16px;margin-top:8px}
+    .now-grade__num{font-size:21px;margin-top:8px}
+    .now-photo{width:clamp(82px,29%,150px)}
+  }
 </style>
 </head>
 <body>
@@ -661,14 +693,45 @@
           </div>
         </article>
       </section>
-      <button class="step-next" id="nextSubject" type="button">继续 · 读一封信 →</button>
+      <button class="step-next" id="nextSubject" type="button">继续 · 说说我的近况 →</button>
       <p class="flow-hint">这一页会停留片刻 · 点开课本小页会停下自动翻页</p>
     </div>
   </section>
 
-  <section class="step" data-step="3" aria-label="第三幕 · 一封信">
+    <section class="step" data-step="3" aria-label="第三幕 · 我的近况">
     <div class="pane">
-      <div class="act-label">第三幕 · 一封信</div>
+      <div class="act-label">第三幕 · 我的近况</div>
+      <h2 class="step-title">长大了些，说说现在的我</h2>
+      <section class="now" aria-label="我的近况：今年的获奖与现在的成绩">
+        <div class="now-grid">
+          <article class="now-card">
+            <div class="now-kicker">今年的一件小事</div>
+            <div class="now-medal">二等奖</div>
+            <div class="now-award__name">第 42 届肇庆市青少年科技创新大赛</div>
+            <div class="now-award__cat">青少年科技创新成果竞赛 · 制作类</div>
+            <div class="now-award__work">《基于物联网技术的智能交互机器人设计与实践》</div>
+          </article>
+          <article class="now-card">
+            <div class="now-kicker">现在的成绩</div>
+            <div class="now-grade__num">年级 <b>200–300</b> 名</div>
+            <div class="now-grade__note">有一点起落，但整体还算稳得住，也在一点点往前挪。</div>
+          </article>
+        </div>
+        <div class="now-photos">
+          <figure class="now-photo"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@latest/preview_assets/now/award-demo.jpg" alt="比赛现场演示智能交互机器人" loading="lazy" onerror="this.onerror=null;this.src='../preview_assets/now/award-demo.jpg'"><figcaption>现场演示</figcaption></figure>
+          <figure class="now-photo"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@latest/preview_assets/now/award-stage.jpg" alt="第 42 届肇庆市青少年科技创新大赛颁奖典礼" loading="lazy" onerror="this.onerror=null;this.src='../preview_assets/now/award-stage.jpg'"><figcaption>颁奖典礼</figcaption></figure>
+          <figure class="now-photo medal"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@latest/preview_assets/now/award-medal.jpg" alt="大赛二等奖奖牌" loading="lazy" onerror="this.onerror=null;this.src='../preview_assets/now/award-medal.jpg'"><figcaption>二等奖奖牌</figcaption></figure>
+        </div>
+        <p class="now-tail">小时候你们教下的习惯，到现在还在用。</p>
+      </section>
+      <button class="step-next" id="nextNow" type="button">继续 · 读一封信 →</button>
+      <p class="flow-hint">这一页会停留片刻 · 看完自动进入下一幕</p>
+    </div>
+  </section>
+
+<section class="step" data-step="4" aria-label="第四幕 · 一封信">
+    <div class="pane">
+      <div class="act-label">第四幕 · 一封信</div>
       <h2 class="step-title">写给老师们的一封信</h2>
       <article class="t-letter">
         <div class="to">亲爱的老师们：</div>
@@ -686,9 +749,9 @@
     </div>
   </section>
 
-  <section class="step" data-step="4" aria-label="第四幕 · 抽一支签">
+  <section class="step" data-step="5" aria-label="第五幕 · 抽一支签">
     <div class="pane">
-      <div class="act-label">第四幕 · 抽一支签</div>
+      <div class="act-label">第五幕 · 抽一支签</div>
       <h2 class="step-title">给老师们抽一句新年的好话</h2>
       <div class="actions">
         <button class="ghost" id="drawBtn" type="button">抽一张 2027 新年签</button>
@@ -705,9 +768,9 @@
     </div>
   </section>
 
-  <section class="step" data-step="5" aria-label="第五幕 · 留一盏灯">
+  <section class="step" data-step="6" aria-label="第六幕 · 留一盏灯">
     <div class="pane">
-      <div class="act-label">第五幕 · 留一盏灯</div>
+      <div class="act-label">第六幕 · 留一盏灯</div>
       <h2 class="step-title">写一句想对学生说的话</h2>
       <section class="wish-box">
         <p>把一句想对学生说的话放进灯里，看它慢慢升上去。</p>
@@ -720,9 +783,9 @@
     </div>
   </section>
 
-  <section class="step" data-step="6" aria-label="第六幕 · 万家灯火">
+  <section class="step" data-step="7" aria-label="第七幕 · 万家灯火">
     <div class="pane">
-      <div class="act-label">第六幕 · 万家灯火</div>
+      <div class="act-label">第七幕 · 万家灯火</div>
       <h2 class="step-title">去看看这片灯海里，大家的心愿</h2>
       <section class="lamp-sky" id="lampSky" aria-label="万家灯火 · 点击心愿灯查看心愿">
         <div class="lamp-hint">✦ 点一盏灯，看看里面藏着的心愿 ✦</div>
@@ -739,7 +802,7 @@
     </div>
   </section>
 
-  <section class="step" data-step="7" aria-label="尾声 · 把祝福递出去">
+  <section class="step" data-step="8" aria-label="尾声 · 把祝福递出去">
     <div class="pane">
       <div class="act-label">尾声 · 把祝福递出去</div>
       <h2 class="step-title">愿你们讲台上的每一年，都有光落下来</h2>
@@ -1154,10 +1217,11 @@
   $('showBtn').addEventListener('click',function(){ playShow(!showStarted); });
   $('againBtn').addEventListener('click',function(){ playShow(false); });
   $('nextSubject').addEventListener('click',function(){ goStep(3); });
-  $('nextLetter').addEventListener('click',function(){ goStep(4); });
-  $('nextFortune').addEventListener('click',function(){ goStep(5); });
-  $('skipWish').addEventListener('click',function(){ goStep(6); });
-  $('nextLamps').addEventListener('click',function(){ goStep(7); });
+  $('nextLetter').addEventListener('click',function(){ goStep(5); });
+  $('nextNow').addEventListener('click',function(){ goStep(4); });
+  $('nextFortune').addEventListener('click',function(){ goStep(6); });
+  $('skipWish').addEventListener('click',function(){ goStep(7); });
+  $('nextLamps').addEventListener('click',function(){ goStep(8); });
   $('wishInput').addEventListener('keydown',function(e){ if(e.key==='Enter') $('wishBtn').click(); });
   $('wishSign').addEventListener('keydown',function(e){ if(e.key==='Enter') $('wishBtn').click(); });
   $('drawBtn').addEventListener('click',function(){
@@ -1174,7 +1238,7 @@
     $('fortuneBody').hidden=false;
     $('nextFortune').hidden=false;
     if(!reduce) burst(W*.5,H*.45,34);
-    setStepTimer(function(){ if(curStep===4) goStep(5); },12000);
+    setStepTimer(function(){ if(curStep===5) goStep(6); },12000);
   });
   /* ---------- 心愿池：系统预置 + NewYearCommon/wishes.json 里收录的心愿 ---------- */
   var SEED_WISHES=[
@@ -1221,7 +1285,7 @@
   }
   wishPool=mergeWishes([],SEED_WISHES);
 
-  /* ---------- 第六幕 · 万家灯火：可点击的心愿灯弹幕 ---------- */
+  /* ---------- 第七幕 · 万家灯火：可点击的心愿灯弹幕 ---------- */
   var lampSky=$('lampSky'), lampField=$('lampField'), lampPop=$('lampPop');
   var openLamp=null;
   function makeLamp(idx,slot,total){
@@ -1270,9 +1334,9 @@
   function closeLampPop(silent){
     lampPop.classList.remove('show');
     if(openLamp){ openLamp.classList.remove('is-open'); openLamp=null; }
-    if(!silent&&curStep===6&&lampOpened){
+    if(!silent&&curStep===7&&lampOpened){
       lampOpened=false;
-      setLampTimer(function(){ if(curStep===6) goStep(7); },7000);
+      setLampTimer(function(){ if(curStep===7) goStep(8); },7000);
     }
   }
 
@@ -1287,16 +1351,16 @@
   function setStepTimer(fn,ms){ clearStepTimer(); stepTimer=setTimeout(function(){ stepTimer=null; fn(); },ms); }
   function setLampTimer(fn,ms){ clearLampTimer(); lampTimer=setTimeout(function(){ lampTimer=null; fn(); },ms); }
 
-  /* ---------- 第三幕 · 一封信：进入后缓缓自动向上滚动 ---------- */
+  /* ---------- 第四幕 · 一封信：进入后缓缓自动向上滚动 ---------- */
   function startLetterScroll(){
-    var pane=steps[3];
+    var pane=steps[4];
     setTimeout(function(){
-      if(curStep!==3) return;
+      if(curStep!==4) return;
       var max=pane.scrollHeight-pane.clientHeight;
       if(max<=40) return;
       var px=Math.max(1.1, max/520);
       var timer=setInterval(function(){
-        if(curStep!==3 || pane.scrollTop>=max-1){ clearInterval(timer); return; }
+        if(curStep!==4 || pane.scrollTop>=max-1){ clearInterval(timer); return; }
         pane.scrollTop=Math.min(max, pane.scrollTop+px);
       },50);
       var stop=function(){
@@ -1318,7 +1382,7 @@
     if(n===curStep) return;
     if(window.LightUp && window.LightUp.isPlaying && window.LightUp.isPlaying()){ try{ window.LightUp.stop(); }catch(err){} }
     clearStepTimer(); clearLampTimer(); clearAutoShow();
-    if(curStep===6) closeLampPop(true);
+    if(curStep===7) closeLampPop(true);
     curStep=n;
     steps.forEach(function(s,i){
       s.classList.toggle('active',i===n);
@@ -1329,6 +1393,7 @@
     });
     document.body.setAttribute('data-step',String(n));
     updateDots();
+    if(n===3){ setStepTimer(function(){ if(curStep===3) goStep(4); },22000); }
     if(n===1){
       /* 先让这一幕的卡片停留可读，再自动开场烟花秀 */
       showStarted=false;
@@ -1344,11 +1409,11 @@
     }else if(n===3){
       /* 第三幕：长信缓缓自动滚动，50 秒后自动进入抽签 */
       startLetterScroll();
-      setStepTimer(function(){ if(curStep===3) goStep(4); },50000);
+      setStepTimer(function(){ if(curStep===4) goStep(5); },50000);
     }else if(n===6){
       /* 万家灯火：留足看灯的时间，稍后自动进入尾声 */
       lampOpened=false;
-      setLampTimer(function(){ if(curStep===6) goStep(7); },26000);
+      setLampTimer(function(){ if(curStep===7) goStep(8); },26000);
     }
   }
   if($('lampPopClose')) $('lampPopClose').addEventListener('click',function(e){ e.stopPropagation(); closeLampPop(); });
@@ -1470,7 +1535,7 @@
     addWishToField({text:txt,name:signer});
     function afterWish(){
       /* 等心愿灯完全飞上天空，再进入灯海 */
-      setStepTimer(function(){ if(curStep===5) goStep(6); },3200);
+      setStepTimer(function(){ if(curStep===6) goStep(7); },3200);
     }
     if(window.LightUp){
       /* 心愿灯：光球先靠近屏幕放大，再逐渐远离升上天空 */

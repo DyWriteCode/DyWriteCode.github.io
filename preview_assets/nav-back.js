@@ -53,6 +53,12 @@
     return up + 'index.html';
   }
 
+  /* 新年礼物页：从礼物链接直接进入后，「返回上一层」不再可点，避免顺着上一级看到其他新年礼物 */
+  function isGiftPage() {
+    var p = location.pathname;
+    return /\/(NewYear2027|NewYearCommon|NewYearTeacher|NewYearPrimary|NewYearXDF|NewYearSpark)(\/|\/index\.html?)?$/i.test(p);
+  }
+
   function sameOriginReferrer() {
     try {
       var ref = document.referrer;
@@ -78,19 +84,22 @@
     });
     wrap.appendChild(topBtn);
   } else {
-    var backBtn = document.createElement('button');
-    backBtn.type = 'button';
-    backBtn.className = 'nb-btn';
-    backBtn.setAttribute('aria-label', '返回上一层页面');
-    backBtn.innerHTML = '<span class="nb-ico">←</span><span>上一层</span>';
-    backBtn.title = '返回上一层页面';
-    backBtn.addEventListener('click', function () {
-      if (sameOriginReferrer()) {
-        history.back();
-      } else {
-        location.href = fallbackParent();
-      }
-    });
+    if (!isGiftPage()) {
+      var backBtn = document.createElement('button');
+      backBtn.type = 'button';
+      backBtn.className = 'nb-btn';
+      backBtn.setAttribute('aria-label', '返回上一层页面');
+      backBtn.innerHTML = '<span class="nb-ico">←</span><span>上一层</span>';
+      backBtn.title = '返回上一层页面';
+      backBtn.addEventListener('click', function () {
+        if (sameOriginReferrer()) {
+          history.back();
+        } else {
+          location.href = fallbackParent();
+        }
+      });
+      wrap.appendChild(backBtn);
+    }
 
     var homeBtn = document.createElement('a');
     homeBtn.className = 'nb-btn';
@@ -99,7 +108,6 @@
     homeBtn.title = '返回主页';
     homeBtn.innerHTML = '<span class="nb-ico">⌂</span><span>主页</span>';
 
-    wrap.appendChild(backBtn);
     wrap.appendChild(homeBtn);
   }
 
