@@ -42,7 +42,16 @@ jobs:
           # 如果文件有变更则提交
           git diff --staged --quiet || {
             git commit -m "chore: update version.json and resource links [skip ci]"
-            # 先拉取远程最新，避免冲突
-            git pull --rebase origin main
-            git push
+            # 先拉取远程最新，避免与提交历史/页面列表工作流互相冲突；推送失败自动重试
+            for i in 1 2 3 4 5; do
+              git pull --rebase origin main
+              if git push; then
+                echo "Push succeeded."
+                exit 0
+              fi
+              echo "Push attempt $i failed, retrying..."
+              sleep 3
+            done
+            echo "Push failed after 5 attempts."
+            exit 1
           }
