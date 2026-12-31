@@ -108,7 +108,13 @@
     var prefix = rootPrefix();
     try {
       var t = localStorage.getItem('site_theme') === 'light' ? 'light' : 'dark';
-      var f = localStorage.getItem('site_festive') === 'on' ? 'on' : 'off';
+      var f = localStorage.getItem('site_festive');
+      if (f !== 'on' && f !== 'off') {
+        /* 新年档期（12 月 20 日 — 次年 2 月 20 日）默认开启新年风格，与 theme-ui.js 保持一致 */
+        var nd = new Date(), nm = nd.getMonth() + 1, nday = nd.getDate();
+        var season = (nm > 12 || (nm === 12 && nday >= 20)) || (nm < 2 || (nm === 2 && nday <= 20));
+        f = season ? 'on' : 'off';
+      }
       document.documentElement.setAttribute('data-theme', t);
       document.documentElement.setAttribute('data-festive', f);
     } catch (e) {}

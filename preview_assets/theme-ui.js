@@ -2,14 +2,27 @@
 (function () {
   'use strict';
   var K_THEME = 'site_theme', K_FESTIVE = 'site_festive';
+  /* 新年档期：每年 12 月 20 日至次年 2 月 20 日（覆盖元旦、春节、元宵）。
+     档期内且本机没有手动改过设置时，默认「新年风格 + 暗色模式」；档期外默认关闭新年风格。 */
+  var SEASON = { startMonth: 12, startDay: 20, endMonth: 2, endDay: 20 };
+  function inNewYearSeason(now) {
+    now = now || new Date();
+    var m = now.getMonth() + 1, d = now.getDate();
+    var afterStart = m > SEASON.startMonth || (m === SEASON.startMonth && d >= SEASON.startDay);
+    var beforeEnd = m < SEASON.endMonth || (m === SEASON.endMonth && d <= SEASON.endDay);
+    return SEASON.startMonth <= SEASON.endMonth ? (afterStart && beforeEnd) : (afterStart || beforeEnd);
+  }
+  var IN_SEASON = inNewYearSeason();
   function read(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function defaultTheme() { return 'dark'; }
+  function defaultFestive() { return IN_SEASON ? 'on' : 'off'; }
 
   function apply(theme, festive) {
     document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
     document.documentElement.setAttribute('data-festive', festive === 'on' ? 'on' : 'off');
   }
-  apply(read(K_THEME, 'dark'), read(K_FESTIVE, 'off'));
+  apply(read(K_THEME, defaultTheme()), read(K_FESTIVE, defaultFestive()));
 
   function build() {
     if (document.getElementById('tuWrap')) return;
@@ -80,7 +93,7 @@
     });
     window.addEventListener('storage', function (e) {
       if (e.key === K_THEME || e.key === K_FESTIVE || !e.key) {
-        apply(read(K_THEME, 'dark'), read(K_FESTIVE, 'off'));
+        apply(read(K_THEME, defaultTheme()), read(K_FESTIVE, defaultFestive()));
         sync();
       }
     });
