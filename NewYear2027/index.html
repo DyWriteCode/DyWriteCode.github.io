@@ -1447,8 +1447,8 @@
         });
       });
   }
-  function putWishFile(token,list,sha){
-    var body={message:'wish: 收录 丁杨 的心愿灯',content:b64EncodeText(JSON.stringify(list,null,2)),branch:'main'};
+  function putWishFile(token,list,sha,entry){
+    var body={message:'wish: 收录 '+(entry&&entry.name?entry.name:'芯尔')+' 的心愿灯',content:b64EncodeText(JSON.stringify(list,null,2)),branch:'main'};
     if(sha) body.sha=sha;
     return fetch(WISH_API,{method:'PUT',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify(body)});
   }
@@ -1460,13 +1460,13 @@
       return readWishFile(token).then(function(cur){
         var list=cur.list.filter(function(it){ return it&&typeof it.text==='string'&&it.text.trim(); });
         list.push(entry);
-        return putWishFile(token,list,cur.sha).then(function(res){
+        return putWishFile(token,list,cur.sha,entry).then(function(res){
           if(res.ok) return true;
           if(res.status===409||res.status===422){
             return readWishFile(token).then(function(fresh){
               var list2=fresh.list.filter(function(it){ return it&&typeof it.text==='string'&&it.text.trim(); });
               list2.push(entry);
-              return putWishFile(token,list2,fresh.sha).then(function(r2){ return r2.ok; });
+              return putWishFile(token,list2,fresh.sha,entry).then(function(r2){ return r2.ok; });
             });
           }
           return false;
@@ -1477,7 +1477,11 @@
   var wishInput=document.getElementById('wishInput');
   var wishSaved=document.getElementById('wishSaved');
   var wishSign=document.getElementById('wishSign');
-  if(wishSign) wishSign.placeholder='署名（可不填，默认：丁杨）';
+  var defaultWishSigner=(function(){
+    try{ var t=(new URLSearchParams(location.search).get('to')||'').trim(); if(t) return t.slice(0,16); }catch(err){}
+    return '芯尔';   // 这份礼物写给芯尔，写心愿的人也是被祝福的人
+  })();
+  if(wishSign) wishSign.placeholder='署名（可不填，默认：'+defaultWishSigner+'）';
   wishInput.addEventListener('keydown',function(e){ if(e.key==='Enter') document.getElementById('wishBtn').click(); });
   if(wishSign) wishSign.addEventListener('keydown',function(e){ if(e.key==='Enter') document.getElementById('wishBtn').click(); });
   try{
@@ -1491,7 +1495,7 @@
     try{ localStorage.setItem('ny2027_wish',txt); }catch(err){}
     wishSaved.textContent='✦ 已收好你写下的那句：'+txt+' · 正在放入灯海…';
     wishInput.value='';
-    var signer=((wishSign&&wishSign.value)||'').replace(/\s+/g,' ').trim().slice(0,16)||'丁杨';
+    var signer=((wishSign&&wishSign.value)||'').replace(/\s+/g,' ').trim().slice(0,16)||defaultWishSigner;
     if(wishSign) wishSign.value='';
     var entry={text:txt,name:signer,time:new Date().toISOString()};
     addWishToField({text:txt,name:signer});
