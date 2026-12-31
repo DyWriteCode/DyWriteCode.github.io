@@ -369,6 +369,7 @@
     color:#f5ede0;font-family:var(--serif);font-size:15px;outline:none;text-align:center;
   }
   .wish-box input:focus{border-color:var(--warm)}
+  .wish-box input.wish-sign{margin-top:10px;font-size:14px;letter-spacing:.04em}
   .wish-box input::placeholder{color:rgba(233,228,220,.42)}
   .wish-box .mini-btn{margin-top:14px}
   .wish-saved{
@@ -778,6 +779,7 @@
       <div class="wish-box">
         <p style="font-family:var(--serif);font-size:15px;color:rgba(243,237,228,.78)">不用写给谁看，只把这一刻的心愿，轻轻放进灯里。</p>
         <input id="wishInput" type="text" maxlength="48" placeholder="例如：希望明年也能从容一点" autocomplete="off" />
+        <input id="wishSign" class="wish-sign" type="text" maxlength="16" placeholder="署名（可不填）" autocomplete="off" />
         <button class="mini-btn" id="wishBtn" type="button">✦ 放一盏心愿灯</button>
         <div class="wish-saved" id="wishSaved"></div>
       </div>
@@ -1472,6 +1474,10 @@
   }
   var wishInput=document.getElementById('wishInput');
   var wishSaved=document.getElementById('wishSaved');
+  var wishSign=document.getElementById('wishSign');
+  if(wishSign) wishSign.placeholder='署名（可不填，默认：丁杨）';
+  wishInput.addEventListener('keydown',function(e){ if(e.key==='Enter') document.getElementById('wishBtn').click(); });
+  if(wishSign) wishSign.addEventListener('keydown',function(e){ if(e.key==='Enter') document.getElementById('wishBtn').click(); });
   try{
     var oldWish=localStorage.getItem('ny2027_wish');
     if(oldWish) wishSaved.textContent='✦ 已收好你写下的那句：'+oldWish;
@@ -1483,8 +1489,10 @@
     try{ localStorage.setItem('ny2027_wish',txt); }catch(err){}
     wishSaved.textContent='✦ 已收好你写下的那句：'+txt+' · 正在放入灯海…';
     wishInput.value='';
-    var entry={text:txt,name:'丁杨',time:new Date().toISOString()};
-    addWishToField({text:txt,name:'丁杨'});
+    var signer=((wishSign&&wishSign.value)||'').replace(/\s+/g,' ').trim().slice(0,16)||'丁杨';
+    if(wishSign) wishSign.value='';
+    var entry={text:txt,name:signer,time:new Date().toISOString()};
+    addWishToField({text:txt,name:signer});
     saveWishToRepo(entry).then(function(ok){
       if(ok){
         wishSaved.textContent='✦ 已收好你写下的那句：'+txt+' · 已放进第六幕的灯海';

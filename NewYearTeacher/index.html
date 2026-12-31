@@ -186,6 +186,7 @@
   }
   html[data-theme="light"] .wish-box input{background:rgba(255,255,255,.75)}
   .wish-box input:focus{border-color:var(--w)}
+  .wish-box input.wish-sign{margin-top:10px;font-size:14px;letter-spacing:.04em}
   .wish-saved{margin-top:14px;min-height:26px;font-family:var(--serif);font-size:14px;color:var(--w);line-height:1.8}
   .wish-lantern{
     position:fixed;left:50%;bottom:-80px;z-index:45;pointer-events:none;
@@ -650,6 +651,7 @@
       <section class="wish-box">
         <p>把一句想对老师们说的话放进灯里，看它慢慢升上去。</p>
         <input id="wishInput" type="text" maxlength="48" placeholder="例如：希望老师们少熬夜，嗓子一直清亮" autocomplete="off" />
+        <input id="wishSign" class="wish-sign" type="text" maxlength="16" placeholder="署名（可不填）" autocomplete="off" />
         <button class="primary" id="wishBtn" type="button">✦ 放一盏心愿灯</button>
         <div class="wish-saved" id="wishSaved"></div>
         <button class="step-skip" id="skipWish" type="button">先不写，直接去看灯海 →</button>
@@ -877,14 +879,20 @@
     $('cd-s').textContent=pad(Math.floor(diff%60000/1000));
     updateLockClock(diff);
   }
-  /* ---------- 称呼与署名（URL 参数：to=收件人，from/name=署名） ---------- */
+  /* ---------- 称呼与落款（URL 参数：to=被祝福的对象/看的人，from/name=送礼人落款） ---------- */
   var qs=new URLSearchParams(location.search);
   var to=(qs.get('to')||'').trim(), from=(qs.get('from')||'').trim(), viaName=(qs.get('name')||'').trim();
-  var sign=from||viaName||to;                       // 署名优先取 from/name，其次 to
+  var sign=from||viaName;                           // 落款只取 from/name，不再把收件人 to 当成落款
   var displayTo=to?to.slice(0,24):'教过我的每一位老师';
   var displayFrom=sign?sign.slice(0,24):'你们的学生';
   if(to) $('toName').textContent=displayTo;
   $('fromName').textContent=displayFrom;
+  var defaultWishSigner=(to||'你们的学生').slice(0,16);   // 留心愿的人＝看这页的人（被祝福的对象）
+  var wishSignEl=$('wishSign');
+  if(wishSignEl){
+    var shortSigner=defaultWishSigner.length>8?defaultWishSigner.slice(0,8)+'…':defaultWishSigner;
+    wishSignEl.placeholder='署名（可不填，默认：'+shortSigner+'）';
+  }
 
   var fortunes=[
     {name:'桃李签',text:'你们带过的每一届，都会在各自的季节里开花结果。'},
@@ -1032,6 +1040,7 @@
   $('skipWish').addEventListener('click',function(){ goStep(6); });
   $('nextLamps').addEventListener('click',function(){ goStep(7); });
   $('wishInput').addEventListener('keydown',function(e){ if(e.key==='Enter') $('wishBtn').click(); });
+  $('wishSign').addEventListener('keydown',function(e){ if(e.key==='Enter') $('wishBtn').click(); });
   $('drawBtn').addEventListener('click',function(){
     if(!bag.length){
       bag=fortunes.map(function(_,i){return i});
@@ -1412,8 +1421,10 @@
     try{ localStorage.setItem('nyteacher_wish',txt); }catch(err){}
     $('wishSaved').textContent='✦ 已收好你写下的那句：'+txt+' · 正在放入灯海…';
     $('wishInput').value='';
-    var entry={text:txt,name:displayFrom,time:new Date().toISOString()};
-    addWishToField({text:txt,name:displayFrom});
+    var signer=((wishSignEl&&wishSignEl.value)||'').replace(/\s+/g,' ').trim().slice(0,16)||defaultWishSigner;
+    if(wishSignEl) wishSignEl.value='';
+    var entry={text:txt,name:signer,time:new Date().toISOString()};
+    addWishToField({text:txt,name:signer});
     function afterWish(){
       /* 等心愿灯完全飞上天空，再进入灯海 */
       setStepTimer(function(){ if(curStep===5) goStep(6); },3200);
