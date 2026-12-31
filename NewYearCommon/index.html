@@ -463,7 +463,7 @@
       <section class="show-box">
         <div class="star">✦ ✧ ✦</div>
         <p>烟花升起来的时候，天空会替我把一句话写给你。<br>不问这一年过得顺不顺，只愿你此刻抬起头，<br>认真看一次属于自己的光。</p>
-        <button class="primary" id="showBtn" type="button">✦ 再看一遍</button>
+        <button class="primary" id="showBtn" type="button">✦ 放一场烟花</button>
         <div class="note">演完会自动进入下一幕 · 也可点右上角跳过</div>
       </section>
     </div>
@@ -575,12 +575,12 @@
 </div>
 <div class="test-badge" id="testBadge" title="点击恢复时间锁">测试模式 · 点击恢复锁定</div>
 
-<script src="../preview_assets/theme-ui.js?v=20261231065045"></script>
-<script src="../preview_assets/nav-back.js?v=20261231065045"></script>
-<script src="../preview_assets/firework-text.js?v=20261231065045"></script>
-<script src="../preview_assets/light-up.js?v=20261231065045"></script>
-<script src="../preview_assets/crypto-js.min.js?v=20261231065045"></script>
-<script src="wish-cipher.js?v=20261231065045"></script>
+<script defer src="../preview_assets/theme-ui.js?v=20261231065045"></script>
+<script defer src="../preview_assets/nav-back.js?v=20261231065045"></script>
+<script defer src="../preview_assets/firework-text.js?v=20261231065045"></script>
+<script defer src="../preview_assets/light-up.js?v=20261231065045"></script>
+<script defer src="../preview_assets/crypto-js.min.js?v=20261231065045"></script>
+<script defer src="wish-cipher.js?v=20261231065045"></script>
 <script>
 (function(){
   'use strict';
@@ -752,8 +752,9 @@
     clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},2200);
   }
 
-  var c=$('sky'),ctx=c.getContext('2d'),W=0,H=0,stars=[],parts=[],tickN=0;
+  var c=$('sky'),ctx=(c&&c.getContext)?c.getContext('2d'):null,W=0,H=0,stars=[],parts=[],tickN=0;
   function resize(){
+    if(!ctx||!c) return;
     var d=Math.min(window.devicePixelRatio||1,2);
     W=window.innerWidth;H=window.innerHeight;
     c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';
@@ -763,6 +764,7 @@
       a:Math.random()*.6+.25,p:Math.random()*6.28,s:Math.random()*.02+.006});
   }
   function burst(x,y,count){
+    if(!ctx) return;
     var colors=['#dff4ff','#a8dcf8','#b9caff','#ffffff','#8fd0e6','#cfdcff'];
     for(var i=0;i<count;i++){
       var ang=Math.random()*6.283,sp=1.2+Math.random()*4.2;
@@ -771,6 +773,7 @@
     }
   }
   function loop(){
+    if(!ctx) return;
     if(document.body.classList.contains('lighting')){ requestAnimationFrame(loop); return; }
     ctx.clearRect(0,0,W,H);tickN++;
     for(var i=0;i<stars.length;i++){
@@ -793,11 +796,12 @@
     }
     requestAnimationFrame(loop);
   }
-  resize();window.addEventListener('resize',resize);loop();
+  try{resize();}catch(err){}window.addEventListener('resize',resize);try{loop();}catch(err){}
 
   function playShow(autoAdvance){
     if(autoAdvance && showStarted) return;
     showStarted=true;
+    if($('showBtn')) $('showBtn').textContent='✦ 再看一遍';
     clearAutoShow();
     if(!window.FireworkShow){
       celebrate();
@@ -1019,6 +1023,7 @@
     if(n===1){
       /* 先让这一幕的卡片停留可读，再自动开场烟花秀 */
       showStarted=false;
+      if($('showBtn')) $('showBtn').textContent='✦ 放一场烟花';
       clearAutoShow();
       autoShowTimer=setTimeout(function(){
         autoShowTimer=null;
@@ -1206,6 +1211,25 @@
   tick(); setInterval(tick,1000);
   if(forceLate) showLateBlessing();
   else if(forceAfter && testMode){ unlocked=true; markArrived(); hideLock(); celebrate(true); goStep(1); }
+})();
+</script>
+<script>
+/* 兜底：若主脚本在少数浏览器/拦截环境下未能执行，倒计时也不会一直停在 -- */
+(function(){
+  function pad2(n){return n<10?'0'+n:''+n}
+  var t=new Date(2027,0,1,0,0,0).getTime();
+  function upd(){
+    var d=t-Date.now(); if(d<0) d=0;
+    var el=document.getElementById('cd-d'); if(!el) return;
+    el.textContent=pad2(Math.floor(d/86400000));
+    var h=document.getElementById('cd-h'), m=document.getElementById('cd-m'), s=document.getElementById('cd-s');
+    if(h) h.textContent=pad2(Math.floor(d%86400000/3600000));
+    if(m) m.textContent=pad2(Math.floor(d%3600000/60000));
+    if(s) s.textContent=pad2(Math.floor(d%60000/1000));
+    var lk=document.getElementById('lockClock');
+    if(lk) lk.textContent='还有 '+Math.floor(d/86400000)+' 天 '+pad2(Math.floor(d%86400000/3600000))+' 时 '+pad2(Math.floor(d%3600000/60000))+' 分 '+pad2(Math.floor(d%60000/1000))+' 秒';
+  }
+  try{ setTimeout(function(){ var el=document.getElementById('cd-d'); if(el && el.textContent==='--'){ upd(); setInterval(upd,1000); } }, 1500); }catch(err){}
 })();
 </script>
 </body>

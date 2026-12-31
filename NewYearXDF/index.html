@@ -571,6 +571,49 @@
   .test-gate .test-choice button{font-size:13px;padding:10px 6px}
   .test-gate .test-tip{font-size:12px}
   .test-badge{font-size:12px}
+
+  /* ---------- 课堂小抄 / 课本里的一页 ---------- */
+  .book-note-btn{margin-top:10px;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--w);font-family:var(--sans);font-size:12px;letter-spacing:.06em;line-height:1.2;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+  .book-note-btn:hover{background:rgba(216,164,106,.12);border-color:var(--w)}
+  .book-note-mask{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,10,20,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .book-note-mask.show{display:flex;animation:fade .25s ease}
+  .book-note-card{position:relative;width:min(560px,100%);max-height:86svh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:24px 20px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--fg);box-shadow:0 24px 70px rgba(0,0,0,.46);text-align:left;box-sizing:border-box}
+  .book-note-close{position:absolute;right:10px;top:8px;width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--fg-dim);font-size:20px;line-height:1;cursor:pointer}
+  .book-note-close:hover{color:var(--w)}
+  .book-note-pane[hidden]{display:none}
+  .book-note-pane h4{margin:16px 0 6px;font-family:var(--serif);font-size:14px;font-weight:400;letter-spacing:.08em;color:var(--w)}
+  .book-note-pane p{margin:6px 0;font-family:var(--sans);font-size:13px;line-height:1.85;color:var(--fg-soft)}
+  .book-note-pane ul,.book-note-pane ol{margin:6px 0 0;padding-left:18px}
+  .book-note-pane li{margin:4px 0;font-family:var(--sans);font-size:13px;line-height:1.8;color:var(--fg-soft)}
+  .book-note-pane b{color:var(--fg);font-weight:500}
+  .book-note-pane .bn-head{display:flex;align-items:center;gap:10px;padding-right:32px}
+  .book-note-pane .bn-head .ico{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-family:var(--serif);font-size:17px;color:#fff;background:linear-gradient(135deg,var(--w),var(--w2))}
+  .book-note-pane .bn-head b{display:block;font-family:var(--serif);font-size:18px;letter-spacing:.06em;color:var(--fg)}
+  .book-note-pane .bn-head i{display:block;font-style:normal;margin-top:2px;font-size:11px;letter-spacing:.08em;color:var(--fg-dim)}
+  .book-note-pane .bn-lead{margin-top:12px;font-size:13px;line-height:1.85;color:var(--fg-soft)}
+  .book-note-pane .bn-f{font-family:Georgia,"Times New Roman",serif;font-size:13px;line-height:1.9;color:var(--fg);background:rgba(216,164,106,.10);border-left:2px solid var(--w);border-radius:6px;padding:8px 10px;margin:8px 0;overflow-wrap:anywhere}
+  .book-note-pane .bn-f.inline{display:inline-block;padding:1px 7px;margin:0 2px;vertical-align:middle;line-height:1.55}
+  .book-note-pane .bn-foot{margin-top:16px;padding-top:10px;border-top:1px dashed var(--line);font-size:11px;letter-spacing:.08em;color:var(--fg-dim)}
+  .xn-trap{display:grid;gap:8px;margin-top:8px}
+  .xn-trap>div{display:flex;gap:10px;align-items:baseline;padding:8px 12px;border-radius:10px;background:rgba(255,166,122,.08);border:1px solid var(--line)}
+  .xn-trap b{flex:0 0 auto;font-family:var(--serif);font-size:18px;color:var(--w);font-weight:400}
+  .xn-trap span{font-size:12.5px;line-height:1.75;color:var(--fg-soft)}
+  .xn-words{list-style:none!important;padding:0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin-top:6px!important}
+  .xn-words li{margin:0!important;padding:6px 8px;border-radius:8px;background:rgba(216,164,106,.06);font-size:12px;line-height:1.6}
+  .xn-words li b{display:block;font-family:Georgia,serif;font-size:12.5px;color:var(--w)}
+  .xn-words li .ph{display:block;font-family:Georgia,serif;font-size:11px;color:var(--fg-dim)}
+  .pn-times{padding:10px 12px;border-radius:12px;background:rgba(214,228,206,.08);border:1px solid var(--line);margin-top:6px}
+  .pn-times p{margin:0;font-family:"Songti SC","STSong",serif;font-size:12px;line-height:2.05;letter-spacing:.02em;color:var(--fg-soft)}
+  .pn-times .tm{display:inline-block;white-space:nowrap;margin-right:9px}
+  @media(max-width:360px){
+    .xn-words{grid-template-columns:1fr}
+  }
+  @media(max-width:420px){
+    .book-note-card{padding:22px 16px 16px;max-height:88svh}
+    .book-note-pane p,.book-note-pane li{font-size:12.5px}
+    .book-note-pane .bn-f{font-size:12px;padding:7px 8px}
+  }
+
 </style>
 </head>
 <body>
@@ -613,7 +656,7 @@
       <section class="show-box">
         <div class="star">✦ ✧ ✦</div>
         <p>您教我的不是一道题，而是遇到题时不慌的那口气。<br>这一次，换我们把一句话放上夜空——<br><strong>老师，新年快乐。</strong></p>
-        <button class="primary" id="showBtn" type="button">✦ 再看一遍</button>
+        <button class="primary" id="showBtn" type="button">✦ 放一场烟花</button>
         <div class="note">演完会自动进入下一幕 · 也可点右上角跳过</div>
       </section>
     </div>
@@ -628,25 +671,29 @@
           <div class="xdf-sub__head"><span class="xdf-sub__ico">数</span><span class="xdf-sub__name">数学</span><span class="xdf-sub__tag">MATH</span></div>
           <div class="xdf-line"><span class="k">从</span><span class="xdf-before">看到题就自乱阵脚</span></div>
           <div class="xdf-line"><span class="k">到</span><span class="xdf-after"><b>做题井然有序</b>：先看清条件，再一步步拆</span></div>
+          <button class="book-note-btn" type="button" data-note="math">✦ 齐次化联立 · 课堂小抄</button>
         </article>
         <article class="xdf-sub">
           <div class="xdf-sub__head"><span class="xdf-sub__ico">化</span><span class="xdf-sub__name">化学</span><span class="xdf-sub__tag">CHEM</span></div>
           <div class="xdf-line"><span class="k">从</span><span class="xdf-before">一道题要分析半天</span></div>
           <div class="xdf-line"><span class="k">到</span><span class="xdf-after"><b>二级结论，快速秒杀</b>：题型认出来，思路就出来了</span></div>
+          <button class="book-note-btn" type="button" data-note="chem">✦ 分布系数图 · 课堂小抄</button>
         </article>
         <article class="xdf-sub">
           <div class="xdf-sub__head"><span class="xdf-sub__ico">物</span><span class="xdf-sub__name">物理</span><span class="xdf-sub__tag">PHYS</span></div>
           <div class="xdf-line"><span class="k">从</span><span class="xdf-before">不知从何下手，总被易错点坑住</span></div>
           <div class="xdf-line"><span class="k">到</span><span class="xdf-after"><b>处理问题游刃有余</b>：过程理清了，坑也提前标好</span></div>
+          <button class="book-note-btn" type="button" data-note="phys">✦ 电磁二级结论 · 课堂小抄</button>
         </article>
         <article class="xdf-sub">
           <div class="xdf-sub__head"><span class="xdf-sub__ico">英</span><span class="xdf-sub__name">英语</span><span class="xdf-sub__tag">ENG</span></div>
           <div class="xdf-line"><span class="k">从</span><span class="xdf-before">长难句读不懂，做题靠语感</span></div>
           <div class="xdf-line"><span class="k">到</span><span class="xdf-after"><b>抓住主干，有章法地做对</b>：拆句子、找逻辑，心里有底</span></div>
+          <button class="book-note-btn" type="button" data-note="eng">✦ 细节题与词汇 · 课堂小抄</button>
         </article>
       </section>
       <button class="step-next" id="nextSubject" type="button">继续 · 读一封信 →</button>
-      <p class="flow-hint">这一页会停留片刻 · 看完自动进入下一幕</p>
+      <p class="flow-hint">这一页会停留片刻 · 点开课堂小抄会停下自动翻页</p>
     </div>
   </section>
 
@@ -739,6 +786,162 @@
   </section>
 </main>
 
+
+<div class="book-note-mask" id="bookNoteMask" role="dialog" aria-modal="true" aria-label="学科课堂小抄">
+  <div class="book-note-card">
+    <button class="book-note-close" id="bookNoteClose" type="button" aria-label="关闭">×</button>
+    <div class="book-note-pane" data-note="math" hidden>
+      <div class="bn-head"><span class="ico">数</span><span><b>数学 · 齐次化联立</b><i>解析几何里的“降维打击”</i></span></div>
+      <p class="bn-lead">题目里出现 <b>k₁ + k₂</b>、<b>k₁k₂</b> 的定值条件，或要证直线过定点、斜率为定值——尤其是定点在圆锥曲线上时，把方程“齐次化”，斜率就自己跳出来了。</p>
+      <h4>① 四步走</h4>
+      <ol>
+        <li><b>移轴</b>：把定点 P(x₀, y₀) 平移到原点，令 X = x − x₀，Y = y − y₀。</li>
+        <li><b>设线</b>：把不过 P 的直线 AB 设为 <span class="bn-f inline">mX + nY = 1</span>。</li>
+        <li><b>齐次化</b>：曲线方程里的一次项乘上 (mX + nY)，常数项乘上 (mX + nY)²，凑成关于 X、Y 的二次齐次式。</li>
+        <li><b>同除 X²</b>：令 k = Y/X，得到关于 k 的二次方程；它的两根就是 PA、PB 的斜率，直接用韦达定理。</li>
+      </ol>
+      <h4>② 椭圆上的结论（P 在椭圆上）</h4>
+      <p>椭圆 <span class="bn-f inline">x²/a² + y²/b² = 1</span>，P(x₀, y₀) 在椭圆上，AB：<span class="bn-f inline">mX + nY = 1</span>。齐次化后：</p>
+      <p class="bn-f">X²/a² + Y²/b² + (2x₀X/a² + 2y₀Y/b²)(mX + nY) = 0</p>
+      <p>同除 X²、令 k = Y/X：</p>
+      <p class="bn-f">(1/b² + 2y₀n/b²)k² + (2x₀n/a² + 2y₀m/b²)k + (1/a² + 2x₀m/a²) = 0</p>
+      <p>于是：</p>
+      <p class="bn-f">k₁ + k₂ = −(2x₀n/a² + 2y₀m/b²) / (1/b² + 2y₀n/b²)<br>k₁k₂ = (1/a² + 2x₀m/a²) / (1/b² + 2y₀n/b²)</p>
+      <h4>③ 易错提醒</h4>
+      <ul>
+        <li>直线过 P 时不能这样设（X、Y 会同时为 0）。</li>
+        <li>别忘了 Δ &gt; 0，以及 X = x − x₀ 的回代。</li>
+        <li>斜率不存在（竖直线）的情况要单独讨论。</li>
+      </ul>
+      <p class="bn-foot">—— 把“设点、联立、硬算”换成“移轴、齐次、韦达”。</p>
+    </div>
+    <div class="book-note-pane" data-note="chem" hidden>
+      <div class="bn-head"><span class="ico">化</span><span><b>化学 · 分布系数图与缓冲溶液</b><i>高二秋季第 16 讲 · 水溶液中的离子平衡</i></span></div>
+      <h4>① 分布系数图：交点看 K</h4>
+      <ul>
+        <li>两条相邻曲线的交点处，两种微粒浓度相等，此时 <b>pH = pKa</b>。</li>
+        <li>例：H₂S 图中 δ(H₂S) = δ(HS⁻) 的交点为 pH = 7 → pKa₁ = 7；δ(HS⁻) = δ(S²⁻) 的交点为 pH = 13 → pKa₂ = 13。</li>
+      </ul>
+      <h4>② 由 pKa 判断微粒大小</h4>
+      <ul>
+        <li>pH 在 pKa₁ 与 pKa₂ 之间（7 ~ 13）→ 以 HS⁻ 为主。</li>
+        <li>例：pH = 11 时，c(HS⁻) &gt; c(S²⁻)，且 c(HS⁻) &gt; c(H₂S)。</li>
+        <li>相差 1 个 H⁺ 的微粒：当 c(H₂S) = c(S²⁻) 时，<b>pH = ½(pKa₁ + pKa₂)</b>。</li>
+        <li>推导：Ka₁·Ka₂ = [H⁺]²·c(S²⁻)/c(H₂S)，浓度相等时 [H⁺]² = Ka₁Ka₂。</li>
+        <li>相差 2 个 H⁺：以 ½(pKa₁ + pKa₂) 为分界判断谁大谁小。</li>
+      </ul>
+      <h4>③ NaHA 溶液 pH 速算</h4>
+      <p class="bn-f">pH ≈ ½(pKa₁ + pKa₂) = ½pKa₁ + ½pKa₂</p>
+      <p>如 NaHS：pH ≈ ½(7 + 13) = 10。</p>
+      <h4>④ A⁻/HA 与缓冲溶液</h4>
+      <p class="bn-f">pH = pKa + lg[c(A⁻) / c(HA)]</p>
+      <ul>
+        <li>当 lg[c(A⁻)/c(HA)] = 0，即 c(A⁻) = c(HA) 时，pH = pKa。</li>
+        <li>缓冲液 HA : A⁻ = 1 : 1 时，pH ≈ pKa。</li>
+      </ul>
+      <h4>⑤ 三坐标图：先竖看，再横看</h4>
+      <p>先沿竖直方向找等值线，再沿横向比较；a 点对应的 Y₂ 与 b 点相同。</p>
+      <h4>⑥ 原电池基础</h4>
+      <p>原电池是把 <b>化学能</b> 转化为 <b>电能</b> 的装置。</p>
+      <ul>
+        <li>① 有自发的氧化还原反应（如 Fe 的锈蚀）。</li>
+        <li>② 有活动性不同的电极（不一定必须有金属电极）。</li>
+        <li>③ 有电解质溶液。</li>
+        <li>④ 形成闭合回路。</li>
+      </ul>
+      <p class="bn-foot">—— 交点求 Ka、pKa 判大小、1:1 缓冲 pH ≈ pKa。</p>
+    </div>
+    <div class="book-note-pane" data-note="phys" hidden>
+      <div class="bn-head"><span class="ico">物</span><span><b>物理 · 电磁二级结论</b><i>常用但冷门，考场上省下推导时间</i></span></div>
+      <h4>① 速度选择器</h4>
+      <p class="bn-f">qE = qvB → v = E / B</p>
+      <p>只看速度，与粒子的电荷量、质量、电性都无关；穿出时速度方向不变。</p>
+      <h4>② 质谱仪</h4>
+      <p class="bn-f">qU = ½mv²，r = mv/(qB) → r = (1/B)·√(2mU/q)</p>
+      <p>比荷 q/m = 2U/(B²r²)。同一加速电压下，半径越大，比荷越小。</p>
+      <h4>③ 回旋加速器</h4>
+      <p class="bn-f">E_km = q²B²R²/(2m)</p>
+      <p>最大动能由 D 形盒半径 R 和磁感应强度 B 决定，与加速电压 U 无关；交变电压的周期必须等于粒子回旋周期 T = 2πm/(qB)。</p>
+      <h4>④ 霍尔效应</h4>
+      <p class="bn-f">U_H = IB/(nqd)</p>
+      <p>d 为沿磁场方向的厚度；由 U_H 的正负可判断载流子是正电荷还是负电荷。</p>
+      <h4>⑤ 电磁流量计</h4>
+      <p class="bn-f">U = Bdv，Q = vS = πdU/(4B)</p>
+      <h4>⑥ 感应电荷量</h4>
+      <p class="bn-f">q = nΔΦ / R总</p>
+      <p>只与磁通量变化量和总电阻有关，与时间长短、过程快慢无关。</p>
+      <h4>⑦ 恒力拉棒与“收尾速度”</h4>
+      <p class="bn-f">F − B²L²v/R = 0 → v_m = FR/(B²L²)</p>
+      <p>求位移时：把安培力冲量写成 BLq，而 q = BLx/R，再配合动量定理即可解出 x。</p>
+      <h4>⑧ 电容器动态分析</h4>
+      <p class="bn-f">C = εS/(4πkd)，U = Q/C，E = U/d</p>
+      <ul>
+        <li>断开电源（Q 不变）：E = 4πkQ/(εS)，与板间距 d 无关。</li>
+        <li>保持接电源（U 不变）：d 增大 → E 减小。</li>
+      </ul>
+      <h4>⑨ 等量点电荷的电场</h4>
+      <ul>
+        <li>等量异种电荷：连线上中点电场最小；中垂线上中点电场最大。</li>
+        <li>等量同种电荷：连线中点电场为 0；中垂线上中点也为 0，向外先增大后减小。</li>
+      </ul>
+      <h4>⑩ LC 振荡电路</h4>
+      <p class="bn-f">T = 2π√(LC)</p>
+      <p>周期与初始电荷量、电压无关；电荷量最大时电流为 0，电流最大时电荷量为 0。</p>
+      <p class="bn-foot">—— 冷门不是偏门：认得出模型，就能一步写结果。</p>
+    </div>
+    <div class="book-note-pane" data-note="eng" hidden>
+      <div class="bn-head"><span class="ico">英</span><span><b>英语 · 阅读理解细节题（下）</b><i>高二英语秋季第 13 讲 · Reading Skills — Detail Understanding Part 2</i></span></div>
+      <h4>① 细节题错误选项四类</h4>
+      <div class="xn-trap">
+        <div><b>无</b><span>无中生有</span></div>
+        <div><b>偏</b><span>以偏概全；夸大事实</span></div>
+        <div><b>混</b><span>张冠李戴；答非所问</span></div>
+        <div><b>反</b><span>因果颠倒；顺序颠倒；主宾颠倒；事实相反；评价相反</span></div>
+      </div>
+      <p>对策：先定位题干关键词，再逐一核对选项里的“范围、对象、因果、方向”有没有被偷换。</p>
+      <h4>② 本讲重点词汇</h4>
+      <ul class="xn-words">
+        <li><b>inspector</b><span class="ph">/ɪnˈspektə(r)/</span>n. 检查员</li>
+        <li><b>extend</b><span class="ph">/ɪkˈstend/</span>v. 伸出</li>
+        <li><b>steady</b><span class="ph">/ˈstedi/</span>vt. 使稳定；稳固</li>
+        <li><b>applaud</b><span class="ph">/əˈplɔːd/</span>vt. 赞同；称赞；向……喝彩</li>
+        <li><b>correspondent</b><span class="ph">/ˌkɒrəˈspɒndənt/</span>n. 通讯记者</li>
+        <li><b>witness</b><span class="ph">/ˈwɪtnəs/</span>vt. 目击</li>
+        <li><b>authentic</b><span class="ph">/ɔːˈθentɪk/</span>adj. 真正的</li>
+        <li><b>occasionally</b><span class="ph">/əˈkeɪʒnəli/</span>adv. 偶尔；间或</li>
+        <li><b>coordinated</b><span class="ph">/kəʊˈɔːdɪneɪtɪd/</span>adj. 协调的</li>
+        <li><b>soak</b><span class="ph">/səʊk/</span>v. 沉浸在（工作或学习中）</li>
+        <li><b>motivation</b><span class="ph">/ˌməʊtɪˈveɪʃn/</span>n. 动机；积极性</li>
+        <li><b>precise</b><span class="ph">/prɪˈsaɪs/</span>adj. 精确的</li>
+        <li><b>ingredient</b><span class="ph">/ɪnˈɡriːdiənt/</span>n. 原料；组成部分</li>
+        <li><b>accuracy</b><span class="ph">/ˈækjərəsi/</span>n. 准确性</li>
+        <li><b>standard</b><span class="ph">/ˈstændəd/</span>n. 标准</li>
+        <li><b>continuous</b><span class="ph">/kənˈtɪnjuəs/</span>adj. 连续的；持续的</li>
+        <li><b>automatic</b><span class="ph">/ˌɔːtəˈmætɪk/</span>adj. 自动的</li>
+        <li><b>compose</b><span class="ph">/kəmˈpəʊz/</span>vi. 作曲</li>
+        <li><b>assess</b><span class="ph">/əˈses/</span>vt. 评定；评估</li>
+        <li><b>capacity</b><span class="ph">/kəˈpæsəti/</span>n. 能力；容量</li>
+      </ul>
+      <h4>③ 高频短语</h4>
+      <ul class="xn-words">
+        <li><b>be combined with</b>与……结合</li>
+        <li><b>raise awareness of</b>提高……的意识</li>
+        <li><b>come across</b>偶遇；无意中遇到</li>
+        <li><b>elementary school</b>小学</li>
+        <li><b>reflect on</b>仔细考虑；思考</li>
+        <li><b>access to...</b>接近；使用……的机会</li>
+        <li><b>give a... account of</b>描述……</li>
+        <li><b>be identical to</b>与……相同</li>
+        <li><b>carry out</b>实施；执行</li>
+        <li><b>in terms of</b>就……而言</li>
+        <li><b>be exposed to</b>暴露在……中</li>
+        <li><b>apply to</b>适用于……；应用于……</li>
+      </ul>
+      <p class="bn-foot">—— 无、偏、混、反，四个字先排掉一半错误选项。</p>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="lock-mask" id="lockMask" role="dialog" aria-modal="true" aria-label="礼物尚未解锁">
@@ -779,12 +982,12 @@
 </div>
 <div class="test-badge" id="testBadge" title="点击恢复时间锁">测试模式 · 点击恢复锁定</div>
 
-<script src="../preview_assets/theme-ui.js?v=20261231065045"></script>
-<script src="../preview_assets/nav-back.js?v=20261231065045"></script>
-<script src="../preview_assets/firework-text.js?v=20261231065045"></script>
-<script src="../preview_assets/light-up.js?v=20261231065045"></script>
-<script src="../preview_assets/crypto-js.min.js?v=20261231065045"></script>
-<script src="../NewYearCommon/wish-cipher.js?v=20261231065045"></script>
+<script defer src="../preview_assets/theme-ui.js?v=20261231065045"></script>
+<script defer src="../preview_assets/nav-back.js?v=20261231065045"></script>
+<script defer src="../preview_assets/firework-text.js?v=20261231065045"></script>
+<script defer src="../preview_assets/light-up.js?v=20261231065045"></script>
+<script defer src="../preview_assets/crypto-js.min.js?v=20261231065045"></script>
+<script defer src="../NewYearCommon/wish-cipher.js?v=20261231065045"></script>
 <script>
 (function(){
   'use strict';
@@ -956,8 +1159,9 @@
     clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},2200);
   }
 
-  var c=$('sky'),ctx=c.getContext('2d'),W=0,H=0,stars=[],parts=[],tickN=0;
+  var c=$('sky'),ctx=(c&&c.getContext)?c.getContext('2d'):null,W=0,H=0,stars=[],parts=[],tickN=0;
   function resize(){
+    if(!ctx||!c) return;
     var d=Math.min(window.devicePixelRatio||1,2);
     W=window.innerWidth;H=window.innerHeight;
     c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';
@@ -967,6 +1171,7 @@
       a:Math.random()*.6+.25,p:Math.random()*6.28,s:Math.random()*.02+.006});
   }
   function burst(x,y,count){
+    if(!ctx) return;
     var colors=['#ffe9c4','#f0c98a','#e8a07e','#fff6e4','#d8a46a','#f6dfb5'];
     for(var i=0;i<count;i++){
       var ang=Math.random()*6.283,sp=1.2+Math.random()*4.2;
@@ -975,6 +1180,7 @@
     }
   }
   function loop(){
+    if(!ctx) return;
     if(document.body.classList.contains('lighting')){ requestAnimationFrame(loop); return; }
     ctx.clearRect(0,0,W,H);tickN++;
     for(var i=0;i<stars.length;i++){
@@ -997,11 +1203,12 @@
     }
     requestAnimationFrame(loop);
   }
-  resize();window.addEventListener('resize',resize);loop();
+  try{resize();}catch(err){}window.addEventListener('resize',resize);try{loop();}catch(err){}
 
   function playShow(autoAdvance){
     if(autoAdvance && showStarted) return;
     showStarted=true;
+    if($('showBtn')) $('showBtn').textContent='✦ 再看一遍';
     clearAutoShow();
     if(!window.FireworkShow){
       celebrate();
@@ -1247,6 +1454,7 @@
     if(n===1){
       /* 先让这一幕的卡片停留可读，再自动开场烟花秀 */
       showStarted=false;
+      if($('showBtn')) $('showBtn').textContent='✦ 放一场烟花';
       clearAutoShow();
       autoShowTimer=setTimeout(function(){
         autoShowTimer=null;
@@ -1438,10 +1646,48 @@
   });
 
   /* 所有变量与函数就绪后再启动时间检查，确保年后真实打开也能正常演出 */
+
+  /* ---------- 课堂小抄 / 课本里的一页 ---------- */
+  var bookNoteMask=$('bookNoteMask');
+  function openBookNote(kind){
+    if(!bookNoteMask) return;
+    if(typeof clearStepTimer==='function') clearStepTimer();
+    var panes=bookNoteMask.querySelectorAll('.book-note-pane');
+    for(var pi=0;pi<panes.length;pi++) panes[pi].hidden=(panes[pi].getAttribute('data-note')!==kind);
+    var card=bookNoteMask.querySelector('.book-note-card'); if(card) card.scrollTop=0;
+    bookNoteMask.classList.add('show');
+  }
+  function closeBookNote(){ if(bookNoteMask) bookNoteMask.classList.remove('show'); }
+  var bookNoteBtns=document.querySelectorAll('.book-note-btn');
+  for(var bi=0;bi<bookNoteBtns.length;bi++) bookNoteBtns[bi].addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openBookNote(this.getAttribute('data-note')); });
+  if(bookNoteMask){
+    bookNoteMask.addEventListener('click',function(e){ if(e.target===bookNoteMask) closeBookNote(); });
+    var bnc=$('bookNoteClose'); if(bnc) bnc.addEventListener('click',closeBookNote);
+  }
+
   goStep(0);
   tick(); setInterval(tick,1000);
   if(forceLate) showLateBlessing();
   else if(forceAfter && testMode){ unlocked=true; markArrived(); hideLock(); celebrate(true); goStep(1); }
+})();
+</script>
+<script>
+/* 兜底：若主脚本在少数浏览器/拦截环境下未能执行，倒计时也不会一直停在 -- */
+(function(){
+  function pad2(n){return n<10?'0'+n:''+n}
+  var t=new Date(2027,0,1,0,0,0).getTime();
+  function upd(){
+    var d=t-Date.now(); if(d<0) d=0;
+    var el=document.getElementById('cd-d'); if(!el) return;
+    el.textContent=pad2(Math.floor(d/86400000));
+    var h=document.getElementById('cd-h'), m=document.getElementById('cd-m'), s=document.getElementById('cd-s');
+    if(h) h.textContent=pad2(Math.floor(d%86400000/3600000));
+    if(m) m.textContent=pad2(Math.floor(d%3600000/60000));
+    if(s) s.textContent=pad2(Math.floor(d%60000/1000));
+    var lk=document.getElementById('lockClock');
+    if(lk) lk.textContent='还有 '+Math.floor(d/86400000)+' 天 '+pad2(Math.floor(d%86400000/3600000))+' 时 '+pad2(Math.floor(d%3600000/60000))+' 分 '+pad2(Math.floor(d%60000/1000))+' 秒';
+  }
+  try{ setTimeout(function(){ var el=document.getElementById('cd-d'); if(el && el.textContent==='--'){ upd(); setInterval(upd,1000); } }, 1500); }catch(err){}
 })();
 </script>
 </body>
