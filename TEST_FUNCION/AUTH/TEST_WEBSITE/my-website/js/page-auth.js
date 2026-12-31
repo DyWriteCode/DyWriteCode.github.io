@@ -223,12 +223,13 @@
 
         function blocker(e) {
             const overlay = document.getElementById('__auth_overlay');
-            if (overlay && overlay.contains(e.target)) {
+            if (!overlay) return;
+            if (e.target instanceof Node && overlay.contains(e.target)) {
                 return;
             }
             e.stopPropagation();
             e.stopImmediatePropagation();
-            e.preventDefault();
+            if (e.cancelable) e.preventDefault();
         }
 
         eventTypes.forEach(type => {

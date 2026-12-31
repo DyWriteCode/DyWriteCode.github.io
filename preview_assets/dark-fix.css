@@ -67,13 +67,13 @@ html[data-theme="dark"] :is(
   h1,h2,h3,h4,h5,h6,p,span,li,dt,dd,label,small,strong,b,em,i,code,pre,
   td,th,div,section,article,header,footer,main,aside,nav,form,blockquote,
   a,button,input,textarea,select
-){
+):not(.improve-tag):not(.theory-tag):not(.btn):not(.button):not(.btn-success):not(.status-badge):not(.conn):not(.btn-browse):not(.btn-file):not(.toggle-vis):not(.voice-toggle-btn):not(.var-button__content):not(.badge-active):not(.badge-inactive):not(.var-button--disabled):not(.result-meta):not([style*="243, 244, 246"]):not([style*="f3f4f6"]){
   color:inherit !important;
 }
 /* 保留强调色与交互态 */
 html[data-theme="dark"] a:not(.nb-btn):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *){color:#e6bc82 !important}
-html[data-theme="dark"] :is(.btn,.button,.primary,.accent,.warm,.eyebrow,.tag,.badge,.highlight,mark):not(#tuWrap *):not(#nbWrap *):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *){color:#f0c793 !important}
-html[data-theme="dark"] :is(.success,.ok,.green):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *){color:#8ddba6 !important}
+html[data-theme="dark"] :is(.primary,.accent,.warm,.eyebrow,.tag,.badge,.highlight,mark):not(#tuWrap *):not(#nbWrap *):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *){color:#f0c793 !important}
+html[data-theme="dark"] :is(.success,.ok,.green):not(.conn):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *){color:#8ddba6 !important}
 html[data-theme="dark"] :is(.error,.danger,.red,.warn):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *){color:#f3a196 !important}
 
 /* 全站注入组件不被页面样式污染 */
@@ -107,3 +107,15 @@ html[data-theme="dark"] :is([style*="background: rgb(255, 255, 255)"],[style*="b
   border-color:rgba(216,164,106,.22) !important;
   box-shadow:0 18px 44px rgba(0,0,0,.35) !important;
 }
+
+/* 旧页面彩色/浅底控件在深色主题下的可读性补齐 */
+html[data-theme="dark"] .btn.btn-success{background:#15803d !important;color:#f0fdf4 !important}
+html[data-theme="dark"] .badge-active{background:#166534 !important;color:#dcfce7 !important}
+html[data-theme="dark"] .badge-inactive{background:#334155 !important;color:#e2e8f0 !important}
+html[data-theme="dark"] [style*="f3f4f6"],
+html[data-theme="dark"] [style*="243, 244, 246"]{background-color:#1b273c !important;color:#e8e1d5 !important}
+html[data-theme="dark"] .btn.btn-warning{background:#b45309 !important;color:#fff7ed !important}
+
+html[data-theme="dark"] .var-button--disabled{background:#2a3448 !important;color:#aab4c5 !important}
+html[data-theme="dark"] .voice-toggle-btn.disabled{background:#2a3448 !important;color:#aab4c5 !important}
+html[data-theme="dark"] :is(.btn-outline,.btn-ghost):not([data-ny27] *):not([data-nteacher] *):not([data-nprimary] *):not([data-nxdf] *){background-color:#1b273c !important;color:#e8e1d5 !important;border-color:rgba(216,164,106,.35) !important}

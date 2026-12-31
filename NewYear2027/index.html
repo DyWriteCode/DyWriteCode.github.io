@@ -860,8 +860,10 @@
 </div>
 <div class="test-badge" id="testBadge" title="点击恢复时间锁">测试模式 · 点击恢复锁定</div>
 
-<script src="../preview_assets/firework-text.js?v=20261231043228"></script>
-<script src="../preview_assets/light-up.js?v=20261231043228"></script>
+<script src="../preview_assets/crypto-js.min.js?v=20261230161346"></script>
+<script src="../NewYearCommon/wish-cipher.js?v=20261230161346"></script>
+<script src="../preview_assets/firework-text.js?v=20261230161346"></script>
+<script src="../preview_assets/light-up.js?v=20261230161346"></script>
 <script>
 (function(){
   'use strict';
@@ -1366,7 +1368,87 @@
     celebrate(false, function(){ if(curStep===0) goStep(1); });
   });
 
-  /* ---------- 许愿灯（仅保存在本机，不上传） ---------- */
+  /* ---------- 许愿灯：本机保存 + 写入公共心愿文件（与通用礼物共用灯海与提交记录） ---------- */
+  var WISH_API='https://api.github.com/repos/DyWriteCode/DyWriteCode.github.io/contents/NewYearCommon/wishes.json';
+  var cryptoPromise=null;
+  function ensureCryptoJs(){
+    if(window.CryptoJS&&window.CryptoJS.AES) return Promise.resolve();
+    if(cryptoPromise) return cryptoPromise;
+    cryptoPromise=new Promise(function(resolve,reject){
+      var s=document.createElement('script');
+      s.src='../preview_assets/crypto-js.min.js?v=20261230161346';
+      s.onload=function(){ if(window.CryptoJS&&window.CryptoJS.AES) resolve(); else reject(new Error('crypto')); };
+      s.onerror=function(){ cryptoPromise=null; reject(new Error('crypto network')); };
+      document.head.appendChild(s);
+    });
+    return cryptoPromise;
+  }
+  function decryptWishToken(){
+    var data=String(window.WISH_CIPHER||'').replace(/[^A-Za-z0-9+/=]/g,'');
+    if(!data) throw new Error('no cipher');
+    var pwd='Dy'+'20090918', iv=window.CryptoJS.enc.Utf8.parse('0123456789abcdef');
+    for(var i=0;i<10;i++){
+      var d=window.CryptoJS.AES.decrypt(data,pwd,{iv:iv,mode:window.CryptoJS.mode.CBC,padding:window.CryptoJS.pad.Pkcs7});
+      if(d.sigBytes<=0) throw new Error('bad cipher');
+      data=d.toString(window.CryptoJS.enc.Utf8);
+    }
+    var token=data.trim();
+    if(token.indexOf('github_pat_')!==0) throw new Error('bad token');
+    return token;
+  }
+  function b64EncodeText(str){
+    var bytes=new TextEncoder().encode(str), bin='';
+    for(var i=0;i<bytes.length;i++) bin+=String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64DecodeText(content){
+    var clean=String(content||'').replace(/\s+/g,'');
+    var bin=atob(clean), bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function canPersistWish(){
+    return /(^|\.)github\.io$/i.test(location.hostname) || new URLSearchParams(location.search).has('persistTest');
+  }
+  function readWishFile(token){
+    return fetch(WISH_API+'?ts='+Date.now(),{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'},cache:'no-store'})
+      .then(function(r){
+        if(r.status===404) return {list:[],sha:null};
+        if(!r.ok) throw new Error('read '+r.status);
+        return r.json().then(function(d){
+          var list=[];
+          try{ list=JSON.parse(b64DecodeText(d.content)); }catch(e){ list=[]; }
+          return {list:Array.isArray(list)?list:[],sha:d.sha};
+        });
+      });
+  }
+  function putWishFile(token,list,sha){
+    var body={message:'wish: 收录 丁杨 的心愿灯',content:b64EncodeText(JSON.stringify(list,null,2)),branch:'main'};
+    if(sha) body.sha=sha;
+    return fetch(WISH_API,{method:'PUT',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify(body)});
+  }
+  function saveWishToRepo(entry){
+    if(!canPersistWish()) return Promise.resolve(false);
+    return ensureCryptoJs().then(function(){
+      if(!(window.CryptoJS&&window.CryptoJS.AES)) return false;
+      var token=decryptWishToken();
+      return readWishFile(token).then(function(cur){
+        var list=cur.list.filter(function(it){ return it&&typeof it.text==='string'&&it.text.trim(); });
+        list.push(entry);
+        return putWishFile(token,list,cur.sha).then(function(res){
+          if(res.ok) return true;
+          if(res.status===409||res.status===422){
+            return readWishFile(token).then(function(fresh){
+              var list2=fresh.list.filter(function(it){ return it&&typeof it.text==='string'&&it.text.trim(); });
+              list2.push(entry);
+              return putWishFile(token,list2,fresh.sha).then(function(r2){ return r2.ok; });
+            });
+          }
+          return false;
+        });
+      });
+    }).catch(function(){ return false; });
+  }
   var wishInput=document.getElementById('wishInput');
   var wishSaved=document.getElementById('wishSaved');
   try{
@@ -1376,10 +1458,20 @@
   document.getElementById('wishBtn').addEventListener('click',function(){
     var txt=(wishInput.value||'').trim();
     if(!txt){ wishInput.focus(); toastWish('先写一句再点灯吧 ✦'); return; }
+    txt=txt.slice(0,48);
     try{ localStorage.setItem('ny2027_wish',txt); }catch(err){}
     wishSaved.textContent='✦ 已收好你写下的那句：'+txt+' · 正在放入灯海…';
     wishInput.value='';
+    var entry={text:txt,name:'丁杨',time:new Date().toISOString()};
     addWishToField({text:txt,name:'丁杨'});
+    saveWishToRepo(entry).then(function(ok){
+      if(ok){
+        wishSaved.textContent='✦ 已收好你写下的那句：'+txt+' · 已放进第六幕的灯海';
+        toastWish('心愿已收入灯海 ✦');
+      }else{
+        wishSaved.textContent='✦ 已收好你写下的那句：'+txt+' · 已留在本机灯海';
+      }
+    });
     function afterWish(){
       /* 等心愿灯完全飞上天空，再进入万家灯火 */
       setStepTimer(function(){ if(curStep===5) goStep(6); },3200);

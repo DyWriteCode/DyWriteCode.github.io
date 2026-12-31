@@ -34,6 +34,7 @@
             height: 100vh;
             padding-top: 20px;
             overflow-y: auto;
+            overflow-x: hidden;
         }
 
         .back-button {
@@ -264,6 +265,7 @@
                 left: 0 !important;
                 padding-left: 60px;
                 padding-right: 20px;
+                box-sizing: border-box;
             }
 
             .memory-container::after {
@@ -490,16 +492,16 @@
             var music = document.getElementById("music");//获取ID  
             if (music.paused) {
                 music.paused = false;
-                music.play(); //没有就播放 
+                var pr = music.play(); //没有就播放
+                if (pr && pr.catch) pr.catch(function(){});
             }
         }
 
-        window.onload.apply(function () {
-            createStars();
-            setInterval("toggleSound()", 10);
+        window.addEventListener('load', function () {
+            if (typeof createStars === 'function') createStars();
+            setInterval(function () { if (typeof toggleSound === 'function') toggleSound(); }, 10);
+            if (typeof createHearts === 'function') createHearts();
         });
-
-        window.onload.apply(createHearts);
     </script>
   <script src="../../../preview_assets/nav-back.js?v=20261231043228" defer></script>
 </body>

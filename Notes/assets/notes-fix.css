@@ -1,0 +1,31 @@
+/* Notes 子页面通用显示修复：
+   1) 底部浮动按钮（返回导航 / 放烟花）不遮住正文；
+   2) 窄屏宽表格可横向滚动，不撑破页面；
+   3) 暗色主题下标签与公式保持清晰可读；
+   4) 长公式可横向滚动，不被裁切。 */
+body{padding-bottom:96px !important}
+
+.katex{position:relative}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0;max-width:100%}
+.math-block,.derivation-step,.formula-source{max-width:100%;overflow-x:auto}
+
+@media (max-width:900px){
+  .container table{display:block;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+
+/* 标签可读性（亮色 / 暗色主题） */
+html[data-theme="light"] .improve-tag{background:#dcfce7 !important;color:#15803d !important}
+html[data-theme="dark"] .improve-tag{background:rgba(74,222,128,.16) !important;color:#86efac !important}
+html[data-theme="dark"] .theory-tag{background:rgba(96,165,250,.20) !important;color:#bfdbfe !important}
+html[data-theme="dark"] .theory-card .tag{background:rgba(96,165,250,.20) !important;color:#bfdbfe !important}
+html[data-theme="dark"] .theory-card .formula-ref{background:rgba(129,140,248,.18) !important;color:#c7d2fe !important}
+html[data-theme="dark"] .theory-card .usage{background:rgba(148,163,184,.16) !important;color:#cbd5e1 !important}
+html[data-theme="dark"] .formula-source{background:rgba(96,165,250,.16) !important;color:#c7dcff !important}
+html[data-theme="dark"] .math-block{background:#16233a !important;border-color:rgba(148,163,184,.22) !important}
+html[data-theme="dark"] .katex{color:#eef2ff}
+
+/* 公式块在窄屏上字号略收，避免大面积横向裁切 */
+@media (max-width:540px){
+  .math-block{padding-left:1rem;padding-right:1rem}
+  .math-block .katex-display{font-size:.94em}
+}

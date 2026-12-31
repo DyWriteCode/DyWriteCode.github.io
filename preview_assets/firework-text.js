@@ -40,11 +40,12 @@
       '<button type="button" class="fw-btn fw-close">收下这份祝福</button></div></div>';
     var st=document.createElement('style');
     st.textContent=[
-      '#fwShow{position:fixed;inset:0;z-index:70;overflow:hidden;pointer-events:auto;',
+      '#fwShow{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;z-index:120;overflow:hidden;pointer-events:auto;',
       '  background:radial-gradient(ellipse 90% 55% at 50% 108%,rgba(214,138,86,.26),transparent 70%),',
       '  radial-gradient(ellipse 60% 40% at 20% 18%,rgba(108,132,206,.18),transparent 72%),',
       '  linear-gradient(180deg,#050a16 0%,#0c1730 58%,#172134 100%);',
       '  opacity:0;transition:opacity .7s ease;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}',
+      'html.fw-lock,html.fw-lock body{overflow:hidden !important;overscroll-behavior:none}',
       '#fwShow.on{opacity:1}',
       '#fwShow canvas{position:absolute;inset:0;width:100%;height:100%;display:block}',
       '#fwShow .fw-hud-top{position:absolute;top:calc(18px + env(safe-area-inset-top));left:0;right:0;',
@@ -86,14 +87,20 @@
     btnClose.addEventListener('click',function(){ close(); });
     btnAgain.addEventListener('click',function(){ if(opts) show(opts); });
     window.addEventListener('resize',resize);
+    window.addEventListener('orientationchange',resize);
+    if(window.visualViewport){
+      window.visualViewport.addEventListener('resize',resize);
+      window.visualViewport.addEventListener('scroll',resize);
+    }
     resize();
   }
 
   function resize(){
     if(!overlay) return;
     DPR=Math.min(window.devicePixelRatio||1,2);
-    W=window.innerWidth; H=window.innerHeight;
-    canvas.width=W*DPR; canvas.height=H*DPR;
+    W=overlay.clientWidth||window.innerWidth;
+    H=overlay.clientHeight||window.innerHeight;
+    canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
     canvas.style.width=W+'px'; canvas.style.height=H+'px';
     ctx.setTransform(DPR,0,0,DPR,0,0);
     if(running && letters.length) rescaleLetters();
@@ -375,6 +382,7 @@
     if(!overlay) return;
     running=false;
     cancelAnimationFrame(raf);
+    document.documentElement.classList.remove('fw-lock');
     overlay.classList.remove('on','done');
     events=[]; sparks=[]; rockets=[]; letters=[]; flashes=[];
     hudCaption.classList.remove('show');
@@ -384,11 +392,12 @@
   }
   function show(o){
     ensure();
-    resize();
     clearTimeout(hideTimer);
     opts=o||{};
     overlay.style.display='block';
+    document.documentElement.classList.add('fw-lock');
     void overlay.offsetWidth;
+    resize();
     overlay.classList.remove('done');
     overlay.classList.add('on');
     btnSkip.style.display='';
