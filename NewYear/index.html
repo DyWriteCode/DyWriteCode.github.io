@@ -74,7 +74,7 @@
   .gift__go span{transition:transform .25s}
   .gift:hover .gift__go span{transform:translateX(5px)}
   .foot{text-align:center;margin-top:56px;font-family:var(--serif);font-size:13px;letter-spacing:.14em;color:rgba(233,228,220,.42)}
-  .hub-fw-wrap{text-align:center;margin-top:16px}
+  .hub-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
   .hub-fw{display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border-radius:999px;border:1px solid rgba(216,164,106,.34);background:rgba(216,164,106,.08);font-family:var(--serif);font-size:13px;letter-spacing:.08em;color:rgba(233,228,220,.88);text-decoration:none;transition:background .25s,color .25s}
   .hub-fw:hover{background:rgba(216,164,106,.18);color:var(--warm)}
   html[data-theme="light"] .hub-fw{color:rgba(59,47,38,.86);background:rgba(216,164,106,.12)}
@@ -125,7 +125,10 @@
   </header>
   <div class="grid" id="grid"></div>
   <div class="foot">更多新年礼物，会慢慢添进来 ✦</div>
-  <div class="hub-fw-wrap"><a class="hub-fw" href="../NewYearFireworks/index.html?v=20261231161342">✦ 烟花纯享版 · 只看烟花 →</a></div>
+  <div class="hub-links">
+    <a class="hub-fw" href="../NewYearFireworks/index.html">✦ 烟花纯享版 · 只看烟花 →</a>
+    <a class="hub-fw" href="../NewYearWishes/index.html">✦ 万家灯火 · 看心愿 →</a>
+  </div>
 </div>
 <script>
 /* 新增其他人的新年礼物：在下面数组追加一项即可，每个礼物可以是任意独立页面/文件夹 */
