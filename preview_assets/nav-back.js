@@ -53,10 +53,21 @@
     return up + 'index.html';
   }
 
-  /* 新年礼物页：从礼物链接直接进入后，「返回上一层」不再可点，避免顺着上一级看到其他新年礼物 */
+  /* 新年礼物页：从礼物链接直接进入后，不提供任何返回入口（既无「上一层」也无「主页」），
+     并拦截浏览器返回键/手势，避免顺着上一级看到其他新年礼物 */
   function isGiftPage() {
     var p = location.pathname;
     return /\/(NewYear2027|NewYearCommon|NewYearTeacher|NewYearPrimary|NewYearXDF|NewYearSpark)(\/|\/index\.html?)?$/i.test(p);
+  }
+
+  function lockHistory() {
+    if (!window.history || !history.pushState) return;
+    function push() {
+      try { history.pushState({ nbLock: 1 }, '', location.href); } catch (e) {}
+    }
+    if (!(history.state && history.state.nbLock)) push();
+    window.addEventListener('popstate', push);
+    window.addEventListener('pageshow', function (e) { if (e.persisted) push(); });
   }
 
   function sameOriginReferrer() {
@@ -84,22 +95,20 @@
     });
     wrap.appendChild(topBtn);
   } else {
-    if (!isGiftPage()) {
-      var backBtn = document.createElement('button');
-      backBtn.type = 'button';
-      backBtn.className = 'nb-btn';
-      backBtn.setAttribute('aria-label', '返回上一层页面');
-      backBtn.innerHTML = '<span class="nb-ico">←</span><span>上一层</span>';
-      backBtn.title = '返回上一层页面';
-      backBtn.addEventListener('click', function () {
-        if (sameOriginReferrer()) {
-          history.back();
-        } else {
-          location.href = fallbackParent();
-        }
-      });
-      wrap.appendChild(backBtn);
-    }
+    var backBtn = document.createElement('button');
+    backBtn.type = 'button';
+    backBtn.className = 'nb-btn';
+    backBtn.setAttribute('aria-label', '返回上一层页面');
+    backBtn.innerHTML = '<span class="nb-ico">←</span><span>上一层</span>';
+    backBtn.title = '返回上一层页面';
+    backBtn.addEventListener('click', function () {
+      if (sameOriginReferrer()) {
+        history.back();
+      } else {
+        location.href = fallbackParent();
+      }
+    });
+    wrap.appendChild(backBtn);
 
     var homeBtn = document.createElement('a');
     homeBtn.className = 'nb-btn';
@@ -192,6 +201,13 @@
 
   function mount() {
     if (!document.body || document.getElementById('nbWrap')) return;
+    if (isGiftPage()) {
+      /* 礼物页：不挂任何返回按钮，并锁住历史记录 */
+      lockHistory();
+      syncUi();
+      syncFirework();
+      return;
+    }
     document.body.appendChild(wrap);
     syncUi();
     syncFirework();
