@@ -647,10 +647,10 @@
   <section class="step" data-step="5" aria-label="第五幕 · 留一盏灯">
     <div class="pane">
       <div class="act-label">第五幕 · 留一盏灯</div>
-      <h2 class="step-title">写一句想对老师们说的话</h2>
+      <h2 class="step-title">写一句想对学生说的话</h2>
       <section class="wish-box">
-        <p>把一句想对老师们说的话放进灯里，看它慢慢升上去。</p>
-        <input id="wishInput" type="text" maxlength="48" placeholder="例如：希望老师们少熬夜，嗓子一直清亮" autocomplete="off" />
+        <p>把一句想对学生说的话放进灯里，看它慢慢升上去。</p>
+        <input id="wishInput" type="text" maxlength="48" placeholder="例如：愿你们考出自己满意的成绩，也别熬太多夜" autocomplete="off" />
         <input id="wishSign" class="wish-sign" type="text" maxlength="16" placeholder="署名（可不填）" autocomplete="off" />
         <button class="primary" id="wishBtn" type="button">✦ 放一盏心愿灯</button>
         <div class="wish-saved" id="wishSaved"></div>
@@ -887,7 +887,7 @@
   var displayFrom=sign?sign.slice(0,24):'你们的学生';
   if(to) $('toName').textContent=displayTo;
   $('fromName').textContent=displayFrom;
-  var defaultWishSigner=(to||'你们的学生').slice(0,16);   // 留心愿的人＝看这页的人（被祝福的对象）
+  var defaultWishSigner=(to||'一位老师').slice(0,16);   // 这里的祝福语是老师写给学生的，看的人（被祝福的老师）来署名
   var wishSignEl=$('wishSign');
   if(wishSignEl){
     var shortSigner=defaultWishSigner.length>8?defaultWishSigner.slice(0,8)+'…':defaultWishSigner;
