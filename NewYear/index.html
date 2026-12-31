@@ -129,7 +129,7 @@ var GIFTS = [
     title: '给初中老师的新年礼物',
     desc: '三年里被您照亮的日子，想在新年对您说一声谢谢。',
     href: '../NewYearTeacher/index.html',
-    cover: '../MiddleSchoolYearBook/img/Campus_scenery2.jpg',
+    cover: '../MiddleSchoolYearBook/img/2.jpg',
     filter: 'brightness(.82) saturate(1.08)'
   }
   ,{
@@ -185,6 +185,8 @@ var GIFTS = [
     a.appendChild(cover);a.appendChild(shade);a.appendChild(body);
     grid.appendChild(a);
   });
+  /* 封面提前加载：进入合集时就把五份礼物的封面拉好，点开时不会空白 */
+  GIFTS.forEach(function(g){ var pre=new Image(); pre.src=g.cover; });
 })();
 </script>
 <script src="../preview_assets/theme-ui.js?v=20261231071224"></script>

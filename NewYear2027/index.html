@@ -1314,7 +1314,27 @@
       if(onDone){ try{ onDone(); }catch(err){} }
     }
   }
+  /* ---------- 照片预加载：开灯/放烟花时提前备好三张拍立得 ---------- */
+  var __polaroidCache=[];
+  function preloadPhotos(){
+    var srcs=[
+      '../birthday/zhongsinger/2025/images/sunshine.jpeg',
+      '../birthday/preview_assets/me.jpeg',
+      '../birthday/preview_assets/flower.jpg'
+    ];
+    for(var pi=0;pi<srcs.length;pi++){
+      if(__polaroidCache[pi]) continue;
+      var pim=new Image();
+      pim.decoding='async';
+      pim.src=srcs[pi];
+      __polaroidCache[pi]=pim;
+    }
+  }
+  preloadPhotos();
+  try{ window.addEventListener('load',function(){ setTimeout(preloadPhotos,120); }); }catch(err){}
+
   function playShow(autoAdvance){
+    preloadPhotos();
     if(autoAdvance && showStarted) return;
     showStarted=true;
     clearAutoShow();
@@ -1357,6 +1377,7 @@
   document.getElementById('skipWish').addEventListener('click',function(){ goStep(6); });
   document.getElementById('nextLamps').addEventListener('click',function(){ goStep(7); });
   document.getElementById('lightBtn').addEventListener('click',function(){
+    preloadPhotos();
     if(!document.body.classList.contains('arrived')){
       unlocked=true; hideLock();
       document.body.classList.remove('locked');

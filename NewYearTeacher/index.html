@@ -951,6 +951,7 @@
   try{resize();}catch(err){}window.addEventListener('resize',resize);try{loop();}catch(err){}
 
   function playShow(autoAdvance){
+    preloadPhotos();
     if(autoAdvance && showStarted) return;
     showStarted=true;
     if($('showBtn')) $('showBtn').textContent='✦ 再看一遍';
@@ -1008,6 +1009,7 @@
     }
   }
   $('lightBtn').addEventListener('click',function(){
+    preloadPhotos();
     if(!lit){
       lit=true;this.textContent='再看一场烟花 ✦';this.classList.add('done');
       if(!document.body.classList.contains('arrived')){ unlocked=true; hideLock(); document.body.classList.remove('locked'); }
@@ -1163,6 +1165,26 @@
     {src:'../MiddleSchoolYearBook/img/huanghun.jpg',cap:'放学后的黄昏，您办公室的灯总亮得比我们晚。'},
     {src:'../MiddleSchoolYearBook/img/12.jpg',cap:'后来我们毕业了，才慢慢读懂您写在黑板上的那些话。'}
   ];
+
+  /* ---------- 照片预加载：不等到进入相册才开始下载，开灯/放烟花时就提前备好 ---------- */
+  var __photoCache=[];
+  function preloadPhotos(){
+    for(var ai=0;ai<ALBUM.length;ai++){
+      if(__photoCache[ai]) continue;
+      var pim=new Image();
+      pim.decoding='async';
+      pim.src=ALBUM[ai].src;
+      __photoCache[ai]=pim;
+    }
+    if(!__photoCache[6]){
+      var lim=new Image();
+      lim.decoding='async';
+      lim.src='../MiddleSchoolYearBook/img/baihua.jpg';
+      __photoCache[6]=lim;
+    }
+  }
+  preloadPhotos();
+  try{ window.addEventListener('load',function(){ setTimeout(preloadPhotos,120); }); }catch(err){}
   var albumTimer=null, albumIdx=0;
   function clearAlbumTimer(){ if(albumTimer){ clearInterval(albumTimer); albumTimer=null; } }
   function preloadAlbum(){
