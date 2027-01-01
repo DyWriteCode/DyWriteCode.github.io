@@ -1301,6 +1301,7 @@
   var lateMask = document.getElementById('lateMask');
   var lateGrace = 5*60*1000;
   var forceLate = (function(){try{return new URLSearchParams(location.search).get('late')==='1'}catch(err){return false}})();
+  var openedAfter = Date.now() >= target;
   var lateShown = false;
   function showLateBlessing(){
     if(lateShown) return false;
@@ -1321,7 +1322,7 @@
   }
   document.getElementById('lateClose').addEventListener('click',function(){
     lateMask.classList.remove('show');
-    celebrate(false, function(){ if(curStep===0) goStep(1); else playShow(true); });
+    if(!document.body.classList.contains('arrived')){ unlocked=true; hideLock(); document.body.classList.remove('locked'); }
   });
 
   var autoShowed=false;
@@ -1330,12 +1331,19 @@
     var diff = target - Date.now();
     if(diff<=0){
       if(!document.body.classList.contains('arrived')){
-        unlocked = true;
-        markArrived();
-        hideLock();
-        if(!showLateBlessing()){
-          celebrate(false, function(){ if(curStep===0) goStep(1); });
-          if(!autoShowed){ autoShowed=true; try{localStorage.setItem('ny2027_showed','1');}catch(err){} }
+        unlocked=true; hideLock();
+        if(openedAfter && !testMode){
+          /* 零点之后才打开：只点亮首屏，不自动开灯/跳幕，停在第一页 */
+          markArrived();
+          showLateBlessing();
+          var firstBtn=document.getElementById('lightBtn');
+          if(firstBtn) firstBtn.textContent='✧ 点亮新年的第一束光';
+        }else{
+          markArrived();
+          if(!showLateBlessing()){
+            celebrate(false, function(){ if(curStep===0) goStep(1); });
+            if(!autoShowed){ autoShowed=true; try{localStorage.setItem('ny2027_showed','1');}catch(err){} }
+          }
         }
       }
       return;

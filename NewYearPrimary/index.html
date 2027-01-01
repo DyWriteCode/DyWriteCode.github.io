@@ -953,6 +953,7 @@
       testPwd=$('testPwd'), testMsg=$('testMsg'), testBadge=$('testBadge'), lateMask=$('lateMask');
   var forceLate=(function(){try{return new URLSearchParams(location.search).get('late')==='1'}catch(err){return false}})();
   var forceAfter=(function(){try{return new URLSearchParams(location.search).get('after')==='1'}catch(err){return false}})();
+  var openedAfter=Date.now()>=target;
   var lateShown=false, unlocked=Date.now()>=target || testMode;
 
   function showBadge(){ if(testMode) testBadge.classList.add('show'); }
@@ -1041,7 +1042,7 @@
   }
   $('lateClose').addEventListener('click',function(){
     lateMask.classList.remove('show');
-    celebrate(false, function(){ if(curStep===0) goStep(1); else playShow(true); });
+    if(!document.body.classList.contains('arrived')){ unlocked=true; hideLock(); document.body.classList.remove('locked'); }
   });
   var autoShowed=false;
   try{ autoShowed=localStorage.getItem('nyprimary_showed')==='1'; }catch(err){}
@@ -1049,10 +1050,19 @@
     var diff=target-Date.now();
     if(diff<=0){
       if(!document.body.classList.contains('arrived')){
-        unlocked=true; markArrived(); hideLock();
-        if(!showLateBlessing()){
-          celebrate(false, function(){ if(curStep===0) goStep(1); });
-          if(!autoShowed){ autoShowed=true; try{localStorage.setItem('nyprimary_showed','1');}catch(err){} }
+        unlocked=true; hideLock();
+        if(openedAfter && !testMode){
+          /* 零点之后才打开：只点亮首屏，不自动开灯/跳幕，停在第一页 */
+          markArrived();
+          showLateBlessing();
+          var firstBtn=$('lightBtn');
+          if(firstBtn) firstBtn.textContent='点亮新年的第一束光 ✦';
+        }else{
+          markArrived();
+          if(!showLateBlessing()){
+            celebrate(false, function(){ if(curStep===0) goStep(1); });
+            if(!autoShowed){ autoShowed=true; try{localStorage.setItem('nyprimary_showed','1');}catch(err){} }
+          }
         }
       }
       return;
