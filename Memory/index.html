@@ -209,6 +209,7 @@ textarea.tall{min-height:190px}
       <div><label>语义关联（逗号分隔）</label><input type="text" id="fLinks" maxlength="200"></div>
       <div><label>置信度 0~1</label><input type="text" id="fConf" maxlength="8"></div>
     </div>
+    <label style="display:flex;align-items:center;gap:8px;margin-top:6px"><input type="checkbox" id="fSensitive"> 敏感条目（私密情感 / 个人隐私：正文仅密文，不进公开明文副本与聚合上下文）</label>
     <div class="ext" id="extBox">
       <div class="ext-t">外部模型读取（DeepSeek / 豆包等）</div>
       <div class="ext-hint">保存时同步单条明文副本 <code>Memory/read/&lt;ID&gt;.md</code>；「发布明文上下文」可重建聚合 <code>Memory/context.md</code>。链接公开可读，请勿写入敏感信息。</div>
@@ -284,7 +285,7 @@ var PROTOCOL=[
 '',
 '触发词（我以这些词开头发消息时，严格按下述动作执行，不要只解释）：',
 '1) 记忆同步 / 记忆接管 / #记忆：执行上面那条自取命令（已下载过则 node '+CLI+' boot），继承输出的全部语义状态。',
-'2) 记忆写入 / #写入：只把本次新增或变化的事实整理成条目 JSON，增量写入，不要重写已有条目：',
+'2) 记忆写入 / #写入：按本协议末尾「记录粒度」整理为条目 JSON，增量写入，不要重写已有条目；',
 '   echo \'{"type":"fact","title":"标题","content":"内容","tags":["标签"]}\' | node '+CLI+' upsert',
 '   类型：fact | preference | task_state | file_knowledge | summary | relation；可带 source_refs、semantic_links、confidence、status。',
 '3) 记忆条目 <ID>：node '+CLI+' get <ID>；记忆列表 / #记忆列表：node '+CLI+' list。',
@@ -309,9 +310,10 @@ var PROTOCOL=[
 '文件默认不同步内容，只同步引用 + 版本哈希 + 摘要 + 片段；需要时 fetch；hash 变化标记 needs_review。',
 '',
 '要求：',
-'- 写入的是事实、偏好、任务状态、结论与待办，以及文件引用和关键片段，不是聊天全文，也不是工具日志堆砌。',
-'- 只写变化量；发现冲突先看 conflicts，不静默覆盖；文件需要内容时再 fetch，不默认同步全文。',
-'- 不要把密钥、口令、明文 Token 写进记忆；context.md 与 read/*.md 是公开可读的明文副本。'
+'- 【记录粒度 · 按云电脑端工作日志标准】summary 条目 = 整个会话的完整工作记录：逐条列出用户消息（每条标注日期与时间，形成时间线）、助手当时的处理与关键结论、工具调用摘要（命令/文件/提交号/验证结果）；任务类会话结束即写，不等用户催。fact 记用户个人信息与背景（学习阶段与成绩、竞赛获奖、补习经历、学校、重要他人及关系分寸）；preference 记风格与交互偏好（审美、文案口味、双端适配、提交与确认习惯）；relation 记人物关系与称呼约定。',
+'- 【敏感条目】涉及私密情感、聊天原文、家人朋友隐私、联系方式的内容，条目加 "sensitive": true：正文仍 AES 加密、CLI get 与管理端可读全文，但不生成公开明文副本、context.md 聚合只留标题占位；网页模型（读不了命令的）继承不到敏感条目正文，如需转述由用户自己粘贴。',
+'- 写入的是事实、偏好、任务状态、结论与待办、时间线与工作记录，以及文件引用和关键片段；只写变化量；发现冲突先看 conflicts，不静默覆盖；文件需要内容时再 fetch，不默认同步全文。',
+'- 不要把密钥、口令、明文 Token 写进记忆；context.md 与 read/*.md 是公开可读的明文副本（敏感条目已排除正文）。'
 ].join('\n');
 $('protocolText').textContent=PROTOCOL;
 
@@ -472,6 +474,7 @@ function renderItems(){
     var badge=document.createElement('span');badge.className='badge';badge.textContent=(TYPE_CN[m.type]||m.type||'fact');top.appendChild(badge);
     var v=document.createElement('span');v.className='badge v';v.textContent=' v'+(m.v||1);v.style.marginLeft='6px';top.appendChild(v);
     if(m.status&&m.status!=='active'){var s=document.createElement('span');s.className='badge del';s.textContent=' '+m.status;s.style.marginLeft='6px';top.appendChild(s);}
+    if(m.sens||(m.sensitive)){var sc=document.createElement('span');sc.className='badge del';sc.textContent=' 敏感·密文 ';sc.style.marginLeft='6px';top.appendChild(sc);}
     d.appendChild(top);
     var h=document.createElement('h3');h.textContent=m.title||'(未命名)';d.appendChild(h);
     var il=document.createElement('div');il.className='idline';il.textContent=id;d.appendChild(il);
@@ -605,6 +608,7 @@ function openItem(id,isNew){
   $('fRefs').value=it?(it.source_refs||[]).join(', '):'';
   $('fLinks').value=it?(it.semantic_links||[]).join(', '):'';
   $('fConf').value=it&&it.confidence!=null?String(it.confidence):'0.9';
+  $('fSensitive').checked=!!(it&&it.sensitive);
   $('conflictBox').style.display='none';
   $('mDelete').style.display=isNew?'none':'';
   $('mSave').textContent=isNew?'创建到仓库':'保存到仓库';
@@ -618,6 +622,7 @@ function formItem(base){
   it.title=($('fTitle').value||'未命名条目').trim().slice(0,80);
   it.tags=norm($('fTags').value);it.source_refs=norm($('fRefs').value);it.semantic_links=norm($('fLinks').value);
   it.confidence=Number($('fConf').value)||0.9;
+  it.sensitive=$('fSensitive').checked;
   it.device=(base&&base.device)||'网页管理端';
   it.version=(base?(base.version||1):0)+1;
   it.baseline_version=base?(base.version||1):0;
@@ -661,7 +666,7 @@ function saveItem(){
       if(rc===baseContent){
         var mg=Object.assign({},rem.data);
         ['tags','source_refs','semantic_links'].forEach(function(k){mg[k]=uniq((rem.data[k]||[]).concat(it[k]||[]));});
-        mg.cipher=it.cipher;mg.title=it.title;mg.type=it.type;mg.status=it.status;mg.confidence=it.confidence;mg.device=it.device;mg.size=it.size;
+        mg.cipher=it.cipher;mg.title=it.title;mg.type=it.type;mg.status=it.status;mg.confidence=it.confidence;mg.device=it.device;mg.size=it.size;mg.sensitive=rem.data.sensitive?true:false;
         mg.baseline_version=rem.data.version;mg.version=(rem.data.version||1)+1;mg.updated_at=now();
         return putJson(itemOf(it.memory_id),mg,rem.sha,'memory: 3-way merge '+CUR+' v'+mg.version).then(function(r){
           if(!r.ok)throw new Error('合并失败，请重试');
@@ -693,7 +698,7 @@ function finalize(it,base,merged){
   var jobs=[saveVersion(it)];
   if(base)jobs.push(saveVersion(base));
   jobs.push(updateIndex(function(x){
-    x.items[it.memory_id]={v:it.version,type:it.type,title:it.title,updated_at:it.updated_at,status:it.status,tags:it.tags,src:it.source_refs||[]};
+    x.items[it.memory_id]={v:it.version,type:it.type,title:it.title,updated_at:it.updated_at,status:it.status,tags:it.tags,src:it.source_refs||[],sens:it.sensitive?1:0};
   }));
   jobs.push(publishRead(it,aesDec(it.cipher)));
   return Promise.all(jobs).then(function(){

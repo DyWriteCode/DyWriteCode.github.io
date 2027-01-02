@@ -14,6 +14,8 @@
      upsert                              从 stdin 读 JSON：单条 / 数组 / {"items":[...]}，批量新增或更新
      add <type> <正文...> [--title X] [--tags a,b]   快速新增一条
      update <ID> <正文...> | < 正文.json  更新某条（带基线校验）
+  upsert 条目可带 "sensitive": true —— 敏感条目（私密情感/个人隐私）：正文仍加密，
+  但不生成公开明文副本、context.md 聚合只留标题占位；仅 CLI get / 管理端可读全文
      delete <ID> [--purge]               软删（status=deleted）；--purge 彻底删除文件
      history <ID> | rollback <ID> <v>    版本轨迹 / 回滚
      conflicts | resolve <ID> --pick local|remote|merge   冲突可见与选择
@@ -272,7 +274,13 @@ async function writeItem(local, oldSha, baseContent) {
 async function publishRead(item, content) {
   const rel = D.read + '/' + clean(item.memory_id) + '.md';
   const f = await getJson(rel);
-  try { await putText(rel, mdOf(item, content), f ? f.sha : null, 'memory: read copy ' + item.memory_id); } catch (e) {}
+  const body = item.sensitive
+    ? ['# ' + (item.title || item.memory_id), '',
+      '- 记忆 ID：`' + item.memory_id + '` · 类型：' + (TYPE_CN[item.type] || item.type) + ' · 版本 v' + item.version,
+      '', '（该条目已标记为**敏感**，公开明文副本不包含正文。）',
+      '需要内容请使用加密条目：`node /tmp/wbmem.js get ' + item.memory_id + '`，或网页管理端查看。', ''].join('\n')
+    : mdOf(item, content);
+  try { await putText(rel, body, f ? f.sha : null, 'memory: read copy ' + item.memory_id); } catch (e) {}
 }
 async function saveVersion(item) {
   const rel = versionOf(item.memory_id, item.version);
@@ -305,23 +313,26 @@ async function upsertOne(spec, state) {
   if (spec.semantic_links != null) item.semantic_links = normList(spec.semantic_links);
   if (spec.confidence != null) item.confidence = Number(spec.confidence);
   if (spec.expiry_rule != null) item.expiry_rule = String(spec.expiry_rule);
+  /* 敏感条目：正文仍是 AES 密文，但不生成公开明文副本、聚合上下文只留标题占位 */
+  if (spec.sensitive != null) item.sensitive = !!spec.sensitive;
+  else if (!existing) item.sensitive = false;
   const w = await writeItem(item, existing ? existing.sha : null, base);
   if (w.conflict) return { ok: false, conflict: true, id: id, key: w.key, hint: 'node mem.js conflicts / resolve ' + id + ' --pick local' };
   const final = w.item;
   await saveVersion(final);
   if (existing) { try { await saveVersion(existing.data); } catch (e) {} }
   await updateIndex(function (idx) {
-    idx.items[id] = { v: final.version, type: final.type, title: final.title, updated_at: final.updated_at, status: final.status, tags: final.tags, src: final.source_refs || [] };
+    idx.items[id] = { v: final.version, type: final.type, title: final.title, updated_at: final.updated_at, status: final.status, tags: final.tags, src: final.source_refs || [], sens: final.sensitive ? 1 : 0 };
   });
   const st = state || loadState();
-  st.items[id] = { v: final.version, type: final.type, title: final.title, status: final.status, tags: final.tags, content: itemContent(final), updated_at: final.updated_at };
+  st.items[id] = { v: final.version, type: final.type, title: final.title, status: final.status, tags: final.tags, content: itemContent(final), updated_at: final.updated_at, sens: final.sensitive ? 1 : 0 };
   saveState(st);
   await publishRead(final, itemContent(final));
   return { ok: true, id: id, type: final.type, title: final.title, version: final.version, merged: !!w.merged, read_url: readUrl(id) };
 }
 
 /* ---------------- 语义状态：增量传输 + 聚合输出 ---------------- */
-function buildContext(idx, st, changed, offline) {
+function buildContext(idx, st, changed, offline, publicRedact) {
   const L = [];
   const items = idx && idx.items ? idx.items : {};
   const files = idx && idx.files ? idx.files : {};
@@ -339,6 +350,12 @@ function buildContext(idx, st, changed, offline) {
     L.push('## ' + (TYPE_CN[t] || t) + ' / ' + t);
     groups[t].forEach(function (id) {
       const m = items[id], c = (st.items[id] || {}).content || '(正文未缓存，可执行 node mem.js get ' + id + ')';
+      /* 公开聚合（context.md）：敏感条目只留标题占位，不输出任何正文 */
+      if (publicRedact && (m.sens || (st.items[id] && st.items[id].sens))) {
+        L.push('- [`' + id + '`] v' + m.v + ' ' + (m.title || '') + '（敏感条目：公开聚合不含正文，需完整内容请用加密条目 node mem.js get ' + id + '）');
+        if ((m.tags || []).length) L.push('  标签：' + m.tags.join('、'));
+        return;
+      }
       L.push('- [`' + id + '`] v' + m.v + ' ' + (m.title || '') + '：' + String(c).replace(/\n+/g, ' / '));
       if ((m.tags || []).length) L.push('  标签：' + m.tags.join('、'));
     });
@@ -404,10 +421,10 @@ async function publishContext(idx, st) {
   for (const id of Object.keys(idx.items || {})) {
     if (idx.items[id].status === 'deleted') continue;
     if (st.items[id] && st.items[id].v === idx.items[id].v) continue;
-    try { const g = await getItem(id); if (g) st.items[id] = { v: g.data.version, type: g.data.type, title: g.data.title, status: g.data.status, tags: g.data.tags, content: itemContent(g.data), updated_at: g.data.updated_at }; } catch (e) {}
+    try { const g = await getItem(id); if (g) st.items[id] = { v: g.data.version, type: g.data.type, title: g.data.title, status: g.data.status, tags: g.data.tags, content: itemContent(g.data), updated_at: g.data.updated_at, sens: g.data.sensitive ? 1 : 0 }; } catch (e) {}
   }
   saveState(st);
-  const text = buildContext(idx, st, 0, false);
+  const text = buildContext(idx, st, 0, false, true);
   const f = await getJson(CONTEXT);
   const r = await putText(CONTEXT, text, f ? f.sha : null, 'memory: publish semantic context rev ' + idx.rev);
   if (!r.ok) throw new Error('发布上下文失败 HTTP ' + r.status);
