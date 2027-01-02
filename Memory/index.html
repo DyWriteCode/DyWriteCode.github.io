@@ -106,6 +106,11 @@ textarea.tall{min-height:260px}
   font-size:12.5px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .foot{text-align:center;margin-top:40px;font-size:11.5px;color:var(--dim);letter-spacing:.06em}
+.ext{margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:rgba(232,184,122,.06)}
+.ext-t{font-size:12px;color:var(--warm);letter-spacing:.04em;margin-bottom:4px}
+.ext-hint{font-size:11.5px;color:var(--dim);line-height:1.75}
+.ext-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.ext-btns .btn{padding:6px 12px;font-size:11.5px}
 @media(max-width:540px){
   .wrap{padding:24px 14px 60px}.btn{padding:8px 12px;font-size:12px}
   .list{grid-template-columns:1fr}.modal{padding:16px}.kv{grid-template-columns:82px 1fr}
@@ -139,6 +144,7 @@ textarea.tall{min-height:260px}
         <b>命令行桥</b><span><code>curl -fsSL https://raw.githubusercontent.com/DyWriteCode/DyWriteCode.github.io/main/Memory/mem.js -o /tmp/wbmem.js</code></span>
         <b>触发词</b><span><code>记忆存档</code> · <code>记忆继承 &lt;ID&gt;</code> · <code>记忆列表</code> · <code>记忆更新 &lt;ID&gt;</code> · <code>记忆删除 &lt;ID&gt;</code></span>
         <b>内联继承</b><span>设备无法执行命令时，在详情页复制「继承块」，直接粘到新设备对话里</span>
+        <b>外部模型读取</b><span>DeepSeek / 豆包等网页模型：每份记忆同步明文副本 <code>Memory/read/&lt;ID&gt;.md</code>，点卡片「外部读取」复制带链接的提示词</span>
       </div>
       <pre id="protocolText"></pre>
     </div>
@@ -147,7 +153,7 @@ textarea.tall{min-height:260px}
   <input class="search" id="search" type="text" placeholder="搜索标题、ID、标签或来源…">
   <div class="list" id="list"></div>
   <div class="empty" id="empty" style="display:none">还没有记忆。<br>在 WorkBuddy 对话里发「记忆存档」，或点上面的「新建记忆」。</div>
-  <div class="foot">正文以站点口令加密后落盘 · 列表元数据（标题 / 时间 / 标签 / 来源）明文 · 请勿写入密钥与口令</div>
+  <div class="foot">正文以站点口令加密落盘 · 元数据（标题 / 时间 / 标签 / 来源）与 <code>Memory/read/&lt;ID&gt;.md</code> 明文副本公开 · 请勿写入密钥与口令</div>
 </div>
 
 <div class="mask" id="mask">
@@ -158,6 +164,14 @@ textarea.tall{min-height:260px}
     <label>标签（逗号分隔）</label><input type="text" id="fTags" maxlength="120">
     <label>来源 / 设备</label><input type="text" id="fSource" maxlength="60">
     <label>记忆正文（JSON）</label><textarea class="tall" id="fBody" spellcheck="false"></textarea>
+    <div class="ext">
+      <div class="ext-t">外部模型读取（DeepSeek / 豆包等）</div>
+      <div class="ext-hint">保存时会同步一份明文 Markdown 到 <code>Memory/read/&lt;ID&gt;.md</code>。把提示词或链接发给外部模型即可按资源 ID 读取；链接公开可读，请勿写入敏感信息。</div>
+      <div class="ext-btns">
+        <button class="btn" id="mCopyExternal">⎘ 复制外部读取提示词</button>
+        <button class="btn" id="mCopyReadUrl">⎘ 复制读取链接</button>
+      </div>
+    </div>
     <div class="modal-foot">
       <button class="btn danger" id="mDelete" style="margin-right:auto">删除这份记忆</button>
       <button class="btn" id="mCopyId">⎘ 复制 ID</button>
@@ -180,7 +194,9 @@ var $ = function(id){ return document.getElementById(id); };
 var REPO='DyWriteCode/DyWriteCode.github.io';
 var API='https://api.github.com/repos/'+REPO+'/contents/Memory/vault';
 var PWD='Dy'+'20090918';
-var TOKEN=null, CACHE={}, CUR=null, CURSHA=null, ISNEW=false;
+var READ_RAW='https://raw.githubusercontent.com/'+REPO+'/main/Memory/read/';
+var READ_API='https://api.github.com/repos/'+REPO+'/contents/Memory/read';
+var TOKEN=null, CACHE={}, CUR=null, CURSHA=null, ISNEW=false, SYNCED={};
 
 /* ---------- 协议文本 ---------- */
 var PROTOCOL = [
@@ -217,6 +233,12 @@ var PROTOCOL = [
 '  "openItems": ["未完成/下次继续的事项"],',
 '  "raw": "可选：能读到本地会话记录时的关键原文摘录"',
 '}',
+'',
+'给其他网页端模型（DeepSeek / 豆包等，没有命令行）读取：',
+'每份记忆会同步一份明文 Markdown 到 Memory/read/<ID>.md，把下面这句话连同读取链接发给它：',
+'【外部模型读取记忆】请打开并完整读取：https://raw.githubusercontent.com/DyWriteCode/DyWriteCode.github.io/main/Memory/read/<ID>.md',
+'把内容当作我们之前的对话上下文；读完后只回复「已读取记忆 <ID>」，然后按记忆里的背景、结论与待办继续；若打不开链接请直接说明，不要编造。',
+'（网页管理端每份记忆卡片上有「外部读取」按钮，可一键复制带链接的提示词；模型不能联网时，复制「继承块」全文粘贴即可。）',
 '',
 '要求：',
 '- 存档必须尽量记录工具调用情况（工具名、关键参数、结果/报错与修复）、命令、文件路径、结论与待办，',
@@ -255,6 +277,81 @@ function gh(path,opt){
   });
 }
 function fileOf(id){ return API+'/'+encodeURIComponent(id.replace(/[^\w.-]/g,''))+'.json'; }
+function cleanId(id){ return String(id||'').replace(/[^\w.-]/g,''); }
+function readUrlOf(id){ return READ_RAW+cleanId(id)+'.md'; }
+function mdOf(meta,body){
+  var L=[];
+  L.push('# 对话记忆 · '+(meta.title||'未命名记忆')); L.push('');
+  L.push('- 资源 ID：`'+meta.id+'`');
+  L.push('- 创建：'+(meta.created||'—')+' · 更新：'+(meta.updated||'—'));
+  L.push('- 来源：'+(meta.source||'—')+' · 标签：'+((meta.tags||[]).join('、')||'—'));
+  L.push('- 本文件是供其他 AI（DeepSeek / 豆包等）直接读取的明文副本，请勿公开传播。'); L.push('');
+  if(body.summary){ L.push('## 摘要'); L.push(''); L.push(String(body.summary)); L.push(''); }
+  if(body.context){ L.push('## 背景与约定'); L.push(''); L.push(String(body.context)); L.push(''); }
+  var conv=Array.isArray(body.conversation)?body.conversation:[];
+  if(conv.length){
+    L.push('## 对话记录'); L.push('');
+    conv.forEach(function(t,i){
+      var role=t.role==='user'?'用户':(t.role==='assistant'?'助手':(t.role||'发言'));
+      L.push('### '+(i+1)+'. '+role); L.push('');
+      if(t.text) L.push(String(t.text));
+      (t.tools||[]).forEach(function(tool){
+        L.push('- 工具 `'+(tool.name||'')+'`：'+(tool.input||'')+(tool.result?' → '+tool.result:''));
+      });
+      L.push('');
+    });
+  }
+  var tools=Array.isArray(body.tools)?body.tools:[];
+  if(tools.length){
+    L.push('## 工具调用'); L.push('');
+    tools.forEach(function(tool,i){
+      L.push((i+1)+'. **'+(tool.name||'工具')+'**');
+      if(tool.input) L.push('   - 参数：'+tool.input);
+      if(tool.result) L.push('   - 结果：'+tool.result);
+    });
+    L.push('');
+  }
+  function list(sec,title){
+    var a=Array.isArray(body[sec])?body[sec]:[]; if(!a.length) return;
+    L.push('## '+title); L.push('');
+    a.forEach(function(x){ L.push('- '+(typeof x==='string'?x:JSON.stringify(x))); }); L.push('');
+  }
+  list('files','涉及文件'); list('decisions','已定结论'); list('openItems','未完成事项');
+  if(body.raw){ L.push('## 关键原文'); L.push(''); L.push(String(body.raw)); L.push(''); }
+  var used=['summary','context','conversation','tools','files','decisions','openItems','raw'];
+  var extra=Object.keys(body).filter(function(k){ return used.indexOf(k)<0; });
+  if(extra.length){
+    var obj={}; extra.forEach(function(k){ obj[k]=body[k]; });
+    L.push('## 其他字段'); L.push(''); L.push('```json'); L.push(JSON.stringify(obj,null,2)); L.push('```'); L.push('');
+  }
+  return L.join('\n').replace(/\s+$/,'')+'\n';
+}
+function externalPromptOf(id,title){
+  return '【外部模型读取记忆】\n请完整读取以下链接中的记忆文件，并把它当作我们之前对话的上下文继续：\n'+readUrlOf(id)+'\n\n资源 ID：'+id+(title?'（'+title+'）':'')+'\n要求：\n1. 请打开链接并读取全文（摘要、背景、对话记录、工具调用、结论、待办都要读）。\n2. 读完后只回复一句「已读取记忆 '+id+'」，然后按记忆中的背景、约定与未完成事项继续，不要重复询问已知信息。\n3. 如果无法打开链接，请直接告诉我「无法读取链接」，由我粘贴全文，不要编造内容。';
+}
+function getReadSha(id){
+  return gh(READ_API+'/'+encodeURIComponent(cleanId(id))+'.md?ts='+Date.now(),{cache:'no-store'}).then(function(r){
+    if(r.status===404) return null;
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return r.json().then(function(d){ return d.sha; });
+  });
+}
+function syncRead(id,meta,body){
+  return getReadSha(id).then(function(sha){
+    var req={message:'memory: sync read copy '+id,content:enc(mdOf(meta,body)),branch:'main'};
+    if(sha) req.sha=sha;
+    return gh(READ_API+'/'+encodeURIComponent(cleanId(id))+'.md',{method:'PUT',body:JSON.stringify(req)}).then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      SYNCED[id]=true;
+    });
+  });
+}
+function deleteRead(id){
+  return getReadSha(id).then(function(sha){
+    if(!sha) return;
+    return gh(READ_API+'/'+encodeURIComponent(cleanId(id))+'.md',{method:'DELETE',body:JSON.stringify({message:'memory: delete read copy '+id,sha:sha,branch:'main'})});
+  }).catch(function(){});
+}
 
 /* ---------- 提示 ---------- */
 var toastTimer=null;
@@ -319,7 +416,8 @@ function render(){
       d.appendChild(tg);
     }
     var ops=document.createElement('div'); ops.className='ops';
-    [['查看 / 编辑',function(){ openMem(m.id,false); }],['⎘ 复制 ID',function(){ copy(m.id,'已复制 ID · '+m.id); }],
+    [['查看 / 编辑',function(){ openMem(m.id,false); }],['外部读取',function(){ copyExternalPrompt(m.id); }],
+     ['⎘ 复制 ID',function(){ copy(m.id,'已复制 ID · '+m.id); }],
      ['⎘ 继承块',function(){ openMem(m.id,false,true); }],['删除',function(){ delMem(m.id); }]].forEach(function(pair){
       var b=document.createElement('button'); b.textContent=pair[0]; b.addEventListener('click',pair[1]); ops.appendChild(b);
     });
@@ -387,6 +485,15 @@ function copyInheritBlock(){
   try{ body=JSON.stringify(JSON.parse(aesDec(m.meta.cipher)),null,2); }catch(e){ toast('正文解密失败'); return; }
   copy('记忆继承（内联）：'+CUR+'\n```json\n'+body+'\n```\n请按【WorkBuddy 对话记忆协议 v1】继承以上记忆，接着往下做。','已复制继承块 · 粘到另一台设备即可');
 }
+function copyExternalPrompt(id){
+  var c=CACHE[id]; if(!c) return;
+  var body;
+  try{ body=JSON.parse(aesDec(c.meta.cipher)); }catch(e){ toast('正文解密失败'); return; }
+  function go(){ copy(externalPromptOf(id,c.meta.title),'已复制外部读取提示词 · 发给 DeepSeek / 豆包即可'); }
+  if(SYNCED[id]){ go(); return; }
+  toast('正在准备外部读取副本…');
+  syncRead(id,c.meta,body).then(go).catch(function(e){ toast('同步明文副本失败：'+e.message); });
+}
 function saveMem(){
   if(!CUR) return;
   var body;
@@ -399,12 +506,14 @@ function saveMem(){
   m.updated=new Date().toISOString(); m.size=plain.length;
   try{ m.cipher=aesEnc(plain); }catch(e){ toast('加密失败'); return; }
   $('mSave').disabled=true; toast('正在写入仓库…');
-  put(CUR,m,CURSHA,(ISNEW?'create ':'update ')+m.title).then(function(d){
-    CACHE[CUR]={meta:m,sha:(d.content&&d.content.sha)||null};
+  var id=CUR;
+  put(id,m,CURSHA,(ISNEW?'create ':'update ')+m.title).then(function(d){
+    CACHE[id]={meta:m,sha:(d.content&&d.content.sha)||null};
     ISNEW=false; $('mSave').textContent='保存到仓库';
     $('mHint').textContent=m.id+' · 创建 '+fmt(m.created)+' · 更新 '+fmt(m.updated);
     $('mDelete').style.display='';
     render(); toast('已保存到仓库 ✓');
+    return syncRead(id,m,body).catch(function(e){ toast('已保存，但外部读取副本同步失败：'+e.message); });
   }).catch(function(e){ toast(e.message); }).then(function(){ $('mSave').disabled=false; });
 }
 function delMem(id){
@@ -413,7 +522,9 @@ function delMem(id){
   gh(fileOf(id),{method:'DELETE',body:JSON.stringify({message:'memory: delete '+id,sha:m.sha,branch:'main'})})
     .then(function(r){
       if(!r.ok) throw new Error('删除失败 HTTP '+r.status);
-      delete CACHE[id]; if(CUR===id) closeMem(); render(); toast('已删除');
+      return deleteRead(id).then(function(){
+        delete CACHE[id]; delete SYNCED[id]; if(CUR===id) closeMem(); render(); toast('已删除');
+      });
     }).catch(function(e){ toast(e.message); });
 }
 function exportMem(){
@@ -467,6 +578,8 @@ $('mCopyInherit').addEventListener('click',function(){
   copy(inheritText(),'已复制继承块 · 粘到另一台设备即可');
 });
 $('mExport').addEventListener('click',exportMem);
+$('mCopyExternal').addEventListener('click',function(){ if(CUR&&!ISNEW) copyExternalPrompt(CUR); else toast(ISNEW?'请先保存后再复制外部读取提示词':'请先选择记忆'); });
+$('mCopyReadUrl').addEventListener('click',function(){ if(CUR){ copy(readUrlOf(CUR),'已复制读取链接'); } });
 $('btnTheme').addEventListener('click',function(){
   var t=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
   document.documentElement.setAttribute('data-theme',t);
