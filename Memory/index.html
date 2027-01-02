@@ -8,14 +8,6 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b1020">
 <link rel="icon" href="https://dywritecode.github.io/preview_assets/home.ico?v=20270102100732">
-<script>
-(function(){
-  /* 仅凭口令访问，避免无关访客看到记忆列表 */
-  var KEY='mem7q2k', ok=false;
-  try{ ok=new URLSearchParams(location.search).get('key')===KEY; }catch(e){}
-  if(!ok){ document.documentElement.style.display='none'; location.replace('https://dywritecode.github.io/'); }
-})();
-</script>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -203,7 +195,7 @@ var PROTOCOL = [
 '【WorkBuddy 对话记忆协议 v1】',
 '我接入了一个跨设备对话记忆库。存储位置：GitHub 仓库 '+REPO+' 的 Memory/vault/<ID>.json，',
 '每份记忆一个 JSON 文件；正文加密落盘，元数据（标题/时间/标签/来源）明文。网页管理端：',
-'https://dywritecode.github.io/Memory/?key=mem7q2k',
+'https://dywritecode.github.io/Memory/',
 '',
 '准备（每台设备第一次使用时执行一次，凭证由工具自动获取，不要向我索要 Token）：',
 'curl -fsSL https://raw.githubusercontent.com/DyWriteCode/DyWriteCode.github.io/main/Memory/mem.js -o /tmp/wbmem.js && node /tmp/wbmem.js check',

@@ -184,10 +184,9 @@
         <script>
         (function(){
             /* 实验台私有入口：默认折叠；点 ✧ 或带 ?admin=1 打开时生成链接 */
-            var K={mem:'mem'+'7q2k',wish:'wl'+'9f3a'};
             var ITEMS=[
-                {t:'对话记忆库',u:'../Memory/?key='+K.mem},
-                {t:'许愿灯 · 心愿墙',u:'../NewYear/NewYearWishes/?key='+K.wish},
+                {t:'对话记忆库',u:'../Memory/'},
+                {t:'许愿灯 · 心愿墙',u:'../NewYear/NewYearWishes/'},
                 {t:'记忆明文副本 · 示例',u:'../Memory/read/m-20270102-1604-5ed5.md'}
             ];
             var btn=document.getElementById('secToggle'),grid=document.getElementById('secGrid');
@@ -200,7 +199,7 @@
                     });
                     var note=document.createElement('div');
                     note.className='sec-note';
-                    note.textContent='以上为隐藏页面，链接自带访问口令，请勿公开分享。';
+                    note.textContent='以上为折叠的隐藏入口，不列入站点页面清单，请勿公开分享。';
                     note.style.gridColumn='1 / -1';
                     grid.appendChild(note);
                     grid.dataset.ready='1';
