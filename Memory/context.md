@@ -1,5 +1,5 @@
 【跨设备记忆 · 语义状态】
-rev=33 · 活跃条目 11 · 文件引用 1 · 未解决冲突 0 · 本次增量拉取 0 条
+rev=34 · 活跃条目 12 · 文件引用 1 · 未解决冲突 0 · 本次增量拉取 0 条
 以下都是已发生的事实与约定，请直接继承，不要重复询问；新进展用「记忆写入」增量更新，不要重写整份历史。
 
 ## 事实 / fact
@@ -15,6 +15,8 @@ rev=33 · 活跃条目 11 · 文件引用 1 · 未解决冲突 0 · 本次增量
   标签：站点、新年UI、修复、验证
 - [`i-20270102-2208-ed6b`] v1 bot 工作流并发冲突修复（Generate Version File 报错）：现象：GitHub Actions 反复发 Run failed 邮件，失败步骤均为 Commit and push，典型报错 cannot lock ref / Merge conflict in 所有 HTML 与 version.json。 / 根因：记忆系统每次更新会连续产生多个提交，短时间多次触发 Generate Version File；多个实例同时改写全站 HTML 的 ?v= 并推送，后者 pull --rebase 时与前者对同一批文件冲突而失败；update pages.json 工作流原本还没有重试逻辑。 / 修复（提交 8135ee7a，变基后为 863c94e9）： / 1) 三个机器人工作流各自加 concurrency（group 各自独立：version- / pages-list- / commit-history- + ref，cancel-in-progress: true），同一工作流不并行； / 2) 推送失败不再硬拉重试，改为 git fetch origin main → git reset --hard origin/main → 重新运行生成脚本（update_resources.py 重建 version.json 时间戳与全站 ?v= / generate_pages.py / generate_commit_history.py）→ 再推，最多 5 次； / 3) update-pages-list.yml 补齐同样的循环。 / 验证：推送后 4 个工作流（Deploy / Version / pages.json / Commit History）全部 success，后续 bot 提交带 [skip ci] 只触发部署，不再刷失败邮件。
   标签：CI、Actions、修复、站点
+- [`i-20270102-2209-c257`] v1 用户身份与第42届肇庆市科技创新大赛结果：用户：丁杨，广东肇庆中学高中学生，指导老师任春会、张燕清。参赛作品《基于物联网技术的智能交互机器人设计与实践》（1B-10，高中/个人/制作类/工程学），获第42届肇庆市青少年科技创新大赛二等奖。全部公示青少年成果123项（一等奖18、二等奖43、三等奖62），该作品按序48位列前39%；高中+制作类+工程学细分共12项，一等奖0、二等奖4、三等奖8，用户为并列最高档。同赛道另三个二等奖：李冠辉（高要一中）《听话的垃圾桶——基于语音和远程双模控制的智能跟随垃圾分类系统》；聂庆雄、梁文盛（肇庆一中元魁校区）《智行假日——基于AI车流预测与自适应权重分配的节假日红绿灯仿真系统》；何慧婷（封开县广信中学）《气象大脑——智慧建筑多参数环境监测系统》。
+  标签：丁杨、科技创新大赛、二等奖、广东肇庆中学、EchoMate
 
 ## 任务状态 / task_state
 - [`i-20270102-1937-4bd9`] v1 未完成事项 · 搭建跨设备对话记忆系统：在另一台设备上粘贴系统提示词，执行一次 curl 准备命令，再试「记忆继承 <本记忆ID>」 / - 如需长期多份记忆，可用触发词定期存档或更新同一 ID
