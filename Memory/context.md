@@ -1,5 +1,5 @@
 【跨设备记忆 · 语义状态】
-rev=32 · 活跃条目 10 · 文件引用 1 · 未解决冲突 0 · 本次增量拉取 0 条
+rev=33 · 活跃条目 11 · 文件引用 1 · 未解决冲突 0 · 本次增量拉取 0 条
 以下都是已发生的事实与约定，请直接继承，不要重复询问；新进展用「记忆写入」增量更新，不要重写整份历史。
 
 ## 事实 / fact
@@ -29,6 +29,8 @@ rev=32 · 活跃条目 10 · 文件引用 1 · 未解决冲突 0 · 本次增量
   标签：记忆系统、架构、工具记录
 - [`i-20270102-1937-8256`] v1 会话与工具记录 · 搭建跨设备对话记忆系统：会话记录：1. 用户：希望利用网站做对话记忆储存：提前给提示词，通过对应提示词把当前对话总结上传整理为记忆；另一台设备通过提示词获取某份记忆的 ID 并继承所有内容（含工具调用情况），网页端可查询更改删除。 | 2. 助手：确认站点已有可写 GitHub Contents API 的加密凭证（NewYearCommon/wish-cipher.js，10 轮 AES 密文，口令派生方式与 CryptoJS OpenSSL 格式一致），决定复用它作为凭证来源，避免在各设备单独配置 PAT；记忆正文单独用 1 轮 AES 加密落盘，元数据明文便于列表。 | 3. 助手：实现 CLI 桥 Memory/mem.js（零依赖 Node 18+）：list/get/save/update/delete/check，从线上 wish-cipher.js 取凭证，正文 AES 加密为 Memory/vault/<ID>.json；实现网页端 Memory/index.html（口令门禁、列表/查看/编辑/新建/导入/导出/删除、复制系统提示词与继承块）。 / 工具调用：Bash(git pull --rebase origin main（每次提交前必须）) → 拉取机器人提交，无冲突；Bash(curl 到 api.github.com/repos/.../contents/Memory/vault) → 404（目录尚未创建，save 后自动创建）；Bash(node Memory/mem.js save --title ... < /tmp/test_mem.json) → ok, 生成 ID 并写入 Memory/vault；Bash(node Memory/mem.js delete <临时ID>) → 删除自检记忆；Bash(python3 -m http.server 8791 --bind 127.0.0.1) → 本地预览服务；Bash(python3 tmp/test_memory.py) → 网页端 CRUD 全链路通过
   标签：记忆系统、架构、工具记录
+- [`i-20270102-2209-a87a`] v1 三角洲行动·炫彩勇敢者 MV 制作全程（90s试作→官方素材版）：为《三角洲行动》S8「勇敢者行动」任务制作粉丝向 MV，历经 5 个版本：1) 90秒试作版（作废）；2) 全流程原声版（549s，玩家录屏素材）；3) 第一视角版（549s，GTI 干员视角叙述+归档取档开场+绿色终端邮件）；4) 最终版/精修版（549s，词级字幕对齐+逐帧像素级去UI+柔边暗幕+配乐响度拉平）；5) 官方素材版（108s，当前最新交付）。用户对实机擦除路线不满意（「差的不能再差」），方向性结论：玩家录屏去 UI 不可行，最终全部改用官方 CG 素材。关键迭代修复过：字幕与音轨逐词对齐（faster-whisper 词级时间戳重建 135 句时间轴）、镜头零重复（源时间严格单调+轻微变速）、配乐响度忽大忽小（统一增益+3s交叉淡化+短时响度归一化）、大面积修补马赛克（逐帧像素级检测+暗幕替代糊块）。
+  标签：MV、三角洲行动、制作历程
 
 ## 文件引用（默认不含内容，按需拉取）
 - [`f-20270102-1938-9c68`] 记忆同步 CLI v2 · https://raw.githubusercontent.com/DyWriteCode/DyWriteCode.github.io/main/Memory/mem.js · hash=7f5a8241c7ff · lazy_fetch
