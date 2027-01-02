@@ -1,54 +1,51 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark" data-festive="on" data-nprimary>
+<html lang="zh-CN" data-theme="dark" data-festive="on">
 <head>
 <meta charset="UTF-8" />
 <script>(function(){try{var d=new Date(),m=d.getMonth()+1,day=d.getDate();var season=(m>12||(m===12&&day>=20))||(m<2||(m===2&&day<=20));var t=localStorage.getItem('site_theme')||'dark';var f=localStorage.getItem('site_festive')||(season?'on':'off');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');document.documentElement.setAttribute('data-festive',f==='on'?'on':'off');}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#0c1424" />
-<meta name="description" content="写给小学老师们的新年礼物：一场烟花、语数英三科的点滴、一封信，还有一盏为你们点亮的心愿灯。" />
-<title>2027 · 新年快乐｜写给小学老师们的新年礼物</title>
-<link href="../preview_assets/theme-ui.css?v=20270102092819" rel="stylesheet" />
+<title>2027 · 新年快乐｜给每一个认真生活的人</title>
+<link href="../../preview_assets/theme-ui.css?v=20270102092819" rel="stylesheet" />
 <style>
   :root{
-    --w:#f2dc9a;--w2:#8ad3b6;
-    --fg:#f4f2e4;--fg-soft:rgba(244,242,228,.84);--fg-dim:rgba(244,242,228,.6);
-    --card:rgba(15,36,28,.62);--line:rgba(190,224,196,.3);
+    --w:#8fd0e6;--w2:#7a8ff0;
+    --fg:#e9f4fb;--fg-soft:rgba(233,244,251,.8);--fg-dim:rgba(233,244,251,.56);
+    --card:rgba(12,28,48,.6);--line:rgba(143,208,230,.32);
     --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",Georgia,"SimSun",serif;
     --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   }
   html[data-theme="light"]{
-    --w:#2f6a50;--w2:#3f7a5f;
-    --fg:#20362c;--fg-soft:rgba(32,54,44,.9);--fg-dim:rgba(32,54,44,.74);
-    --card:rgba(252,255,249,.9);--line:rgba(47,106,80,.4);
+    --w:#2f6f8f;--w2:#4a5fc0;
+    --fg:#223243;--fg-soft:rgba(34,50,67,.86);--fg-dim:rgba(34,50,67,.72);
+    --card:rgba(250,253,255,.86);--line:rgba(47,111,143,.4);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{min-height:100%;height:auto}
   body{
-    min-height:100svh;background:#0f1f18;color:var(--fg);font-family:var(--sans);
+    min-height:100svh;background:#071426;color:var(--fg);font-family:var(--sans);
     overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .5s ease,color .5s ease;
   }
-  html[data-theme="light"] body{background:#f2f9f3}
+  html[data-theme="light"] body{background:#f3f9fc}
   body.locked{overflow:hidden;height:100vh;touch-action:none}
   .bg,.aurora,#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
   .bg{
     background:
-      radial-gradient(ellipse 78% 50% at 50% 104%,rgba(136,196,160,.2),transparent 72%),
-      radial-gradient(ellipse 55% 40% at 80% 8%,rgba(240,220,150,.12),transparent 72%),
-      repeating-linear-gradient(0deg,transparent 0 66px,rgba(244,242,228,.03) 66px 67px),
-      linear-gradient(180deg,#0b1914 0%,#152b21 55%,#1f3b2d 100%);
+      radial-gradient(ellipse 80% 52% at 50% 106%,rgba(120,180,240,.24),transparent 72%),
+      radial-gradient(ellipse 58% 42% at 78% 10%,rgba(110,210,235,.14),transparent 72%),
+      linear-gradient(180deg,#050f20 0%,#0b1d38 55%,#143050 100%);
   }
   html[data-theme="light"] .bg{
     background:
-      radial-gradient(ellipse 78% 50% at 50% 104%,rgba(140,196,160,.26),transparent 72%),
-      repeating-linear-gradient(0deg,transparent 0 66px,rgba(47,106,80,.05) 66px 67px),
-      linear-gradient(180deg,#f9fdf8 0%,#eef8f1 58%,#dfeee3 100%);
+      radial-gradient(ellipse 80% 52% at 50% 106%,rgba(130,190,235,.3),transparent 72%),
+      linear-gradient(180deg,#f9fdff 0%,#eef7fc 58%,#e0eef8 100%);
   }
   .aurora{
-    inset:-14% -10%;opacity:.56;
+    inset:-14% -10%;opacity:.62;
     background:
-      radial-gradient(ellipse 46% 25% at 24% 26%,rgba(120,200,165,.18),transparent 72%),
-      radial-gradient(ellipse 42% 24% at 76% 18%,rgba(240,220,150,.14),transparent 72%),
-      radial-gradient(ellipse 50% 28% at 50% 44%,rgba(160,220,200,.1),transparent 74%);
+      radial-gradient(ellipse 46% 25% at 24% 26%,rgba(110,160,255,.22),transparent 72%),
+      radial-gradient(ellipse 42% 24% at 76% 18%,rgba(120,220,235,.18),transparent 72%),
+      radial-gradient(ellipse 50% 28% at 50% 44%,rgba(140,190,255,.14),transparent 74%);
     animation:drift 26s ease-in-out infinite alternate;
   }
   body.lighting .aurora{animation-play-state:paused}
@@ -101,13 +98,13 @@
   .step-next,.step-skip{
     margin-top:18px;padding:10px 22px;border-radius:999px;border:0;cursor:pointer;
     font-family:var(--serif);font-size:13px;letter-spacing:.1em;
-    color:var(--w);background:rgba(214,228,206,.1);
+    color:var(--w);background:rgba(143,208,230,.1);
     transition:background .25s ease,color .25s ease,transform .25s ease;
   }
-  .step-next:hover,.step-skip:hover{background:rgba(214,228,206,.2);transform:translateY(-2px)}
+  .step-next:hover,.step-skip:hover{background:rgba(143,208,230,.2);transform:translateY(-2px)}
   .step-next[hidden]{display:none}
   .step-skip{background:transparent;color:var(--fg-dim);font-size:12px;padding:9px 14px}
-  .step-skip:hover{background:rgba(214,228,206,.08);color:var(--w)}
+  .step-skip:hover{background:rgba(143,208,230,.08);color:var(--w)}
   .flow-hint{margin-top:18px;font-size:11px;letter-spacing:.08em;line-height:1.8;color:var(--fg-dim)}
   .note{margin-top:12px;font-size:11px;letter-spacing:.08em;line-height:1.7;color:var(--fg-dim)}
   .eyebrow{
@@ -152,10 +149,10 @@
   .primary{
     border:0;border-radius:999px;cursor:pointer;
     padding:12px 28px;font-size:14px;letter-spacing:.12em;font-family:var(--serif);
-    color:#fbfff9;background:linear-gradient(135deg,#2f6a50,#7aa96f);
-    box-shadow:0 10px 30px rgba(27,74,53,.36);transition:transform .25s ease,box-shadow .25s ease;
+    color:#f4fbff;background:linear-gradient(135deg,#3f5fd0,#6fc6e0);
+    box-shadow:0 10px 30px rgba(47,95,208,.34);transition:transform .25s ease,box-shadow .25s ease;
   }
-  .primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(27,74,53,.48)}
+  .primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(47,95,208,.46)}
   .primary.done{background:transparent;color:var(--w);box-shadow:none}
   .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px;animation:rise .9s .45s both}
   .ghost{
@@ -165,7 +162,7 @@
     backdrop-filter:blur(10px);transition:color .25s,background .25s,transform .25s;
   }
   html[data-theme="light"] .ghost{background:rgba(255,255,255,.72);box-shadow:0 6px 18px rgba(110,80,50,.12)}
-  .ghost:hover{color:var(--w);background:rgba(214,228,206,.16);transform:translateY(-2px)}
+  .ghost:hover{color:var(--w);background:rgba(143,208,230,.16);transform:translateY(-2px)}
   .act-label{
     width:100%;margin-top:0;font-size:11px;letter-spacing:.28em;color:var(--w);opacity:.85;
     display:flex;align-items:center;gap:12px;justify-content:center;
@@ -215,14 +212,14 @@
     position:relative;width:100%;height:420px;margin-top:20px;border-radius:24px;overflow:hidden;
     border:1px solid var(--line);isolation:isolate;animation:rise .6s both;
     background:
-      radial-gradient(ellipse 70% 50% at 50% 100%,rgba(160,206,170,.24),transparent 72%),
+      radial-gradient(ellipse 70% 50% at 50% 100%,rgba(232,164,104,.24),transparent 72%),
       radial-gradient(ellipse 60% 45% at 18% 12%,rgba(120,148,214,.16),transparent 70%),
       linear-gradient(180deg,rgba(5,10,22,.94) 0%,rgba(12,23,46,.92) 55%,rgba(24,32,52,.9) 100%);
     box-shadow:inset 0 0 80px rgba(0,0,0,.35);
   }
   html[data-theme="light"] .lamp-sky{
     background:
-      radial-gradient(ellipse 70% 50% at 50% 100%,rgba(160,206,170,.3),transparent 72%),
+      radial-gradient(ellipse 70% 50% at 50% 100%,rgba(232,164,104,.3),transparent 72%),
       linear-gradient(180deg,rgba(58,49,74,.94) 0%,rgba(49,58,86,.92) 55%,rgba(78,66,72,.9) 100%);
     box-shadow:inset 0 0 60px rgba(0,0,0,.18);
   }
@@ -299,7 +296,7 @@
   .lamp-pop.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
   .lamp-pop__text{font-family:var(--serif);font-size:15px;line-height:1.9;letter-spacing:.04em;color:#f5ede0;padding-right:18px}
   html[data-theme="light"] .lamp-pop__text{color:#3b2f26}
-  .lamp-pop__name{margin-top:8px;font-size:11px;letter-spacing:.12em;color:#bfe3cd;text-align:right}
+  .lamp-pop__name{margin-top:8px;font-size:11px;letter-spacing:.12em;color:#a9def2;text-align:right}
   html[data-theme="light"] .lamp-pop__name{color:#9c5f34}
   .lamp-pop__close{
     position:absolute;right:8px;top:6px;width:28px;height:28px;border-radius:50%;border:0;cursor:pointer;
@@ -326,23 +323,22 @@
   /* ---------- 点亮第一束光：光核 / 光波 / 金色射线 / 晨曦 ---------- */
   body.arrived .bg{
     background:
-      radial-gradient(ellipse 92% 60% at 50% 106%,rgba(178,224,190,.42),transparent 70%),
-      radial-gradient(ellipse 62% 44% at 20% 20%,rgba(240,214,140,.18),transparent 72%),
-      repeating-linear-gradient(0deg,transparent 0 66px,rgba(255,255,255,.035) 66px 67px),
-      linear-gradient(180deg,#11241d 0%,#254536 42%,#447059 74%,#a4c4a9 100%);
+      radial-gradient(ellipse 92% 60% at 50% 106%,rgba(140,200,255,.5),transparent 70%),
+      radial-gradient(ellipse 62% 44% at 20% 20%,rgba(146,130,255,.2),transparent 72%),
+      linear-gradient(180deg,#06101f 0%,#10294b 42%,#2a4a7a 74%,#6f97c4 100%);
   }
   html[data-theme="light"] body.arrived .bg{
     background:
-      radial-gradient(92% 60% at 50% 106%,rgba(150,206,170,.46),transparent 70%),
-      linear-gradient(180deg,#fbfefa 0%,#edf8f0 55%,#d9ece0 100%);
+      radial-gradient(92% 60% at 50% 106%,rgba(140,196,255,.5),transparent 70%),
+      linear-gradient(180deg,#fbfdff 0%,#edf6fd 55%,#d7e9f8 100%);
   }
   body.arrived .card{
-    box-shadow:0 24px 60px rgba(0,0,0,.3),0 0 64px rgba(170,220,190,.28);
-    border-color:rgba(190,228,200,.58);
+    box-shadow:0 24px 60px rgba(0,0,0,.3),0 0 64px rgba(150,205,255,.3);
+    border-color:rgba(160,215,255,.6);
     transition:box-shadow 1.4s ease,border-color 1.4s ease;
   }
   body.arrived .cd-done{animation:doneGlow 2.6s ease-in-out infinite}
-  @keyframes doneGlow{0%,100%{text-shadow:0 0 0 rgba(214,228,206,0)}50%{text-shadow:0 0 22px rgba(255,214,150,.85)}}
+  @keyframes doneGlow{0%,100%{text-shadow:0 0 0 rgba(143,208,230,0)}50%{text-shadow:0 0 22px rgba(255,214,150,.85)}}
   /* ---------- 时间锁 / 年后祝福 / 测试入口 ---------- */
   .lock-mask{
     position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
@@ -352,11 +348,11 @@
   .lock-card{
     width:min(400px,100%);text-align:center;padding:36px 28px 30px;border-radius:22px;
     background:linear-gradient(160deg,rgba(26,38,60,.97),rgba(16,24,40,.98));
-    border:1px solid rgba(214,228,206,.4);box-shadow:0 28px 80px rgba(0,0,0,.55);
+    border:1px solid rgba(143,208,230,.4);box-shadow:0 28px 80px rgba(0,0,0,.55);
   }
   .lock-icon{
     width:64px;height:64px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;
-    background:rgba(214,228,206,.12);border:1px solid rgba(214,228,206,.32);color:#d8a46a;
+    background:rgba(143,208,230,.12);border:1px solid rgba(143,208,230,.32);color:#8fd0e6;
     user-select:none;-webkit-user-select:none;
   }
   .lock-mask.show .lock-icon{animation:shake .55s ease}
@@ -364,25 +360,25 @@
   .late-mask .lock-icon{background:rgba(255,214,158,.16);border-color:rgba(255,214,158,.5);animation:latePulse 2.4s ease-in-out infinite}
   .lock-card h3{font-family:var(--serif);font-size:21px;font-weight:400;letter-spacing:.14em;color:#f6efe3;margin-bottom:14px}
   .lock-card p{font-family:var(--serif);font-size:14px;line-height:2;color:rgba(233,228,220,.8)}
-  .lock-card p strong{color:#bfe3cd;font-weight:500}
-  .lock-clock{margin:20px 0 22px;font-size:13px;letter-spacing:.12em;color:#d8a46a;font-variant-numeric:tabular-nums}
+  .lock-card p strong{color:#a9def2;font-weight:500}
+  .lock-clock{margin:20px 0 22px;font-size:13px;letter-spacing:.12em;color:#8fd0e6;font-variant-numeric:tabular-nums}
   .lock-close{
     font-size:13px;letter-spacing:.14em;padding:10px 30px;border-radius:999px;cursor:pointer;
-    background:linear-gradient(135deg,#d8a46a,#c48459);color:#1a1a1a;border:none;font-weight:600;
+    background:linear-gradient(135deg,#8fd0e6,#6f8fe8);color:#1a1a1a;border:none;font-weight:600;
   }
   .lock-close:hover{filter:brightness(1.08)}
-  .test-gate{display:none;margin-top:18px;padding-top:16px;border-top:1px solid rgba(214,228,206,.18)}
+  .test-gate{display:none;margin-top:18px;padding-top:16px;border-top:1px solid rgba(143,208,230,.18)}
   .test-gate.show{display:block}
   .test-gate input{
     width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;
-    border:1px solid rgba(214,228,206,.3);background:rgba(9,15,28,.7);
+    border:1px solid rgba(143,208,230,.3);background:rgba(9,15,28,.7);
     color:#f6efe3;font-size:13px;outline:none;text-align:center;letter-spacing:.06em;
   }
-  .test-gate input:focus{border-color:#d8a46a}
+  .test-gate input:focus{border-color:#8fd0e6}
   .test-gate .test-choice{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
   .test-gate .test-choice button{
     padding:9px 6px;border-radius:10px;cursor:pointer;font-size:11px;letter-spacing:.04em;
-    border:1px solid rgba(214,228,206,.35);background:rgba(214,228,206,.14);color:#bfe3cd;
+    border:1px solid rgba(143,208,230,.35);background:rgba(143,208,230,.14);color:#a9def2;
   }
   .test-gate .test-tip{font-size:10px;color:rgba(233,228,220,.48);margin-top:9px;line-height:1.6}
   .test-msg{font-size:11px;color:#e6a89a;min-height:16px;margin-top:6px}
@@ -390,7 +386,7 @@
     display:none;position:fixed;left:16px;bottom:64px;z-index:80;
     padding:7px 11px;border-radius:999px;cursor:pointer;user-select:none;
     background:rgba(16,24,40,.74);border:0;
-    color:#bfe3cd;font-size:11px;letter-spacing:.05em;box-shadow:0 8px 24px rgba(0,0,0,.35);
+    color:#a9def2;font-size:11px;letter-spacing:.05em;box-shadow:0 8px 24px rgba(0,0,0,.35);
   }
   .test-badge.show{display:block}
   @keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}45%{transform:rotate(7deg)}70%{transform:rotate(-4deg)}}
@@ -424,163 +420,10 @@
     .fortune{margin-top:14px;min-height:150px}
     .lamp-pop{bottom:30px;padding:12px 16px 10px}
   }
-  /* ---------- 第二幕 · 语数英三科剪影 ---------- */
-  .subjects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;margin-top:18px}
-  .subj{
-    display:flex;flex-direction:column;align-items:center;text-align:center;
-    padding:22px 18px 20px;border-radius:20px;background:var(--card);
-    border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    box-shadow:0 16px 40px rgba(0,0,0,.24);animation:rise .7s both;
-  }
-  .subj:nth-child(2){animation-delay:.12s}
-  .subj:nth-child(3){animation-delay:.24s}
-  .subj__ico{
-    width:54px;height:54px;margin-bottom:12px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
-    font-family:var(--serif);font-size:23px;color:#173226;background:linear-gradient(135deg,#f2dc9a,#a3dcc0);
-    box-shadow:0 8px 18px rgba(0,0,0,.22);
-  }
-  .subj__name{font-family:var(--serif);font-size:clamp(21px,3.6vw,27px);letter-spacing:.14em;color:var(--w)}
-  .subj__sub{font-size:12px;letter-spacing:.16em;color:var(--fg-dim);margin-top:6px}
-  .subj__body{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
-  .subj p{font-family:var(--serif);font-size:clamp(15px,2.4vw,16.5px);line-height:1.95;color:var(--fg-soft);margin-top:12px;text-align:left;width:100%}
-  html[data-theme="light"] .subj__ico{color:#1f3d2e}
-  @media(max-width:720px){
-    .subjects{grid-template-columns:1fr;gap:8px;margin-top:10px}
-    .subj{flex-direction:row;align-items:flex-start;text-align:left;padding:11px 14px;border-radius:15px}
-    .subj__ico{width:44px;height:44px;margin:0 12px 0 0;font-size:19px}
-    .subj__body{align-items:flex-start}
-    .subj__name{font-size:20px}
-    .subj__sub{margin-top:3px;font-size:11px}
-    .subj p{margin-top:5px;font-size:14.5px;line-height:1.72}
-  }
-  @media(max-height:780px) and (min-width:721px){
-    .subjects{margin-top:12px;gap:12px}
-    .subj{padding:16px 14px;border-radius:16px}
-    .subj__ico{width:44px;height:44px;font-size:19px;margin-bottom:8px}
-    .subj__name{font-size:21px}
-    .subj p{font-size:14px;line-height:1.8;margin-top:8px}
-  }
-
-  /* ---------- 第四幕 · 一封信 ---------- */
-  .t-letter{
-    position:relative;width:100%;max-width:620px;margin:16px auto 0;text-align:left;
-    padding:clamp(22px,4.6vw,40px) clamp(20px,4.4vw,38px);border-radius:18px;
-    background:linear-gradient(160deg,rgba(255,252,245,.98),rgba(250,241,226,.96));color:#3f3028;
-    box-shadow:0 22px 54px rgba(0,0,0,.3),0 0 0 1px rgba(156,95,52,.18);
-    font-family:var(--serif);font-size:15px;line-height:2.05;
-  }
-  .t-letter .to{font-size:16px;letter-spacing:.08em;margin-bottom:8px;color:#5a3c26}
-  .t-letter p{text-indent:2em;margin:0 0 10px}
-  .t-letter p.noindent{text-indent:0}
-  .t-letter .sign{text-align:right;margin-top:24px;font-size:14.5px;line-height:1.9;color:#6a4630;letter-spacing:.06em}
-  .t-letter__photo{
-    float:right;width:min(36%,142px);margin:6px 0 10px 16px;padding:6px 6px 4px;background:#fff;border-radius:4px;
-    box-shadow:0 10px 22px rgba(60,40,20,.22);transform:rotate(2.4deg);
-  }
-  .t-letter__photo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
-  .t-letter__photo figcaption{font-size:11px;color:#8a6a4e;text-align:center;padding-top:4px;letter-spacing:.04em}
-
-
-  @media(max-height:780px){
-    .t-letter{font-size:14px;line-height:1.95}
-  }
-  @media(max-width:540px){
-    .t-letter{font-size:14px;line-height:1.95}
-    .t-letter__photo{width:110px}
-  }
   @media(prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
     .lamp{bottom:auto;top:var(--top,50%)}
   }
-
-  /* ---------- 老师版排版放大：照顾老师的阅读舒适度 ---------- */
-  body{font-size:17px}
-  .eyebrow,.act-label{font-size:13px;letter-spacing:.26em}
-  h1{font-size:clamp(38px,8vw,64px)}
-  .to-name{font-size:clamp(17px,3.2vw,20px)}
-  .cd-num{font-size:clamp(24px,5vw,36px)}
-  .cd-label{font-size:12px}
-  .cd-sep{font-size:20px}
-  .cd-done{font-size:18px}
-  .card{padding:clamp(28px,5vw,46px) clamp(24px,5vw,42px)}
-  .blessing{font-size:clamp(20px,3.9vw,26px);line-height:1.95}
-  .primary{font-size:16px;padding:14px 32px}
-  .ghost{font-size:15px;padding:12px 24px}
-  .step-title{font-size:clamp(25px,5vw,36px);line-height:1.55}
-  .step-sub{font-size:clamp(16px,3vw,19px);line-height:1.95}
-  .show-box p,.wish-box p{font-size:clamp(16px,3vw,19px);line-height:1.95}
-  .show-box .star{font-size:20px}
-  .show-box .note,.flow-hint,.note{font-size:13px;line-height:1.8}
-  .step-next,.step-skip{font-size:15px;padding:11px 26px}
-  .step-skip{font-size:14px;padding:10px 16px}
-  .t-letter{font-size:clamp(16.5px,2.7vw,19px);line-height:2.05}
-  .t-letter .to{font-size:19px}
-  .t-letter .sign{font-size:17px}
-  .t-letter__photo figcaption{font-size:12px}
-  .fortune{padding:24px 24px;min-height:196px}
-  .fortune__tag{font-size:12px}
-  .fortune__name{font-size:clamp(25px,4.6vw,32px)}
-  .fortune__text{font-size:clamp(16px,2.8vw,18.5px);line-height:1.95}
-  .fortune__placeholder{font-size:15px}
-  .wish-box input{font-size:17px;padding:13px 16px}
-  .wish-saved{font-size:16px}
-  .foot{font-size:16px}
-  .lamp-hint{font-size:14px}
-  .lamp-note{font-size:12px}
-  .lamp-pop__text{font-size:17px}
-  .lamp-pop__name{font-size:13px}
-  .toast{font-size:14px;padding:10px 20px}
-  .lock-card h3{font-size:25px}
-  .lock-card p{font-size:16.5px;line-height:1.95}
-  .lock-clock{font-size:15px}
-  .lock-close{font-size:15px;padding:12px 34px}
-  .test-gate input{font-size:15px}
-  .test-gate .test-choice button{font-size:13px;padding:10px 6px}
-  .test-gate .test-tip{font-size:12px}
-  .test-badge{font-size:12px}
-
-  /* ---------- 课堂小抄 / 课本里的一页 ---------- */
-  .book-note-btn{margin-top:10px;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--w);font-family:var(--sans);font-size:12px;letter-spacing:.06em;line-height:1.2;cursor:pointer;transition:background .2s ease,border-color .2s ease}
-  .book-note-btn:hover{background:rgba(216,164,106,.12);border-color:var(--w)}
-  .book-note-mask{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,10,20,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-  .book-note-mask.show{display:flex;animation:fade .25s ease}
-  .book-note-card{position:relative;width:min(560px,100%);max-height:86svh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:24px 20px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--fg);box-shadow:0 24px 70px rgba(0,0,0,.46);text-align:left;box-sizing:border-box}
-  .book-note-close{position:absolute;right:10px;top:8px;width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--fg-dim);font-size:20px;line-height:1;cursor:pointer}
-  .book-note-close:hover{color:var(--w)}
-  .book-note-pane[hidden]{display:none}
-  .book-note-pane h4{margin:16px 0 6px;font-family:var(--serif);font-size:14px;font-weight:400;letter-spacing:.08em;color:var(--w)}
-  .book-note-pane p{margin:6px 0;font-family:var(--sans);font-size:13px;line-height:1.85;color:var(--fg-soft)}
-  .book-note-pane ul,.book-note-pane ol{margin:6px 0 0;padding-left:18px}
-  .book-note-pane li{margin:4px 0;font-family:var(--sans);font-size:13px;line-height:1.8;color:var(--fg-soft)}
-  .book-note-pane b{color:var(--fg);font-weight:500}
-  .book-note-pane .bn-head{display:flex;align-items:center;gap:10px;padding-right:32px}
-  .book-note-pane .bn-head .ico{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-family:var(--serif);font-size:17px;color:#fff;background:linear-gradient(135deg,var(--w),var(--w2))}
-  .book-note-pane .bn-head b{display:block;font-family:var(--serif);font-size:18px;letter-spacing:.06em;color:var(--fg)}
-  .book-note-pane .bn-head i{display:block;font-style:normal;margin-top:2px;font-size:11px;letter-spacing:.08em;color:var(--fg-dim)}
-  .book-note-pane .bn-lead{margin-top:12px;font-size:13px;line-height:1.85;color:var(--fg-soft)}
-  .book-note-pane .bn-f{font-family:Georgia,"Times New Roman",serif;font-size:13px;line-height:1.9;color:var(--fg);background:rgba(216,164,106,.10);border-left:2px solid var(--w);border-radius:6px;padding:8px 10px;margin:8px 0;overflow-wrap:anywhere}
-  .book-note-pane .bn-f.inline{display:inline-block;padding:1px 7px;margin:0 2px;vertical-align:middle;line-height:1.55}
-  .book-note-pane .bn-foot{margin-top:16px;padding-top:10px;border-top:1px dashed var(--line);font-size:11px;letter-spacing:.08em;color:var(--fg-dim)}
-  .xn-trap{display:grid;gap:8px;margin-top:8px}
-  .xn-trap>div{display:flex;gap:10px;align-items:baseline;padding:8px 12px;border-radius:10px;background:rgba(255,166,122,.08);border:1px solid var(--line)}
-  .xn-trap b{flex:0 0 auto;font-family:var(--serif);font-size:18px;color:var(--w);font-weight:400}
-  .xn-trap span{font-size:12.5px;line-height:1.75;color:var(--fg-soft)}
-  .xn-words{list-style:none!important;padding:0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin-top:6px!important}
-  .xn-words li{margin:0!important;padding:6px 8px;border-radius:8px;background:rgba(216,164,106,.06);font-size:12px;line-height:1.6}
-  .xn-words li b{display:block;font-family:Georgia,serif;font-size:12.5px;color:var(--w)}
-  .xn-words li .ph{display:block;font-family:Georgia,serif;font-size:11px;color:var(--fg-dim)}
-  .pn-times{padding:10px 12px;border-radius:12px;background:rgba(214,228,206,.08);border:1px solid var(--line);margin-top:6px}
-  .pn-times p{margin:0;font-family:"Songti SC","STSong",serif;font-size:12px;line-height:2.05;letter-spacing:.02em;color:var(--fg-soft)}
-  .pn-times .tm{display:inline-block;white-space:nowrap;margin-right:9px}
-  @media(max-width:360px){
-    .xn-words{grid-template-columns:1fr}
-  }
-  @media(max-width:420px){
-    .book-note-card{padding:22px 16px 16px;max-height:88svh}
-    .book-note-pane p,.book-note-pane li{font-size:12.5px}
-    .book-note-pane .bn-f{font-size:12px;padding:7px 8px}
-  }
-
   /* ---------- 我的近况 ---------- */
   .now{width:100%;margin-top:18px;display:flex;flex-direction:column;gap:14px;align-items:center}
   .now-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:14px;width:100%}
@@ -626,8 +469,8 @@
   <section class="step active" data-step="0" aria-label="序 · 新年快乐">
     <div class="pane">
       <div class="eyebrow">2027 · NEW YEAR</div>
-      <h1>老师们，新年快乐</h1>
-      <p class="to-name">致 <strong id="toName">教过我的小学老师们</strong></p>
+      <h1>新年快乐</h1>
+      <p class="to-name">致 <strong id="toName">每一位认真生活的人</strong></p>
       <div class="countdown" id="countdown" aria-label="距离 2027 年倒计时">
         <div class="cd-item"><div class="cd-num" id="cd-d">--</div><div class="cd-label">天</div></div>
         <div class="cd-sep">·</div>
@@ -637,10 +480,10 @@
         <div class="cd-sep">·</div>
         <div class="cd-item"><div class="cd-num" id="cd-s">--</div><div class="cd-label">秒</div></div>
       </div>
-      <div class="cd-done">✦ 2027 已经到了，愿老师们一切顺遂 ✦</div>
+      <div class="cd-done">✦ 2027 已经到了，愿你一切顺遂 ✦</div>
       <section class="card">
         <div class="quote-mark">“</div>
-        <p class="blessing" id="blessing">语文给了我文学底蕴，数学让我看见世界的奥妙，英语让我敢开口说出远方。</p>
+        <p class="blessing" id="blessing">新的一年，愿你不必急着成为谁，只管慢慢长成自己喜欢的模样。</p>
         <button class="primary" id="lightBtn" type="button">点亮新年的第一束光 ✦</button>
       </section>
       <p class="flow-hint">灯亮之后，会一幕一幕带你往下走</p>
@@ -650,58 +493,20 @@
   <section class="step" data-step="1" aria-label="第一幕 · 一场烟花">
     <div class="pane">
       <div class="act-label">第一幕 · 一场烟花</div>
-      <h2 class="step-title">这一场烟花，写给小学的你们</h2>
+      <h2 class="step-title">这一场烟花，写给此刻的你</h2>
       <section class="show-box">
         <div class="star">✦ ✧ ✦</div>
-        <p>你们教我们认字、算数，也教我们勇敢举手。<br>这一次，换我们把一句话放上夜空——<br><strong>老师们，新年快乐。</strong></p>
+        <p>烟花升起来的时候，天空会替我把一句话写给你。<br>不问这一年过得顺不顺，只愿你此刻抬起头，<br>认真看一次属于自己的光。</p>
         <button class="primary" id="showBtn" type="button">✦ 放一场烟花</button>
         <div class="note">演完会自动进入下一幕 · 也可点右上角跳过</div>
       </section>
     </div>
   </section>
 
-  <section class="step" data-step="2" aria-label="第二幕 · 三科剪影">
+    <section class="step" data-step="2" aria-label="第二幕 · 我的近况">
     <div class="pane">
-      <div class="act-label">第二幕 · 三科剪影</div>
-      <h2 class="step-title">语数英，你们各点亮了一盏灯</h2>
-      <section class="subjects" aria-label="语文、数学、英语">
-        <article class="subj">
-          <div class="subj__ico">文</div>
-          <div class="subj__body">
-            <div class="subj__name">语文</div>
-            <div class="subj__sub">文学底蕴</div>
-            <p>从拼音、生字到一篇篇课文，你们带我们把汉字读出了声音，也读出了温度。那些背过的诗、抄过的好句子，慢慢成了我心里的一点文学底蕴。</p>
-            <button class="book-note-btn" type="button" data-note="chinese">✦ 语文课本里的一页</button>
-          </div>
-        </article>
-        <article class="subj">
-          <div class="subj__ico">数</div>
-          <div class="subj__body">
-            <div class="subj__name">数学</div>
-            <div class="subj__sub">探究奥妙</div>
-            <p>你们把一道道难题拆成小台阶，等我们自己迈上去。从算式到图形，是你们让我第一次发现，数字和图形背后藏着一个有秩序的、奇妙的数学世界。</p>
-            <button class="book-note-btn" type="button" data-note="math">✦ 数学课本里的一页</button>
-          </div>
-        </article>
-        <article class="subj">
-          <div class="subj__ico">英</div>
-          <div class="subj__body">
-            <div class="subj__name">英语</div>
-            <div class="subj__sub">学科自信</div>
-            <p>从不敢开口到愿意举手，是你们先说了那句「你读得很好」。后来我敢在课堂上读单词、敢完整地说一句话，那份学科自信，是你们给的。</p>
-            <button class="book-note-btn" type="button" data-note="english">✦ 英语课本里的一页</button>
-          </div>
-        </article>
-      </section>
-      <button class="step-next" id="nextSubject" type="button">继续 · 说说我的近况 →</button>
-      <p class="flow-hint">这一页会停留片刻 · 点开课本小页会停下自动翻页</p>
-    </div>
-  </section>
-
-    <section class="step" data-step="3" aria-label="第三幕 · 我的近况">
-    <div class="pane">
-      <div class="act-label">第三幕 · 我的近况</div>
-      <h2 class="step-title">长大了些，说说现在的我</h2>
+      <div class="act-label">第二幕 · 我的近况</div>
+      <h2 class="step-title">顺便说说，我这一年过得怎么样</h2>
       <section class="now" aria-label="我的近况：今年的获奖与现在的成绩">
         <div class="now-grid">
           <article class="now-card">
@@ -718,63 +523,43 @@
           </article>
         </div>
         <div class="now-photos">
-          <figure class="now-photo"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/preview_assets/now/award-demo.jpg?v=20270102092819" alt="比赛现场演示智能交互机器人" loading="lazy" onerror="this.onerror=null;this.src='../preview_assets/now/award-demo.jpg?v=20270102092819'"><figcaption>现场演示</figcaption></figure>
-          <figure class="now-photo"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/preview_assets/now/award-stage.jpg?v=20270102092819" alt="第 42 届肇庆市青少年科技创新大赛颁奖典礼" loading="lazy" onerror="this.onerror=null;this.src='../preview_assets/now/award-stage.jpg?v=20270102092819'"><figcaption>颁奖典礼</figcaption></figure>
-          <figure class="now-photo medal"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/preview_assets/now/award-medal.jpg?v=20270102092819" alt="大赛二等奖奖牌" loading="lazy" onerror="this.onerror=null;this.src='../preview_assets/now/award-medal.jpg?v=20270102092819'"><figcaption>二等奖奖牌</figcaption></figure>
+          <figure class="now-photo"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/preview_assets/now/award-demo.jpg?v=20270102092819" alt="比赛现场演示智能交互机器人" loading="lazy" onerror="this.onerror=null;this.src='../../preview_assets/now/award-demo.jpg?v=20270102092819'"><figcaption>现场演示</figcaption></figure>
+          <figure class="now-photo"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/preview_assets/now/award-stage.jpg?v=20270102092819" alt="第 42 届肇庆市青少年科技创新大赛颁奖典礼" loading="lazy" onerror="this.onerror=null;this.src='../../preview_assets/now/award-stage.jpg?v=20270102092819'"><figcaption>颁奖典礼</figcaption></figure>
+          <figure class="now-photo medal"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/preview_assets/now/award-medal.jpg?v=20270102092819" alt="大赛二等奖奖牌" loading="lazy" onerror="this.onerror=null;this.src='../../preview_assets/now/award-medal.jpg?v=20270102092819'"><figcaption>二等奖奖牌</figcaption></figure>
         </div>
-        <p class="now-tail">小时候你们教下的习惯，到现在还在用。</p>
+        <p class="now-tail">这一年不算轰轰烈烈，但一直在慢慢往前走。</p>
       </section>
-      <button class="step-next" id="nextNow" type="button">继续 · 读一封信 →</button>
+      <button class="step-next" id="nextNow" type="button">继续 · 抽一支签 →</button>
       <p class="flow-hint">这一页会停留片刻 · 看完自动进入下一幕</p>
     </div>
   </section>
 
-<section class="step" data-step="4" aria-label="第四幕 · 一封信">
+  <section class="step" data-step="3" aria-label="第三幕 · 抽一支签">
     <div class="pane">
-      <div class="act-label">第四幕 · 一封信</div>
-      <h2 class="step-title">写给老师们的一封信</h2>
-      <article class="t-letter">
-        <div class="to">亲爱的老师们：</div>
-        <p>展信安。</p>
-        <p>又是一年岁末。离开小学已经很久了，可每次路过校门口，还是会想起那间教室里的粉笔字、黑板报和午后的读书声。</p>
-        <p>谢谢你们教我语文。从拼音和生字开始，你们带我把一篇篇课文读出声音、读出味道。那些背过的古诗、抄过的好句子，慢慢变成了我心里的一点文学底蕴。</p>
-        <p>谢谢你们教我数学。你们总把难题拆成一个个小台阶，等我们自己迈上去，让我第一次知道，数字和图形背后藏着一个有秩序的、奇妙的数学世界。</p>
-        <p>谢谢你们教我英语。在我最不敢开口的时候，是你们先肯定了我，让我相信自己能学好，也给了我一份很珍贵的学科自信。</p>
-        <p>如今我带着这些往前走，也慢慢明白：好老师们给的，不只是分数和知识，更是往后很多年里都用得上的底气。</p>
-        <p class="noindent">新的一年，愿你们少熬夜，多休息，课堂上总有笑声，桃李年年芬芳。</p>
-        <div class="sign">学生 · 丁杨<br>2026 年岁末</div>
-      </article>
-      <button class="step-next" id="nextLetter" type="button">读完了，继续 →</button>
-      <p class="flow-hint">信会慢慢向上滚动 · 读完自动进入下一幕</p>
-    </div>
-  </section>
-
-  <section class="step" data-step="5" aria-label="第五幕 · 抽一支签">
-    <div class="pane">
-      <div class="act-label">第五幕 · 抽一支签</div>
-      <h2 class="step-title">给老师们抽一句新年的好话</h2>
+      <div class="act-label">第三幕 · 抽一支签</div>
+      <h2 class="step-title">新的一年，先替自己抽一句好话</h2>
       <div class="actions">
         <button class="ghost" id="drawBtn" type="button">抽一张 2027 新年签</button>
       </div>
       <section class="fortune" id="fortune">
         <div class="fortune__placeholder" id="fortuneHint">签文会出现在这里 · 抽一支吧 ✦</div>
         <div id="fortuneBody" hidden>
-          <div class="fortune__tag">A FORTUNE FOR MY TEACHERS</div>
+          <div class="fortune__tag">YOUR 2027 FORTUNE</div>
           <div class="fortune__name" id="fortuneName"></div>
           <div class="fortune__text" id="fortuneText"></div>
         </div>
       </section>
-      <button class="step-next" id="nextFortune" type="button" hidden>收下这句签，留一盏灯 →</button>
+      <button class="step-next" id="next2" type="button" hidden>继续 · 留一盏灯 →</button>
     </div>
   </section>
 
-  <section class="step" data-step="6" aria-label="第六幕 · 留一盏灯">
+<section class="step" data-step="4" aria-label="第四幕 · 留一盏灯">
     <div class="pane">
-      <div class="act-label">第六幕 · 留一盏灯</div>
-      <h2 class="step-title">写一句想对学生说的话</h2>
+      <div class="act-label">第四幕 · 留一盏灯</div>
+      <h2 class="step-title">写一句给 2027 的话</h2>
       <section class="wish-box">
-        <p>把一句想对学生说的话放进灯里，看它慢慢升上去。</p>
-        <input id="wishInput" type="text" maxlength="48" placeholder="例如：愿你们慢慢长大，每天都开开心心的" autocomplete="off" />
+        <p>把一句想对 2027 说的话放进灯里，看它慢慢升上去。</p>
+        <input id="wishInput" type="text" maxlength="48" placeholder="例如：希望今年也能好好照顾自己" autocomplete="off" />
         <input id="wishSign" class="wish-sign" type="text" maxlength="16" placeholder="署名（可不填）" autocomplete="off" />
         <button class="primary" id="wishBtn" type="button">✦ 放一盏心愿灯</button>
         <div class="wish-saved" id="wishSaved"></div>
@@ -783,10 +568,10 @@
     </div>
   </section>
 
-  <section class="step" data-step="7" aria-label="第七幕 · 万家灯火">
+  <section class="step" data-step="5" aria-label="第五幕 · 万家灯火">
     <div class="pane">
-      <div class="act-label">第七幕 · 万家灯火</div>
-      <h2 class="step-title">去看看这片灯海里，大家的心愿</h2>
+      <div class="act-label">第五幕 · 万家灯火</div>
+      <h2 class="step-title">去看看别人留下的心愿</h2>
       <section class="lamp-sky" id="lampSky" aria-label="万家灯火 · 点击心愿灯查看心愿">
         <div class="lamp-hint">✦ 点一盏灯，看看里面藏着的心愿 ✦</div>
         <div class="lamp-field" id="lampField"></div>
@@ -797,84 +582,24 @@
           <div class="lamp-pop__name" id="lampPopName"></div>
         </div>
       </section>
-      <button class="step-next" id="nextLamps" type="button">看过了，去尾声 →</button>
+      <button class="step-next" id="next4" type="button">看过了，去尾声 →</button>
       <p class="flow-hint">点一盏灯就能看到里面的心愿 · 稍等片刻会自动进入尾声</p>
     </div>
   </section>
 
-  <section class="step" data-step="8" aria-label="尾声 · 把祝福递出去">
+  <section class="step" data-step="6" aria-label="尾声 · 把祝福递出去">
     <div class="pane">
       <div class="act-label">尾声 · 把祝福递出去</div>
-      <h2 class="step-title">愿你们讲台上的每一年，都有光落下来</h2>
-      <p class="step-sub">这一页的烟花会记得你们来过。<br>把链接递给下一位同学，让灯海再多一盏灯。</p>
+      <h2 class="step-title">愿你把今晚的光带走</h2>
+      <p class="step-sub">这一页的烟花会记得你来过。<br>把链接递给下一个人，让灯海再多一盏灯。</p>
       <div class="actions">
         <button class="ghost" id="againBtn" type="button">再看一场烟花 ✦</button>
         <button class="ghost" id="copyBtn" type="button">复制这份祝福的链接</button>
       </div>
-      <p class="foot">—— <strong id="fromName">你们的学生</strong> ——</p>
+      <p class="foot">—— <strong id="fromName">一位朋友</strong> ——</p>
     </div>
   </section>
 </main>
-
-
-<div class="book-note-mask" id="bookNoteMask" role="dialog" aria-modal="true" aria-label="小学六年级课本里的一页">
-  <div class="book-note-card">
-    <button class="book-note-close" id="bookNoteClose" type="button" aria-label="关闭">×</button>
-    <div class="book-note-pane" data-note="chinese" hidden>
-      <div class="bn-head"><span class="ico">文</span><span><b>语文 · 六年级课本里的一页</b><i>六年级上册 / 下册 · 统编版</i></span></div>
-      <h4>《草原》· 老舍（六上）</h4>
-      <p>“这次，我看到了草原。那里的天比别处的更可爱，空气是那么清鲜，天空是那么明朗，使我总想高歌一曲，表示我满心的愉快。”</p>
-      <h4>《丁香结》· 宗璞（六上）</h4>
-      <p>“有的宅院里探出半树银妆，星星般的小花缀满枝头，从墙上窥着行人，惹得人走过了还要回头望。”</p>
-      <h4>《少年闰土》· 鲁迅（六上）</h4>
-      <p>“深蓝的天空中挂着一轮金黄的圆月，下面是海边的沙地，都种着一望无际的碧绿的西瓜……”</p>
-      <h4>古诗词（六上）</h4>
-      <p><b>《宿建德江》</b>　移舟泊烟渚，日暮客愁新。野旷天低树，江清月近人。</p>
-      <p><b>《西江月·夜行黄沙道中》</b>　明月别枝惊鹊，清风半夜鸣蝉。稻花香里说丰年，听取蛙声一片。</p>
-      <p><b>《七律·长征》</b>　红军不怕远征难，万水千山只等闲。五岭逶迤腾细浪，乌蒙磅礴走泥丸。</p>
-      <h4>文言文《伯牙鼓琴》（六上）</h4>
-      <p>“伯牙鼓琴，锺子期听之。方鼓琴而志在太山，锺子期曰：‘善哉乎鼓琴，巍巍乎若太山。’”</p>
-      <p class="bn-foot">—— 那些在六年级课本里读过的句子，后来都成了我们看世界的方式。</p>
-    </div><div class="book-note-pane" data-note="math" hidden>
-      <div class="bn-head"><span class="ico">数</span><span><b>数学 · 六年级课本里的一页</b><i>六年级上册 / 下册 · 人教版</i></span></div>
-      <h4>分数乘除法</h4>
-      <p class="bn-f">a/b × c/d = ac/bd　　 a ÷ b = a × 1/b（b ≠ 0）</p>
-      <p>乘积是 1 的两个数互为倒数；a/b 的倒数是 b/a。</p>
-      <h4>比</h4>
-      <p class="bn-f">a : b = a ÷ b = a/b</p>
-      <p>比的前项和后项同时乘或除以相同的数（0 除外），比值不变。</p>
-      <h4>圆</h4>
-      <p class="bn-f">C = πd = 2πr　　S = πr²　　S环 = π(R² − r²)</p>
-      <h4>百分数</h4>
-      <p class="bn-f">原价 × 折扣 = 现价　　利息 = 本金 × 利率 × 存期</p>
-      <h4>圆柱与圆锥（六下）</h4>
-      <p class="bn-f">V柱 = Sh = πr²h　　V锥 = 1/3 Sh = 1/3 πr²h</p>
-      <p>圆柱侧面积 S侧 = 2πrh，表面积 S表 = 2πr² + 2πrh。</p>
-      <h4>比例</h4>
-      <p class="bn-f">a/b = c/d ↔ ad = bc</p>
-      <p>正比例：y/x = k（一定）；反比例：xy = k（一定）。</p>
-      <h4>负数与数与形</h4>
-      <p>0 既不是正数，也不是负数；1 + 3 + 5 + … + (2n − 1) = n²。</p>
-      <p class="bn-foot">—— 六年级的数学，开始把生活里的形状、比例和概率一一算清。</p>
-    </div><div class="book-note-pane" data-note="english" hidden>
-      <div class="bn-head"><span class="ico">英</span><span><b>英语 · 六年级课本里的一页</b><i>六年级上册 / 下册 · PEP 人教版</i></span></div>
-      <h4>六上 Unit 1 How can I get there?</h4>
-      <p>Where is the museum? — It's next to the bookstore.<br>Turn left / right at the bookstore. Go straight.</p>
-      <h4>六上 Unit 2 Ways to go to school</h4>
-      <p>How do you come to school? — I usually come on foot / by bus / by bike.<br>Slow down and stop at a yellow light. Stop and wait at a red light.</p>
-      <h4>六上 Unit 3 My weekend plan</h4>
-      <p>What are you going to do tomorrow? — I'm going to see a film / take a trip.<br>this morning / afternoon / evening, tonight, tomorrow, next week</p>
-      <h4>六上 Unit 4 I have a pen pal</h4>
-      <p>What are your hobbies? — I like reading stories / doing kung fu / singing / dancing / drawing cartoons.</p>
-      <h4>六上 Unit 5 What does he do?</h4>
-      <p>factory worker · postman · businessman · police officer · fisherman · scientist · pilot · coach<br>Where does he work? — He works at sea. How does he go to work? — By bike.</p>
-      <h4>六上 Unit 6 How do you feel?</h4>
-      <p>How do you feel? — I'm happy / sad / angry / worried / afraid.<br>What should I do? — You should see a doctor / take a deep breath.</p>
-      <h4>六下 Unit 1–4 重点句</h4>
-      <p>I'm taller than you. You're older than me.<br>What did you do last weekend? — I cleaned my room and washed my clothes.<br>Where did you go? — I went camping / rode a bike / took pictures.<br>Before, I was quiet. Now, I'm very active in class.</p>
-      <p class="bn-foot">—— 六年级的英语，已经能从问路、说计划，一路讲到自己的变化。</p>
-    </div></div>
-</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -916,12 +641,12 @@
 </div>
 <div class="test-badge" id="testBadge" title="点击恢复时间锁">测试模式 · 点击恢复锁定</div>
 
-<script defer src="../preview_assets/theme-ui.js?v=20270102092819"></script>
-<script defer src="../preview_assets/nav-back.js?v=20270102092819"></script>
-<script defer src="../preview_assets/firework-text.js?v=20270102092819"></script>
-<script defer src="../preview_assets/light-up.js?v=20270102092819"></script>
-<script defer src="../preview_assets/crypto-js.min.js?v=20270102092819"></script>
-<script defer src="../NewYearCommon/wish-cipher.js?v=20270102092819"></script>
+<script defer src="../../preview_assets/theme-ui.js?v=20270102092819"></script>
+<script defer src="../../preview_assets/nav-back.js?v=20270102092819"></script>
+<script defer src="../../preview_assets/firework-text.js?v=20270102092819"></script>
+<script defer src="../../preview_assets/light-up.js?v=20270102092819"></script>
+<script defer src="../../preview_assets/crypto-js.min.js?v=20270102092819"></script>
+<script defer src="wish-cipher.js?v=20270102092819"></script>
 <script>
 (function(){
   'use strict';
@@ -945,7 +670,7 @@
     try{
       var q=new URLSearchParams(location.search);
       if(validTestKey(q.get('preview')) || validTestKey(q.get('test'))) return true;
-      return validTestKey(localStorage.getItem('nyprimary_preview'));
+      return validTestKey(localStorage.getItem('nycommon_preview'));
     }catch(err){ return false; }
   }
   var testMode=isTestMode();
@@ -972,7 +697,7 @@
   }
   function enterTestMode(kind){
     testMode=true; unlocked=true; markArrived(); hideLock();
-    try{ localStorage.setItem('nyprimary_preview',TEST_SIG); }catch(err){}
+    try{ localStorage.setItem('nycommon_preview',TEST_SIG); }catch(err){}
     showBadge(); testMsg.textContent='';
     if(kind==='late'){
       lateShown=true;
@@ -982,7 +707,7 @@
     }
   }
   function exitTestMode(){
-    try{ localStorage.removeItem('nyprimary_preview'); }catch(err){}
+    try{ localStorage.removeItem('nycommon_preview'); }catch(err){}
     var u=new URL(location.href);
     ['preview','test','late','after'].forEach(function(k){ u.searchParams.delete(k); });
     location.replace(u.toString());
@@ -1032,10 +757,10 @@
     if(!forceLate){
       if(testMode) return false;
       if(Date.now() < target + 5*60*1000) return false;
-      try{ if(localStorage.getItem('nyprimary_late_shown')==='1') return false; }catch(err){}
+      try{ if(localStorage.getItem('nycommon_late_shown')==='1') return false; }catch(err){}
     }
     lateShown=true;
-    if(!forceLate){ try{ localStorage.setItem('nyprimary_late_shown','1'); }catch(err){} }
+    if(!forceLate){ try{ localStorage.setItem('nycommon_late_shown','1'); }catch(err){} }
     unlocked=true; markArrived(); hideLock();
     setTimeout(showLate,650);
     return true;
@@ -1045,7 +770,7 @@
     if(!document.body.classList.contains('arrived')){ unlocked=true; hideLock(); document.body.classList.remove('locked'); }
   });
   var autoShowed=false;
-  try{ autoShowed=localStorage.getItem('nyprimary_showed')==='1'; }catch(err){}
+  try{ autoShowed=localStorage.getItem('nycommon_showed')==='1'; }catch(err){}
   function tick(){
     var diff=target-Date.now();
     if(diff<=0){
@@ -1061,7 +786,7 @@
           markArrived();
           if(!showLateBlessing()){
             celebrate(false, function(){ if(curStep===0) goStep(1); });
-            if(!autoShowed){ autoShowed=true; try{localStorage.setItem('nyprimary_showed','1');}catch(err){} }
+            if(!autoShowed){ autoShowed=true; try{localStorage.setItem('nycommon_showed','1');}catch(err){} }
           }
         }
       }
@@ -1077,11 +802,11 @@
   var qs=new URLSearchParams(location.search);
   var to=(qs.get('to')||'').trim(), from=(qs.get('from')||'').trim(), viaName=(qs.get('name')||'').trim();
   var sign=from||viaName;                           // 落款只取 from/name，不再把收件人 to 当成落款
-  var displayTo=to?to.slice(0,24):'教过我的小学老师们';
-  var displayFrom=sign?sign.slice(0,24):'你们的学生';
+  var displayTo=to?to.slice(0,24):'每一位认真生活的人';
+  var displayFrom=sign?sign.slice(0,24):'一位朋友';
   if(to) $('toName').textContent=displayTo;
   $('fromName').textContent=displayFrom;
-  var defaultWishSigner=(to||'一位老师').slice(0,16);   // 这里的祝福语是老师写给学生的，看的人（被祝福的老师）来署名
+  var defaultWishSigner=(to||'一位朋友').slice(0,16);   // 留心愿的人＝看这页的人（被祝福的对象）
   var wishSignEl=$('wishSign');
   if(wishSignEl){
     var shortSigner=defaultWishSigner.length>8?defaultWishSigner.slice(0,8)+'…':defaultWishSigner;
@@ -1089,18 +814,18 @@
   }
 
   var fortunes=[
-    {name:'桃李签',text:'你们带过的每一届，都会在各自的季节里开花结果。'},
-    {name:'清嗓签',text:'愿你们嗓子一直清亮，讲再多节课也不必含着润喉糖硬撑。'},
-    {name:'少忧签',text:'愿你们不必为每个孩子的前途太操心，他们终会慢慢长好。'},
-    {name:'安眠签',text:'改完最后一本作业，就早些放下红笔，好好睡一觉。'},
-    {name:'欢喜签',text:'愿讲台下的笑脸，比作业本上的勾还要多。'},
-    {name:'从容签',text:'课讲慢一点没关系，路走慢一点也没关系，你们已经做得很好。'},
-    {name:'薪火签',text:'你们点亮过的那几盏灯，会替你们照亮很远很远的地方。'},
-    {name:'小憩签',text:'愿你们每天都能留一小段时间给自己，喝口热茶，看会儿天。'},
-    {name:'理解签',text:'希望那些不常开口的心事，都能被温柔地听见。'},
-    {name:'无碍签',text:'愿你们和家人都身体康健，每一张体检单上都是好消息。'},
-    {name:'顺遂签',text:'新一年的事，都顺顺当当，少一点临时的忙乱。'},
-    {name:'珍藏签',text:'那些被你们认真对待的瞬间，也会被岁月认真收好。'}
+    {name:'顺风顺水',text:'想做的事会一件件顺起来，不必太用力，也会有好结果。'},
+    {name:'晚风刚好',text:'会有不期而遇的松弛时刻，让紧绷了很久的自己松一口气。'},
+    {name:'一路开阔',text:'前方还有很宽的风景，慢慢走，路会自己展开。'},
+    {name:'好梦常在',text:'安心睡吧，明天醒来，光会照常落在窗台上。'},
+    {name:'微光成星',text:'你认真做过的小事，都会在看不见的地方轻轻发光。'},
+    {name:'喜乐有余',text:'笑点低一点，快乐就会多一点点，今年请多笑几次。'},
+    {name:'歇一歇',text:'不必一直赶路，停下来喘口气，也算在往前走。'},
+    {name:'轻轻来',text:'不用一开始就满格，轻轻开始，也能走得很远。'},
+    {name:'慢一点',text:'属于你的节奏，不需要和任何人比，刚刚好就好。'},
+    {name:'安睡',text:'今天的辛苦到此为止，把重量交给夜色，好好休息。'},
+    {name:'做自己',text:'你本来就已经很好，新的一年，继续按自己的心意长大。'},
+    {name:'小确幸',text:'一封信、一杯热饮、一句问候，小欢喜会慢慢攒成一整年。'}
   ];
 
   var bag=[],lit=false,toastTimer=null;
@@ -1122,7 +847,7 @@
   }
   function burst(x,y,count){
     if(!ctx) return;
-    var colors=['#ffe9c4','#f0c98a','#e8a07e','#fff6e4','#d8a46a','#f6dfb5'];
+    var colors=['#dff4ff','#a8dcf8','#b9caff','#ffffff','#8fd0e6','#cfdcff'];
     for(var i=0;i<count;i++){
       var ang=Math.random()*6.283,sp=1.2+Math.random()*4.2;
       parts.push({x:x,y:y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,
@@ -1165,7 +890,7 @@
       if(autoAdvance) setStepTimer(function(){ if(curStep===1) goStep(2); },900);
       return;
     }
-    var lines=to?[to,'新年快乐']:['老师们','新年快乐'];
+    var lines=to?[to,'新年快乐']:['给每一个你','新年快乐'];
     var advanced=false;
     function advanceNext(){
       if(!autoAdvance||advanced) return;
@@ -1177,8 +902,8 @@
     }
     window.FireworkShow.show({
       lines:lines,
-      title:'✦ 这一场烟花，送给讲台上的你们 ✦',
-      caption:to?(to+' · 新年快乐'):'老师们 · 新年快乐',
+      title:'✦ 这一场烟花，送给此刻的你 ✦',
+      caption:to?(to+' · 新年快乐'):'新年快乐 · 愿岁岁平安',
       onEnd:function(){
         if(!autoAdvance) return;
         /* 演完停留片刻，自动收幕、滑入下一幕 */
@@ -1226,12 +951,10 @@
   });
   $('showBtn').addEventListener('click',function(){ playShow(!showStarted); });
   $('againBtn').addEventListener('click',function(){ playShow(false); });
-  $('nextSubject').addEventListener('click',function(){ goStep(3); });
-  $('nextLetter').addEventListener('click',function(){ goStep(5); });
-  $('nextNow').addEventListener('click',function(){ goStep(4); });
-  $('nextFortune').addEventListener('click',function(){ goStep(6); });
-  $('skipWish').addEventListener('click',function(){ goStep(7); });
-  $('nextLamps').addEventListener('click',function(){ goStep(8); });
+  $('next2').addEventListener('click',function(){ goStep(4); });
+  $('nextNow').addEventListener('click',function(){ goStep(3); });
+  $('skipWish').addEventListener('click',function(){ goStep(5); });
+  $('next4').addEventListener('click',function(){ goStep(6); });
   $('wishInput').addEventListener('keydown',function(e){ if(e.key==='Enter') $('wishBtn').click(); });
   $('wishSign').addEventListener('keydown',function(e){ if(e.key==='Enter') $('wishBtn').click(); });
   $('drawBtn').addEventListener('click',function(){
@@ -1246,9 +969,9 @@
     $('fortuneText').textContent=f.text;
     $('fortuneHint').hidden=true;
     $('fortuneBody').hidden=false;
-    $('nextFortune').hidden=false;
+    $('next2').hidden=false;
     if(!reduce) burst(W*.5,H*.45,34);
-    setStepTimer(function(){ if(curStep===5) goStep(6); },12000);
+    setStepTimer(function(){ if(curStep===3) goStep(4); },12000);
   });
   /* ---------- 心愿池：系统预置 + NewYearCommon/wishes.json 里收录的心愿 ---------- */
   var SEED_WISHES=[
@@ -1295,7 +1018,7 @@
   }
   wishPool=mergeWishes([],SEED_WISHES);
 
-  /* ---------- 第七幕 · 万家灯火：可点击的心愿灯弹幕 ---------- */
+  /* ---------- 第五幕 · 万家灯火：可点击的心愿灯弹幕 ---------- */
   var lampSky=$('lampSky'), lampField=$('lampField'), lampPop=$('lampPop');
   var openLamp=null;
   function makeLamp(idx,slot,total){
@@ -1344,9 +1067,9 @@
   function closeLampPop(silent){
     lampPop.classList.remove('show');
     if(openLamp){ openLamp.classList.remove('is-open'); openLamp=null; }
-    if(!silent&&curStep===7&&lampOpened){
+    if(!silent&&curStep===5&&lampOpened){
       lampOpened=false;
-      setLampTimer(function(){ if(curStep===7) goStep(8); },7000);
+      setLampTimer(function(){ if(curStep===5) goStep(6); },7000);
     }
   }
 
@@ -1360,28 +1083,6 @@
   function clearLampTimer(){ if(lampTimer){ clearTimeout(lampTimer); lampTimer=null; } }
   function setStepTimer(fn,ms){ clearStepTimer(); stepTimer=setTimeout(function(){ stepTimer=null; fn(); },ms); }
   function setLampTimer(fn,ms){ clearLampTimer(); lampTimer=setTimeout(function(){ lampTimer=null; fn(); },ms); }
-
-  /* ---------- 第四幕 · 一封信：进入后缓缓自动向上滚动 ---------- */
-  function startLetterScroll(){
-    var pane=steps[4];
-    setTimeout(function(){
-      if(curStep!==4) return;
-      var max=pane.scrollHeight-pane.clientHeight;
-      if(max<=40) return;
-      var px=Math.max(1.1, max/520);
-      var timer=setInterval(function(){
-        if(curStep!==4 || pane.scrollTop>=max-1){ clearInterval(timer); return; }
-        pane.scrollTop=Math.min(max, pane.scrollTop+px);
-      },50);
-      var stop=function(){
-        clearInterval(timer);
-        pane.removeEventListener('wheel',stop);
-        pane.removeEventListener('touchstart',stop);
-      };
-      pane.addEventListener('wheel',stop,{passive:true});
-      pane.addEventListener('touchstart',stop,{passive:true});
-    },900);
-  }
   function updateDots(){
     if(!dotsWrap) return;
     var ds=dotsWrap.children;
@@ -1392,7 +1093,7 @@
     if(n===curStep) return;
     if(window.LightUp && window.LightUp.isPlaying && window.LightUp.isPlaying()){ try{ window.LightUp.stop(); }catch(err){} }
     clearStepTimer(); clearLampTimer(); clearAutoShow();
-    if(curStep===7) closeLampPop(true);
+    if(curStep===5) closeLampPop(true);
     curStep=n;
     steps.forEach(function(s,i){
       s.classList.toggle('active',i===n);
@@ -1403,7 +1104,7 @@
     });
     document.body.setAttribute('data-step',String(n));
     updateDots();
-    if(n===3){ setStepTimer(function(){ if(curStep===3) goStep(4); },22000); }
+    if(n===2){ setStepTimer(function(){ if(curStep===2) goStep(3); },22000); }
     if(n===1){
       /* 先让这一幕的卡片停留可读，再自动开场烟花秀 */
       showStarted=false;
@@ -1412,18 +1113,10 @@
       autoShowTimer=setTimeout(function(){
         autoShowTimer=null;
         if(curStep===1 && !showStarted) playShow(true);
-      },9000);
-    }else if(n===2){
-      /* 第二幕：语数英三张卡片，留足阅读时间再进信 */
-      setStepTimer(function(){ if(curStep===2) goStep(3); },36000);
-    }else if(n===3){
-      /* 第三幕：长信缓缓自动滚动，50 秒后自动进入抽签 */
-      startLetterScroll();
-      setStepTimer(function(){ if(curStep===4) goStep(5); },50000);
-    }else if(n===6){
-      /* 万家灯火：留足看灯的时间，稍后自动进入尾声 */
+      },6500);
+    }else if(n===4){
       lampOpened=false;
-      setLampTimer(function(){ if(curStep===7) goStep(8); },26000);
+      setLampTimer(function(){ if(curStep===5) goStep(6); },26000);
     }
   }
   if($('lampPopClose')) $('lampPopClose').addEventListener('click',function(e){ e.stopPropagation(); closeLampPop(); });
@@ -1441,7 +1134,7 @@
     updateLampCount();
   }
   function loadWishesFile(){
-    fetch('../NewYearCommon/wishes.json?ts='+Date.now(),{cache:'no-store'})
+    fetch('wishes.json?ts='+Date.now(),{cache:'no-store'})
       .then(function(r){ if(!r.ok) throw new Error('no file'); return r.json(); })
       .then(function(list){ if(Array.isArray(list)) wishPool=mergeWishes(list,SEED_WISHES); })
       .catch(function(){ wishPool=mergeWishes([],SEED_WISHES); })
@@ -1450,7 +1143,7 @@
   loadWishesFile();
 
   /* ---------- 心愿落盘到 NewYearCommon/wishes.json（静态站无后端，沿用问卷的加密凭证方式） ---------- */
-  var WISH_API='https://api.github.com/repos/DyWriteCode/DyWriteCode.github.io/contents/NewYearCommon/wishes.json';
+  var WISH_API='https://api.github.com/repos/DyWriteCode/DyWriteCode.github.io/contents/NewYear/NewYearCommon/wishes.json';
   var cryptoPromise=null;
   function ensureCryptoJs(){
     if(window.CryptoJS&&window.CryptoJS.AES) return Promise.resolve();
@@ -1530,13 +1223,13 @@
     }).catch(function(){ return false; });
   }
 
-  /* ---------- 第五幕 · 许愿灯 ---------- */
-  try{ var oldWish=localStorage.getItem('nyprimary_wish'); if(oldWish) $('wishSaved').textContent='✦ 已收好你写下的那句：'+oldWish; }catch(err){}
+  /* ---------- 第三幕 · 许愿灯 ---------- */
+  try{ var oldWish=localStorage.getItem('nycommon_wish'); if(oldWish) $('wishSaved').textContent='✦ 已收好你写下的那句：'+oldWish; }catch(err){}
   $('wishBtn').addEventListener('click',function(){
     var txt=($('wishInput').value||'').trim();
     if(!txt){ $('wishInput').focus(); toast('先写一句再点灯吧 ✦'); return; }
     txt=txt.slice(0,48);
-    try{ localStorage.setItem('nyprimary_wish',txt); }catch(err){}
+    try{ localStorage.setItem('nycommon_wish',txt); }catch(err){}
     $('wishSaved').textContent='✦ 已收好你写下的那句：'+txt+' · 正在放入灯海…';
     $('wishInput').value='';
     var signer=((wishSignEl&&wishSignEl.value)||'').replace(/\s+/g,' ').trim().slice(0,16)||defaultWishSigner;
@@ -1545,7 +1238,7 @@
     addWishToField({text:txt,name:signer});
     function afterWish(){
       /* 等心愿灯完全飞上天空，再进入灯海 */
-      setStepTimer(function(){ if(curStep===6) goStep(7); },3200);
+      setStepTimer(function(){ if(curStep===4) goStep(5); },3200);
     }
     if(window.LightUp){
       /* 心愿灯：光球先靠近屏幕放大，再逐渐远离升上天空 */
@@ -1568,7 +1261,7 @@
     }
     saveWishToRepo(entry).then(function(ok){
       if(ok){
-        $('wishSaved').textContent='✦ 已收好你写下的那句：'+txt+' · 已放进第六幕的灯海';
+        $('wishSaved').textContent='✦ 已收好你写下的那句：'+txt+' · 已放进第四幕的灯海';
         toast('心愿已收入灯海 ✦');
       }else{
         $('wishSaved').textContent='✦ 已收好你写下的那句：'+txt+' · 已留在本机灯海';
@@ -1601,25 +1294,6 @@
   });
 
   /* 所有变量与函数就绪后再启动时间检查，确保年后真实打开也能正常演出 */
-
-  /* ---------- 课堂小抄 / 课本里的一页 ---------- */
-  var bookNoteMask=$('bookNoteMask');
-  function openBookNote(kind){
-    if(!bookNoteMask) return;
-    if(typeof clearStepTimer==='function') clearStepTimer();
-    var panes=bookNoteMask.querySelectorAll('.book-note-pane');
-    for(var pi=0;pi<panes.length;pi++) panes[pi].hidden=(panes[pi].getAttribute('data-note')!==kind);
-    var card=bookNoteMask.querySelector('.book-note-card'); if(card) card.scrollTop=0;
-    bookNoteMask.classList.add('show');
-  }
-  function closeBookNote(){ if(bookNoteMask) bookNoteMask.classList.remove('show'); }
-  var bookNoteBtns=document.querySelectorAll('.book-note-btn');
-  for(var bi=0;bi<bookNoteBtns.length;bi++) bookNoteBtns[bi].addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openBookNote(this.getAttribute('data-note')); });
-  if(bookNoteMask){
-    bookNoteMask.addEventListener('click',function(e){ if(e.target===bookNoteMask) closeBookNote(); });
-    var bnc=$('bookNoteClose'); if(bnc) bnc.addEventListener('click',closeBookNote);
-  }
-
   goStep(0);
   tick(); setInterval(tick,1000);
   if(forceLate) showLateBlessing();

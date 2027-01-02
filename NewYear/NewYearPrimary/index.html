@@ -1,73 +1,63 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark" data-festive="on" data-nspk>
+<html lang="zh-CN" data-theme="dark" data-festive="on" data-nprimary>
 <head>
 <meta charset="UTF-8" />
 <script>(function(){try{var d=new Date(),m=d.getMonth()+1,day=d.getDate();var season=(m>12||(m===12&&day>=20))||(m<2||(m===2&&day<=20));var t=localStorage.getItem('site_theme')||'dark';var f=localStorage.getItem('site_festive')||(season?'on':'off');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');document.documentElement.setAttribute('data-festive',f==='on'?'on':'off');}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#081410" />
-<meta name="description" content="写给星火网校老师们的新年礼物：一场烟花、初中四科的点滴、我现在的样子、一封信，还有一盏为你们点亮的心愿灯。" />
-<title>2027 · 新年快乐｜写给星火网校老师们的新年礼物</title>
-<link href="../preview_assets/theme-ui.css?v=20270102092819" rel="stylesheet" />
+<meta name="theme-color" content="#0c1424" />
+<meta name="description" content="写给小学老师们的新年礼物：一场烟花、语数英三科的点滴、一封信，还有一盏为你们点亮的心愿灯。" />
+<title>2027 · 新年快乐｜写给小学老师们的新年礼物</title>
+<link href="../../preview_assets/theme-ui.css?v=20270102092819" rel="stylesheet" />
 <style>
   :root{
-    --w:#8fe3b4;--w2:#35c286;
-    --fg:#eef7f1;--fg-soft:rgba(238,247,241,.84);--fg-dim:rgba(238,247,241,.58);
-    --card:rgba(10,30,24,.62);--line:rgba(126,214,168,.32);
+    --w:#f2dc9a;--w2:#8ad3b6;
+    --fg:#f4f2e4;--fg-soft:rgba(244,242,228,.84);--fg-dim:rgba(244,242,228,.6);
+    --card:rgba(15,36,28,.62);--line:rgba(190,224,196,.3);
     --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",Georgia,"SimSun",serif;
     --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   }
   html[data-theme="light"]{
-    --w:#0f8a5b;--w2:#0a6a45;
-    --fg:#1f3129;--fg-soft:rgba(31,49,41,.88);--fg-dim:rgba(31,49,41,.72);
-    --card:rgba(248,255,251,.9);--line:rgba(15,138,91,.4);
+    --w:#2f6a50;--w2:#3f7a5f;
+    --fg:#20362c;--fg-soft:rgba(32,54,44,.9);--fg-dim:rgba(32,54,44,.74);
+    --card:rgba(252,255,249,.9);--line:rgba(47,106,80,.4);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{min-height:100%;height:auto}
   body{
-    min-height:100svh;background:#081410;color:var(--fg);font-family:var(--sans);
+    min-height:100svh;background:#0f1f18;color:var(--fg);font-family:var(--sans);
     overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .5s ease,color .5s ease;
   }
-  html[data-theme="light"] body{background:#f4fbf7}
+  html[data-theme="light"] body{background:#f2f9f3}
   body.locked{overflow:hidden;height:100vh;touch-action:none}
   .bg,.aurora,#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
   .bg{
     background:
-      radial-gradient(ellipse 70% 42% at 50% 108%,rgba(62,201,138,.26),transparent 72%),
-      radial-gradient(ellipse 46% 36% at 14% 12%,rgba(52,124,132,.22),transparent 72%),
-      linear-gradient(180deg,#050f0c 0%,#0b1f19 52%,#123126 78%,#1b3a2e 100%);
+      radial-gradient(ellipse 78% 50% at 50% 104%,rgba(136,196,160,.2),transparent 72%),
+      radial-gradient(ellipse 55% 40% at 80% 8%,rgba(240,220,150,.12),transparent 72%),
+      repeating-linear-gradient(0deg,transparent 0 66px,rgba(244,242,228,.03) 66px 67px),
+      linear-gradient(180deg,#0b1914 0%,#152b21 55%,#1f3b2d 100%);
   }
   html[data-theme="light"] .bg{
     background:
-      radial-gradient(ellipse 78% 48% at 50% 108%,rgba(120,220,168,.32),transparent 72%),
-      radial-gradient(ellipse 46% 36% at 14% 12%,rgba(150,205,225,.18),transparent 72%),
-      linear-gradient(180deg,#f8fdf9 0%,#eefaf2 58%,#dbf3e5 100%);
-  }
-  /* 东方的地平线：一条细亮线 + 升起的晨光 */
-  .bg::after{
-    content:'';position:absolute;left:0;right:0;bottom:16%;height:1px;
-    background:linear-gradient(90deg,transparent,rgba(140,226,176,.55) 30%,rgba(214,246,224,.75) 50%,rgba(140,226,176,.55) 70%,transparent);
-    opacity:.6;
-  }
-  .bg::before{
-    content:'';position:absolute;right:12%;bottom:12%;width:min(46vw,320px);height:min(46vw,320px);border-radius:50%;
-    background:radial-gradient(circle,rgba(150,232,186,.30) 0%,rgba(80,190,138,.14) 42%,transparent 70%);
-    filter:blur(6px);opacity:.8;
+      radial-gradient(ellipse 78% 50% at 50% 104%,rgba(140,196,160,.26),transparent 72%),
+      repeating-linear-gradient(0deg,transparent 0 66px,rgba(47,106,80,.05) 66px 67px),
+      linear-gradient(180deg,#f9fdf8 0%,#eef8f1 58%,#dfeee3 100%);
   }
   .aurora{
-    inset:-14% -10%;opacity:.6;
+    inset:-14% -10%;opacity:.56;
     background:
-      radial-gradient(ellipse 46% 25% at 20% 22%,rgba(72,160,150,.22),transparent 72%),
-      radial-gradient(ellipse 44% 26% at 80% 20%,rgba(88,200,146,.2),transparent 72%),
-      radial-gradient(ellipse 50% 28% at 50% 46%,rgba(160,230,190,.12),transparent 74%);
+      radial-gradient(ellipse 46% 25% at 24% 26%,rgba(120,200,165,.18),transparent 72%),
+      radial-gradient(ellipse 42% 24% at 76% 18%,rgba(240,220,150,.14),transparent 72%),
+      radial-gradient(ellipse 50% 28% at 50% 44%,rgba(160,220,200,.1),transparent 74%);
     animation:drift 26s ease-in-out infinite alternate;
   }
   body.lighting .aurora{animation-play-state:paused}
   html[data-festive="on"] .aurora{
     opacity:.78;
     background:
-      radial-gradient(ellipse 50% 28% at 24% 22%,rgba(96,206,150,.30),transparent 72%),
-      radial-gradient(ellipse 48% 24% at 76% 18%,rgba(226,214,140,.26),transparent 72%),
-      radial-gradient(ellipse 54% 28% at 50% 44%,rgba(60,150,110,.16),transparent 74%);
+      radial-gradient(ellipse 50% 28% at 24% 22%,rgba(240,164,116,.32),transparent 72%),
+      radial-gradient(ellipse 48% 24% at 76% 18%,rgba(255,214,144,.3),transparent 72%),
+      radial-gradient(ellipse 54% 28% at 50% 44%,rgba(206,92,76,.16),transparent 74%);
   }
   @keyframes drift{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(4%,3%,0) scale(1.08)}}
   #sky{width:100%;height:100%;opacity:.95}
@@ -111,13 +101,13 @@
   .step-next,.step-skip{
     margin-top:18px;padding:10px 22px;border-radius:999px;border:0;cursor:pointer;
     font-family:var(--serif);font-size:13px;letter-spacing:.1em;
-    color:var(--w);background:rgba(126,214,168,.1);
+    color:var(--w);background:rgba(214,228,206,.1);
     transition:background .25s ease,color .25s ease,transform .25s ease;
   }
-  .step-next:hover,.step-skip:hover{background:rgba(126,214,168,.2);transform:translateY(-2px)}
+  .step-next:hover,.step-skip:hover{background:rgba(214,228,206,.2);transform:translateY(-2px)}
   .step-next[hidden]{display:none}
   .step-skip{background:transparent;color:var(--fg-dim);font-size:12px;padding:9px 14px}
-  .step-skip:hover{background:rgba(126,214,168,.08);color:var(--w)}
+  .step-skip:hover{background:rgba(214,228,206,.08);color:var(--w)}
   .flow-hint{margin-top:18px;font-size:11px;letter-spacing:.08em;line-height:1.8;color:var(--fg-dim)}
   .note{margin-top:12px;font-size:11px;letter-spacing:.08em;line-height:1.7;color:var(--fg-dim)}
   .eyebrow{
@@ -151,7 +141,7 @@
     box-shadow:0 24px 60px rgba(0,0,0,.3);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     animation:rise .9s .35s both;
   }
-  html[data-festive="on"] .card{box-shadow:0 24px 60px rgba(0,0,0,.3),0 0 36px rgba(90,200,140,.18)}
+  html[data-festive="on"] .card{box-shadow:0 24px 60px rgba(0,0,0,.3),0 0 36px rgba(226,164,96,.18)}
   .quote-mark{font-family:Georgia,serif;font-size:38px;line-height:1;color:var(--w);opacity:.65}
   .blessing{
     font-family:var(--serif);font-size:clamp(17px,3.2vw,22px);line-height:2;
@@ -162,10 +152,10 @@
   .primary{
     border:0;border-radius:999px;cursor:pointer;
     padding:12px 28px;font-size:14px;letter-spacing:.12em;font-family:var(--serif);
-    color:#f4fff8;background:linear-gradient(135deg,#18a86c,#5fd394);
-    box-shadow:0 10px 30px rgba(24,168,108,.32);transition:transform .25s ease,box-shadow .25s ease;
+    color:#fbfff9;background:linear-gradient(135deg,#2f6a50,#7aa96f);
+    box-shadow:0 10px 30px rgba(27,74,53,.36);transition:transform .25s ease,box-shadow .25s ease;
   }
-  .primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(24,168,108,.44)}
+  .primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(27,74,53,.48)}
   .primary.done{background:transparent;color:var(--w);box-shadow:none}
   .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px;animation:rise .9s .45s both}
   .ghost{
@@ -175,7 +165,7 @@
     backdrop-filter:blur(10px);transition:color .25s,background .25s,transform .25s;
   }
   html[data-theme="light"] .ghost{background:rgba(255,255,255,.72);box-shadow:0 6px 18px rgba(110,80,50,.12)}
-  .ghost:hover{color:var(--w);background:rgba(126,214,168,.16);transform:translateY(-2px)}
+  .ghost:hover{color:var(--w);background:rgba(214,228,206,.16);transform:translateY(-2px)}
   .act-label{
     width:100%;margin-top:0;font-size:11px;letter-spacing:.28em;color:var(--w);opacity:.85;
     display:flex;align-items:center;gap:12px;justify-content:center;
@@ -225,15 +215,15 @@
     position:relative;width:100%;height:420px;margin-top:20px;border-radius:24px;overflow:hidden;
     border:1px solid var(--line);isolation:isolate;animation:rise .6s both;
     background:
-      radial-gradient(ellipse 70% 50% at 50% 100%,rgba(96,206,150,.22),transparent 72%),
-      radial-gradient(ellipse 60% 45% at 18% 12%,rgba(72,150,140,.16),transparent 70%),
-      linear-gradient(180deg,rgba(4,12,9,.94) 0%,rgba(9,26,20,.92) 55%,rgba(18,38,30,.9) 100%);
+      radial-gradient(ellipse 70% 50% at 50% 100%,rgba(160,206,170,.24),transparent 72%),
+      radial-gradient(ellipse 60% 45% at 18% 12%,rgba(120,148,214,.16),transparent 70%),
+      linear-gradient(180deg,rgba(5,10,22,.94) 0%,rgba(12,23,46,.92) 55%,rgba(24,32,52,.9) 100%);
     box-shadow:inset 0 0 80px rgba(0,0,0,.35);
   }
   html[data-theme="light"] .lamp-sky{
     background:
-      radial-gradient(ellipse 70% 50% at 50% 100%,rgba(120,220,170,.28),transparent 72%),
-      linear-gradient(180deg,rgba(28,52,44,.94) 0%,rgba(26,54,46,.92) 55%,rgba(44,72,58,.9) 100%);
+      radial-gradient(ellipse 70% 50% at 50% 100%,rgba(160,206,170,.3),transparent 72%),
+      linear-gradient(180deg,rgba(58,49,74,.94) 0%,rgba(49,58,86,.92) 55%,rgba(78,66,72,.9) 100%);
     box-shadow:inset 0 0 60px rgba(0,0,0,.18);
   }
   .lamp-sky::before{
@@ -301,15 +291,15 @@
   .lamp-pop{
     position:absolute;left:50%;bottom:44px;transform:translateX(-50%) translateY(8px);z-index:6;
     width:min(86%,360px);padding:16px 18px 14px;border-radius:16px;text-align:left;
-    background:rgba(10,26,20,.92);border:1px solid rgba(140,226,176,.3);
+    background:rgba(16,25,42,.92);border:1px solid rgba(232,188,130,.3);
     box-shadow:0 18px 46px rgba(0,0,0,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     opacity:0;pointer-events:none;transition:opacity .28s ease,transform .28s ease;
   }
-  html[data-theme="light"] .lamp-pop{background:rgba(248,255,251,.96);border-color:rgba(15,138,91,.28)}
+  html[data-theme="light"] .lamp-pop{background:rgba(255,251,244,.96);border-color:rgba(156,95,52,.28)}
   .lamp-pop.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
   .lamp-pop__text{font-family:var(--serif);font-size:15px;line-height:1.9;letter-spacing:.04em;color:#f5ede0;padding-right:18px}
   html[data-theme="light"] .lamp-pop__text{color:#3b2f26}
-  .lamp-pop__name{margin-top:8px;font-size:11px;letter-spacing:.12em;color:#a8e8c4;text-align:right}
+  .lamp-pop__name{margin-top:8px;font-size:11px;letter-spacing:.12em;color:#bfe3cd;text-align:right}
   html[data-theme="light"] .lamp-pop__name{color:#9c5f34}
   .lamp-pop__close{
     position:absolute;right:8px;top:6px;width:28px;height:28px;border-radius:50%;border:0;cursor:pointer;
@@ -336,22 +326,23 @@
   /* ---------- 点亮第一束光：光核 / 光波 / 金色射线 / 晨曦 ---------- */
   body.arrived .bg{
     background:
-      radial-gradient(ellipse 78% 48% at 50% 106%,rgba(72,200,140,.42),transparent 70%),
-      radial-gradient(ellipse 56% 40% at 14% 14%,rgba(70,150,160,.26),transparent 72%),
-      linear-gradient(180deg,#07150f 0%,#0e2a20 40%,#174434 70%,#2f7a58 100%);
+      radial-gradient(ellipse 92% 60% at 50% 106%,rgba(178,224,190,.42),transparent 70%),
+      radial-gradient(ellipse 62% 44% at 20% 20%,rgba(240,214,140,.18),transparent 72%),
+      repeating-linear-gradient(0deg,transparent 0 66px,rgba(255,255,255,.035) 66px 67px),
+      linear-gradient(180deg,#11241d 0%,#254536 42%,#447059 74%,#a4c4a9 100%);
   }
   html[data-theme="light"] body.arrived .bg{
     background:
-      radial-gradient(92% 60% at 50% 106%,rgba(120,220,168,.45),transparent 70%),
-      linear-gradient(180deg,#f9fdfa 0%,#eafaf0 55%,#d6f2e1 100%);
+      radial-gradient(92% 60% at 50% 106%,rgba(150,206,170,.46),transparent 70%),
+      linear-gradient(180deg,#fbfefa 0%,#edf8f0 55%,#d9ece0 100%);
   }
   body.arrived .card{
-    box-shadow:0 24px 60px rgba(0,0,0,.3),0 0 64px rgba(110,214,160,.3);
-    border-color:rgba(140,226,176,.58);
+    box-shadow:0 24px 60px rgba(0,0,0,.3),0 0 64px rgba(170,220,190,.28);
+    border-color:rgba(190,228,200,.58);
     transition:box-shadow 1.4s ease,border-color 1.4s ease;
   }
   body.arrived .cd-done{animation:doneGlow 2.6s ease-in-out infinite}
-  @keyframes doneGlow{0%,100%{text-shadow:0 0 0 rgba(111,207,159,0)}50%{text-shadow:0 0 22px rgba(200,245,220,.85)}}
+  @keyframes doneGlow{0%,100%{text-shadow:0 0 0 rgba(214,228,206,0)}50%{text-shadow:0 0 22px rgba(255,214,150,.85)}}
   /* ---------- 时间锁 / 年后祝福 / 测试入口 ---------- */
   .lock-mask{
     position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
@@ -360,38 +351,38 @@
   .lock-mask.show{display:flex;animation:fade .28s ease}
   .lock-card{
     width:min(400px,100%);text-align:center;padding:36px 28px 30px;border-radius:22px;
-    background:linear-gradient(160deg,rgba(14,34,28,.97),rgba(9,22,18,.98));
-    border:1px solid rgba(111,207,159,.4);box-shadow:0 28px 80px rgba(0,0,0,.55);
+    background:linear-gradient(160deg,rgba(26,38,60,.97),rgba(16,24,40,.98));
+    border:1px solid rgba(214,228,206,.4);box-shadow:0 28px 80px rgba(0,0,0,.55);
   }
   .lock-icon{
     width:64px;height:64px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;
-    background:rgba(126,214,168,.12);border:1px solid rgba(126,214,168,.32);color:#6fcf9f;
+    background:rgba(214,228,206,.12);border:1px solid rgba(214,228,206,.32);color:#d8a46a;
     user-select:none;-webkit-user-select:none;
   }
   .lock-mask.show .lock-icon{animation:shake .55s ease}
-  .late-mask .lock-card{border-color:rgba(180,240,208,.62);box-shadow:0 28px 90px rgba(0,0,0,.5),0 0 60px rgba(110,214,160,.22)}
-  .late-mask .lock-icon{background:rgba(180,240,208,.16);border-color:rgba(180,240,208,.5);animation:latePulse 2.4s ease-in-out infinite}
+  .late-mask .lock-card{border-color:rgba(255,214,158,.62);box-shadow:0 28px 90px rgba(0,0,0,.5),0 0 60px rgba(240,180,116,.22)}
+  .late-mask .lock-icon{background:rgba(255,214,158,.16);border-color:rgba(255,214,158,.5);animation:latePulse 2.4s ease-in-out infinite}
   .lock-card h3{font-family:var(--serif);font-size:21px;font-weight:400;letter-spacing:.14em;color:#f6efe3;margin-bottom:14px}
   .lock-card p{font-family:var(--serif);font-size:14px;line-height:2;color:rgba(233,228,220,.8)}
-  .lock-card p strong{color:#a8e8c4;font-weight:500}
-  .lock-clock{margin:20px 0 22px;font-size:13px;letter-spacing:.12em;color:#6fcf9f;font-variant-numeric:tabular-nums}
+  .lock-card p strong{color:#bfe3cd;font-weight:500}
+  .lock-clock{margin:20px 0 22px;font-size:13px;letter-spacing:.12em;color:#d8a46a;font-variant-numeric:tabular-nums}
   .lock-close{
     font-size:13px;letter-spacing:.14em;padding:10px 30px;border-radius:999px;cursor:pointer;
-    background:linear-gradient(135deg,#6fcf9f,#2f9d6c);color:#1a1a1a;border:none;font-weight:600;
+    background:linear-gradient(135deg,#d8a46a,#c48459);color:#1a1a1a;border:none;font-weight:600;
   }
   .lock-close:hover{filter:brightness(1.08)}
-  .test-gate{display:none;margin-top:18px;padding-top:16px;border-top:1px solid rgba(126,214,168,.18)}
+  .test-gate{display:none;margin-top:18px;padding-top:16px;border-top:1px solid rgba(214,228,206,.18)}
   .test-gate.show{display:block}
   .test-gate input{
     width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;
-    border:1px solid rgba(126,214,168,.3);background:rgba(6,20,15,.7);
+    border:1px solid rgba(214,228,206,.3);background:rgba(9,15,28,.7);
     color:#f6efe3;font-size:13px;outline:none;text-align:center;letter-spacing:.06em;
   }
-  .test-gate input:focus{border-color:#6fcf9f}
+  .test-gate input:focus{border-color:#d8a46a}
   .test-gate .test-choice{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
   .test-gate .test-choice button{
     padding:9px 6px;border-radius:10px;cursor:pointer;font-size:11px;letter-spacing:.04em;
-    border:1px solid rgba(126,214,168,.35);background:rgba(126,214,168,.14);color:#a8e8c4;
+    border:1px solid rgba(214,228,206,.35);background:rgba(214,228,206,.14);color:#bfe3cd;
   }
   .test-gate .test-tip{font-size:10px;color:rgba(233,228,220,.48);margin-top:9px;line-height:1.6}
   .test-msg{font-size:11px;color:#e6a89a;min-height:16px;margin-top:6px}
@@ -399,11 +390,11 @@
     display:none;position:fixed;left:16px;bottom:64px;z-index:80;
     padding:7px 11px;border-radius:999px;cursor:pointer;user-select:none;
     background:rgba(16,24,40,.74);border:0;
-    color:#a8e8c4;font-size:11px;letter-spacing:.05em;box-shadow:0 8px 24px rgba(0,0,0,.35);
+    color:#bfe3cd;font-size:11px;letter-spacing:.05em;box-shadow:0 8px 24px rgba(0,0,0,.35);
   }
   .test-badge.show{display:block}
   @keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}45%{transform:rotate(7deg)}70%{transform:rotate(-4deg)}}
-  @keyframes latePulse{0%,100%{box-shadow:0 0 0 0 rgba(180,240,208,.35);transform:scale(1)}50%{box-shadow:0 0 0 14px rgba(180,240,208,0);transform:scale(1.06)}}
+  @keyframes latePulse{0%,100%{box-shadow:0 0 0 0 rgba(255,214,158,.35);transform:scale(1)}50%{box-shadow:0 0 0 14px rgba(255,214,158,0);transform:scale(1.06)}}
   @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
   @keyframes fade{from{opacity:0}to{opacity:1}}
   @media(max-width:540px){
@@ -433,75 +424,41 @@
     .fortune{margin-top:14px;min-height:150px}
     .lamp-pop{bottom:30px;padding:12px 16px 10px}
   }
-  /* ---------- 第二幕 · 初中四科（星火元素：科目标签 + 从…到…对比） ---------- */
-  .spk-chip{
-    display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:5px 12px 5px 6px;border-radius:999px;
-    background:rgba(126,214,168,.12);border:1px solid rgba(126,214,168,.32);
-    font-size:11px;letter-spacing:.16em;color:var(--w);animation:rise .9s .08s both;
+  /* ---------- 第二幕 · 语数英三科剪影 ---------- */
+  .subjects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;margin-top:18px}
+  .subj{
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+    padding:22px 18px 20px;border-radius:20px;background:var(--card);
+    border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    box-shadow:0 16px 40px rgba(0,0,0,.24);animation:rise .7s both;
   }
-  .spk-chip__logo{
-    display:inline-grid;place-items:center;padding:3px 7px;border-radius:999px;
-    background:linear-gradient(135deg,#18a86c,#5fd394);color:#06231a;
-    font-family:Georgia,serif;font-size:11px;font-weight:700;letter-spacing:.06em;
+  .subj:nth-child(2){animation-delay:.12s}
+  .subj:nth-child(3){animation-delay:.24s}
+  .subj__ico{
+    width:54px;height:54px;margin-bottom:12px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+    font-family:var(--serif);font-size:23px;color:#173226;background:linear-gradient(135deg,#f2dc9a,#a3dcc0);
+    box-shadow:0 8px 18px rgba(0,0,0,.22);
   }
-  .spk-brand{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:7px 14px 7px 10px;border-radius:14px;background:rgba(255,255,255,.94);box-shadow:0 8px 24px rgba(0,0,0,.20);animation:rise .9s .2s both}
-  .spk-brand__logo{display:block;height:25px;width:auto;flex:0 0 auto}
-  .spk-brand__divider{width:1px;height:22px;background:rgba(15,61,46,.16);flex:0 0 auto}
-  .spk-brand__en{font-family:Georgia,"Times New Roman",serif;font-size:9.5px;line-height:1.45;letter-spacing:.12em;color:#0f3d2e;text-align:left;white-space:nowrap}
-  .spk-brand__en em{display:block;font-style:normal;font-weight:700;font-size:11px;letter-spacing:.18em;color:#12855a}
-  .spk-foot{display:flex;align-items:center;justify-content:center;gap:8px}
-  .spk-foot__logo{display:block;height:18px;width:auto;filter:brightness(1.6) saturate(1.05)}
-  html[data-theme="light"] .spk-foot__logo{filter:none}
-  .spk-subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;margin-top:18px}
-  .spk-sub{
-    padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    box-shadow:0 16px 38px rgba(0,0,0,.24);text-align:left;animation:rise .7s both;
-  }
-  .spk-sub:nth-child(2){animation-delay:.1s}
-  .spk-sub:nth-child(3){animation-delay:.2s}
-  .spk-sub:nth-child(4){animation-delay:.3s}
-  .spk-sub__head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-  .spk-sub__ico{
-    width:38px;height:38px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;
-    font-family:var(--serif);font-size:18px;color:#0c2a1d;
-    background:linear-gradient(135deg,#b8f0cf,#4cc48e);box-shadow:0 6px 16px rgba(24,168,108,.26);
-  }
-  .spk-sub__name{font-family:var(--serif);font-size:clamp(19px,3vw,23px);letter-spacing:.12em;color:var(--w)}
-  .spk-sub__tag{
-    margin-left:auto;font-size:10px;letter-spacing:.16em;color:var(--fg-dim);
-    border:1px solid var(--line);padding:3px 8px;border-radius:999px;
-  }
-  .spk-line{
-    display:flex;gap:8px;align-items:flex-start;
-    font-family:var(--serif);font-size:clamp(14px,2.1vw,16px);line-height:1.8;
-  }
-  .spk-line + .spk-line{margin-top:6px}
-  .spk-line .k{
-    flex:0 0 auto;margin-top:4px;padding:0 5px;border-radius:5px;border:1px solid var(--line);
-    font-size:11px;line-height:1.6;letter-spacing:.06em;color:var(--w);
-  }
-  .spk-before{color:var(--fg-dim);text-decoration:line-through;text-decoration-color:rgba(90,200,140,.5);text-decoration-thickness:1px}
-  .spk-after{color:var(--fg)}
-  .spk-after b{font-weight:400;color:var(--w)}
-  .spk-foot{margin-top:22px;font-family:var(--serif);font-size:12px;letter-spacing:.2em;color:var(--fg-dim)}
-  html[data-theme="light"] .spk-sub__ico{color:#0c2a1d}
+  .subj__name{font-family:var(--serif);font-size:clamp(21px,3.6vw,27px);letter-spacing:.14em;color:var(--w)}
+  .subj__sub{font-size:12px;letter-spacing:.16em;color:var(--fg-dim);margin-top:6px}
+  .subj__body{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
+  .subj p{font-family:var(--serif);font-size:clamp(15px,2.4vw,16.5px);line-height:1.95;color:var(--fg-soft);margin-top:12px;text-align:left;width:100%}
+  html[data-theme="light"] .subj__ico{color:#1f3d2e}
   @media(max-width:720px){
-    .spk-subjects{grid-template-columns:1fr;gap:8px;margin-top:10px}
-    .spk-sub{padding:10px 13px;border-radius:15px}
-    .spk-sub__head{gap:8px;margin-bottom:5px}
-    .spk-sub__ico{width:32px;height:32px;font-size:15px;border-radius:9px}
-    .spk-sub__name{font-size:19px}
-    .spk-sub__tag{display:none}
-    .spk-line{font-size:14px;line-height:1.66;gap:6px}
-    .spk-line + .spk-line{margin-top:2px}
-    .spk-line .k{margin-top:2px;font-size:10px}
+    .subjects{grid-template-columns:1fr;gap:8px;margin-top:10px}
+    .subj{flex-direction:row;align-items:flex-start;text-align:left;padding:11px 14px;border-radius:15px}
+    .subj__ico{width:44px;height:44px;margin:0 12px 0 0;font-size:19px}
+    .subj__body{align-items:flex-start}
+    .subj__name{font-size:20px}
+    .subj__sub{margin-top:3px;font-size:11px}
+    .subj p{margin-top:5px;font-size:14.5px;line-height:1.72}
   }
   @media(max-height:780px) and (min-width:721px){
-    .spk-subjects{margin-top:12px;gap:12px}
-    .spk-sub{padding:14px 16px;border-radius:15px}
-    .spk-sub__ico{width:34px;height:34px;font-size:16px}
-    .spk-line{font-size:14px;line-height:1.75}
+    .subjects{margin-top:12px;gap:12px}
+    .subj{padding:16px 14px;border-radius:16px}
+    .subj__ico{width:44px;height:44px;font-size:19px;margin-bottom:8px}
+    .subj__name{font-size:21px}
+    .subj p{font-size:14px;line-height:1.8;margin-top:8px}
   }
 
   /* ---------- 第四幕 · 一封信 ---------- */
@@ -584,7 +541,7 @@
 
   /* ---------- 课堂小抄 / 课本里的一页 ---------- */
   .book-note-btn{margin-top:10px;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--w);font-family:var(--sans);font-size:12px;letter-spacing:.06em;line-height:1.2;cursor:pointer;transition:background .2s ease,border-color .2s ease}
-  .book-note-btn:hover{background:rgba(126,214,168,.12);border-color:var(--w)}
+  .book-note-btn:hover{background:rgba(216,164,106,.12);border-color:var(--w)}
   .book-note-mask{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,10,20,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
   .book-note-mask.show{display:flex;animation:fade .25s ease}
   .book-note-card{position:relative;width:min(560px,100%);max-height:86svh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:24px 20px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--fg);box-shadow:0 24px 70px rgba(0,0,0,.46);text-align:left;box-sizing:border-box}
@@ -601,15 +558,15 @@
   .book-note-pane .bn-head b{display:block;font-family:var(--serif);font-size:18px;letter-spacing:.06em;color:var(--fg)}
   .book-note-pane .bn-head i{display:block;font-style:normal;margin-top:2px;font-size:11px;letter-spacing:.08em;color:var(--fg-dim)}
   .book-note-pane .bn-lead{margin-top:12px;font-size:13px;line-height:1.85;color:var(--fg-soft)}
-  .book-note-pane .bn-f{font-family:Georgia,"Times New Roman",serif;font-size:13px;line-height:1.9;color:var(--fg);background:rgba(126,214,168,.10);border-left:2px solid var(--w);border-radius:6px;padding:8px 10px;margin:8px 0;overflow-wrap:anywhere}
+  .book-note-pane .bn-f{font-family:Georgia,"Times New Roman",serif;font-size:13px;line-height:1.9;color:var(--fg);background:rgba(216,164,106,.10);border-left:2px solid var(--w);border-radius:6px;padding:8px 10px;margin:8px 0;overflow-wrap:anywhere}
   .book-note-pane .bn-f.inline{display:inline-block;padding:1px 7px;margin:0 2px;vertical-align:middle;line-height:1.55}
   .book-note-pane .bn-foot{margin-top:16px;padding-top:10px;border-top:1px dashed var(--line);font-size:11px;letter-spacing:.08em;color:var(--fg-dim)}
   .xn-trap{display:grid;gap:8px;margin-top:8px}
-  .xn-trap>div{display:flex;gap:10px;align-items:baseline;padding:8px 12px;border-radius:10px;background:rgba(126,214,168,.08);border:1px solid var(--line)}
+  .xn-trap>div{display:flex;gap:10px;align-items:baseline;padding:8px 12px;border-radius:10px;background:rgba(255,166,122,.08);border:1px solid var(--line)}
   .xn-trap b{flex:0 0 auto;font-family:var(--serif);font-size:18px;color:var(--w);font-weight:400}
   .xn-trap span{font-size:12.5px;line-height:1.75;color:var(--fg-soft)}
   .xn-words{list-style:none!important;padding:0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin-top:6px!important}
-  .xn-words li{margin:0!important;padding:6px 8px;border-radius:8px;background:rgba(126,214,168,.06);font-size:12px;line-height:1.6}
+  .xn-words li{margin:0!important;padding:6px 8px;border-radius:8px;background:rgba(216,164,106,.06);font-size:12px;line-height:1.6}
   .xn-words li b{display:block;font-family:Georgia,serif;font-size:12.5px;color:var(--w)}
   .xn-words li .ph{display:block;font-family:Georgia,serif;font-size:11px;color:var(--fg-dim)}
   .pn-times{padding:10px 12px;border-radius:12px;background:rgba(214,228,206,.08);border:1px solid var(--line);margin-top:6px}
@@ -670,8 +627,7 @@
     <div class="pane">
       <div class="eyebrow">2027 · NEW YEAR</div>
       <h1>老师们，新年快乐</h1>
-      <div class="spk-brand"><img class="spk-brand__logo" src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/NewYearSpark/spark-logo.png?v=20270102092819" alt="星火网校" onerror="this.onerror=null;this.src='spark-logo.png?v=20270102092819'"><span class="spk-brand__divider"></span><span class="spk-brand__en">SPARK EDUCATION<em>初中网校</em></span></div>
-      <p class="to-name">致 <strong id="toName">星火网校的老师们</strong></p>
+      <p class="to-name">致 <strong id="toName">教过我的小学老师们</strong></p>
       <div class="countdown" id="countdown" aria-label="距离 2027 年倒计时">
         <div class="cd-item"><div class="cd-num" id="cd-d">--</div><div class="cd-label">天</div></div>
         <div class="cd-sep">·</div>
@@ -684,7 +640,7 @@
       <div class="cd-done">✦ 2027 已经到了，愿老师们一切顺遂 ✦</div>
       <section class="card">
         <div class="quote-mark">“</div>
-        <p class="blessing" id="blessing">初中那几年，是你们在屏幕那头把题一道道讲明白；现在我已经上了高中，还是想跟你们说声谢谢。</p>
+        <p class="blessing" id="blessing">语文给了我文学底蕴，数学让我看见世界的奥妙，英语让我敢开口说出远方。</p>
         <button class="primary" id="lightBtn" type="button">点亮新年的第一束光 ✦</button>
       </section>
       <p class="flow-hint">灯亮之后，会一幕一幕带你往下走</p>
@@ -694,55 +650,58 @@
   <section class="step" data-step="1" aria-label="第一幕 · 一场烟花">
     <div class="pane">
       <div class="act-label">第一幕 · 一场烟花</div>
-      <h2 class="step-title">这一场烟花，写给星火网校的你们</h2>
+      <h2 class="step-title">这一场烟花，写给小学的你们</h2>
       <section class="show-box">
         <div class="star">✦ ✧ ✦</div>
-        <p>初中那几年，晚自习后的那节网课，是你们在屏幕那头陪我把题一道道啃下来。<br>这一次，换我们把一句话放上夜空——<br><strong>老师们，新年快乐。</strong></p>
+        <p>你们教我们认字、算数，也教我们勇敢举手。<br>这一次，换我们把一句话放上夜空——<br><strong>老师们，新年快乐。</strong></p>
         <button class="primary" id="showBtn" type="button">✦ 放一场烟花</button>
         <div class="note">演完会自动进入下一幕 · 也可点右上角跳过</div>
       </section>
     </div>
   </section>
 
-  <section class="step" data-step="2" aria-label="第二幕 · 初中四科">
+  <section class="step" data-step="2" aria-label="第二幕 · 三科剪影">
     <div class="pane">
-      <div class="act-label">第二幕 · 初中四科</div>
-      <h2 class="step-title">初中四门课，四盏小灯</h2>
-      <section class="spk-subjects" aria-label="数学、物理、化学、英语">
-        <article class="spk-sub">
-          <div class="spk-sub__head"><span class="spk-sub__ico">数</span><span class="spk-sub__name">数学</span><span class="spk-sub__tag">MATH</span></div>
-          <div class="spk-line"><span class="k">从</span><span class="spk-before">看到函数图像就发懵</span></div>
-          <div class="spk-line"><span class="k">到</span><span class="spk-after"><b>图像、性质、最值</b>，看一眼就有思路</span></div>
-          <button class="book-note-btn" type="button" data-note="math">✦ 二次函数 · 课堂小抄</button>
+      <div class="act-label">第二幕 · 三科剪影</div>
+      <h2 class="step-title">语数英，你们各点亮了一盏灯</h2>
+      <section class="subjects" aria-label="语文、数学、英语">
+        <article class="subj">
+          <div class="subj__ico">文</div>
+          <div class="subj__body">
+            <div class="subj__name">语文</div>
+            <div class="subj__sub">文学底蕴</div>
+            <p>从拼音、生字到一篇篇课文，你们带我们把汉字读出了声音，也读出了温度。那些背过的诗、抄过的好句子，慢慢成了我心里的一点文学底蕴。</p>
+            <button class="book-note-btn" type="button" data-note="chinese">✦ 语文课本里的一页</button>
+          </div>
         </article>
-        <article class="spk-sub">
-          <div class="spk-sub__head"><span class="spk-sub__ico">物</span><span class="spk-sub__name">物理</span><span class="spk-sub__tag">PHYS</span></div>
-          <div class="spk-line"><span class="k">从</span><span class="spk-before">电路图一复杂就乱</span></div>
-          <div class="spk-line"><span class="k">到</span><span class="spk-after"><b>串并联、动态电路</b>，一步步拆开算</span></div>
-          <button class="book-note-btn" type="button" data-note="phys">✦ 动态电路 · 课堂小抄</button>
+        <article class="subj">
+          <div class="subj__ico">数</div>
+          <div class="subj__body">
+            <div class="subj__name">数学</div>
+            <div class="subj__sub">探究奥妙</div>
+            <p>你们把一道道难题拆成小台阶，等我们自己迈上去。从算式到图形，是你们让我第一次发现，数字和图形背后藏着一个有秩序的、奇妙的数学世界。</p>
+            <button class="book-note-btn" type="button" data-note="math">✦ 数学课本里的一页</button>
+          </div>
         </article>
-        <article class="spk-sub">
-          <div class="spk-sub__head"><span class="spk-sub__ico">化</span><span class="spk-sub__name">化学</span><span class="spk-sub__tag">CHEM</span></div>
-          <div class="spk-line"><span class="k">从</span><span class="spk-before">方程式配平靠死记</span></div>
-          <div class="spk-line"><span class="k">到</span><span class="spk-after"><b>酸碱盐有规律</b>，复分解先看条件</span></div>
-          <button class="book-note-btn" type="button" data-note="chem">✦ 酸碱盐 · 课堂小抄</button>
-        </article>
-        <article class="spk-sub">
-          <div class="spk-sub__head"><span class="spk-sub__ico">英</span><span class="spk-sub__name">英语</span><span class="spk-sub__tag">ENG</span></div>
-          <div class="spk-line"><span class="k">从</span><span class="spk-before">完形阅读全靠语感</span></div>
-          <div class="spk-line"><span class="k">到</span><span class="spk-after"><b>时态、从句、上下文</b>，有章法地选</span></div>
-          <button class="book-note-btn" type="button" data-note="eng">✦ 宾语从句 · 课堂小抄</button>
+        <article class="subj">
+          <div class="subj__ico">英</div>
+          <div class="subj__body">
+            <div class="subj__name">英语</div>
+            <div class="subj__sub">学科自信</div>
+            <p>从不敢开口到愿意举手，是你们先说了那句「你读得很好」。后来我敢在课堂上读单词、敢完整地说一句话，那份学科自信，是你们给的。</p>
+            <button class="book-note-btn" type="button" data-note="english">✦ 英语课本里的一页</button>
+          </div>
         </article>
       </section>
       <button class="step-next" id="nextSubject" type="button">继续 · 说说我的近况 →</button>
-      <p class="flow-hint">这一页会停留片刻 · 点开课堂小抄会停下自动翻页</p>
+      <p class="flow-hint">这一页会停留片刻 · 点开课本小页会停下自动翻页</p>
     </div>
   </section>
 
     <section class="step" data-step="3" aria-label="第三幕 · 我的近况">
     <div class="pane">
       <div class="act-label">第三幕 · 我的近况</div>
-      <h2 class="step-title">初中打下的底子，还在用</h2>
+      <h2 class="step-title">长大了些，说说现在的我</h2>
       <section class="now" aria-label="我的近况：今年的获奖与现在的成绩">
         <div class="now-grid">
           <article class="now-card">
@@ -759,11 +718,11 @@
           </article>
         </div>
         <div class="now-photos">
-          <figure class="now-photo"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/preview_assets/now/award-demo.jpg?v=20270102092819" alt="比赛现场演示智能交互机器人" loading="lazy" onerror="this.onerror=null;this.src='../preview_assets/now/award-demo.jpg?v=20270102092819'"><figcaption>现场演示</figcaption></figure>
-          <figure class="now-photo"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/preview_assets/now/award-stage.jpg?v=20270102092819" alt="第 42 届肇庆市青少年科技创新大赛颁奖典礼" loading="lazy" onerror="this.onerror=null;this.src='../preview_assets/now/award-stage.jpg?v=20270102092819'"><figcaption>颁奖典礼</figcaption></figure>
-          <figure class="now-photo medal"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/preview_assets/now/award-medal.jpg?v=20270102092819" alt="大赛二等奖奖牌" loading="lazy" onerror="this.onerror=null;this.src='../preview_assets/now/award-medal.jpg?v=20270102092819'"><figcaption>二等奖奖牌</figcaption></figure>
+          <figure class="now-photo"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/preview_assets/now/award-demo.jpg?v=20270102092819" alt="比赛现场演示智能交互机器人" loading="lazy" onerror="this.onerror=null;this.src='../../preview_assets/now/award-demo.jpg?v=20270102092819'"><figcaption>现场演示</figcaption></figure>
+          <figure class="now-photo"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/preview_assets/now/award-stage.jpg?v=20270102092819" alt="第 42 届肇庆市青少年科技创新大赛颁奖典礼" loading="lazy" onerror="this.onerror=null;this.src='../../preview_assets/now/award-stage.jpg?v=20270102092819'"><figcaption>颁奖典礼</figcaption></figure>
+          <figure class="now-photo medal"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/preview_assets/now/award-medal.jpg?v=20270102092819" alt="大赛二等奖奖牌" loading="lazy" onerror="this.onerror=null;this.src='../../preview_assets/now/award-medal.jpg?v=20270102092819'"><figcaption>二等奖奖牌</figcaption></figure>
         </div>
-        <p class="now-tail">网课那头的你们，把初中的路铺得很稳。</p>
+        <p class="now-tail">小时候你们教下的习惯，到现在还在用。</p>
       </section>
       <button class="step-next" id="nextNow" type="button">继续 · 读一封信 →</button>
       <p class="flow-hint">这一页会停留片刻 · 看完自动进入下一幕</p>
@@ -775,14 +734,14 @@
       <div class="act-label">第四幕 · 一封信</div>
       <h2 class="step-title">写给老师们的一封信</h2>
       <article class="t-letter">
-        <div class="to">敬爱的星火网校老师们：</div>
+        <div class="to">亲爱的老师们：</div>
         <p>展信安。</p>
-        <p>又到年末了。想起初中的那些晚上，写完学校的作业，还要打开电脑上你们的一节课：屏幕那头是你们的声音和板书，这头是我摊开的草稿纸，和一杯已经凉了的牛奶。</p>
-        <p>谢谢你们陪我走过初中。那时候的我，数学看到函数图像就发怵，物理的电路图一复杂就发懵，化学方程式总也配不平，英语的完形填空全靠语感。是你们一节课一节课地把这些拆开，讲到我终于听懂，也讲到我开始愿意自己动笔。</p>
-        <p>后来我考上了高中，课业更重了，可你们教的方法还一直在用：先看清条件再动笔，把复杂的过程一段一段拆开，遇到不会的题先不慌。这些习惯，比任何一个公式都陪得久。</p>
-        <p>现在已经不在网校上课了，但偶尔还是会想起网课上的那句「听懂了吗」。谢谢你们在那几年里，愿意隔着屏幕把一道题讲第三遍、第四遍。</p>
-        <p>新的一年，愿你们少排几节晚课，多一点自己的时间；愿嗓子一直清亮，愿屏幕那头讲过的每一句话，都能落到一个孩子心里。</p>
-        <p class="noindent">祝你们新年快乐，万事顺遂。</p>
+        <p>又是一年岁末。离开小学已经很久了，可每次路过校门口，还是会想起那间教室里的粉笔字、黑板报和午后的读书声。</p>
+        <p>谢谢你们教我语文。从拼音和生字开始，你们带我把一篇篇课文读出声音、读出味道。那些背过的古诗、抄过的好句子，慢慢变成了我心里的一点文学底蕴。</p>
+        <p>谢谢你们教我数学。你们总把难题拆成一个个小台阶，等我们自己迈上去，让我第一次知道，数字和图形背后藏着一个有秩序的、奇妙的数学世界。</p>
+        <p>谢谢你们教我英语。在我最不敢开口的时候，是你们先肯定了我，让我相信自己能学好，也给了我一份很珍贵的学科自信。</p>
+        <p>如今我带着这些往前走，也慢慢明白：好老师们给的，不只是分数和知识，更是往后很多年里都用得上的底气。</p>
+        <p class="noindent">新的一年，愿你们少熬夜，多休息，课堂上总有笑声，桃李年年芬芳。</p>
         <div class="sign">学生 · 丁杨<br>2026 年岁末</div>
       </article>
       <button class="step-next" id="nextLetter" type="button">读完了，继续 →</button>
@@ -815,7 +774,7 @@
       <h2 class="step-title">写一句想对学生说的话</h2>
       <section class="wish-box">
         <p>把一句想对学生说的话放进灯里，看它慢慢升上去。</p>
-        <input id="wishInput" type="text" maxlength="48" placeholder="例如：愿你们在初中的每一步，都走得踏实" autocomplete="off" />
+        <input id="wishInput" type="text" maxlength="48" placeholder="例如：愿你们慢慢长大，每天都开开心心的" autocomplete="off" />
         <input id="wishSign" class="wish-sign" type="text" maxlength="16" placeholder="署名（可不填）" autocomplete="off" />
         <button class="primary" id="wishBtn" type="button">✦ 放一盏心愿灯</button>
         <div class="wish-saved" id="wishSaved"></div>
@@ -846,130 +805,75 @@
   <section class="step" data-step="8" aria-label="尾声 · 把祝福递出去">
     <div class="pane">
       <div class="act-label">尾声 · 把祝福递出去</div>
-      <h2 class="step-title">愿你们讲过的每一道题，都变成我们往前走的底气</h2>
-      <p class="step-sub">这一页的烟花会记得你们来过。<br>把链接递给曾经一起上网课的同学，让灯海再多一盏灯。</p>
+      <h2 class="step-title">愿你们讲台上的每一年，都有光落下来</h2>
+      <p class="step-sub">这一页的烟花会记得你们来过。<br>把链接递给下一位同学，让灯海再多一盏灯。</p>
       <div class="actions">
         <button class="ghost" id="againBtn" type="button">再看一场烟花 ✦</button>
         <button class="ghost" id="copyBtn" type="button">复制这份祝福的链接</button>
       </div>
       <p class="foot">—— <strong id="fromName">你们的学生</strong> ——</p>
-      <p class="spk-foot"><img class="spk-foot__logo" src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/NewYearSpark/spark-logo.png?v=20270102092819" alt="星火网校" onerror="this.onerror=null;this.src='spark-logo.png?v=20270102092819'">星火网校 · 谢谢你们陪我走过初中</p>
     </div>
   </section>
 </main>
 
 
-<div class="book-note-mask" id="bookNoteMask" role="dialog" aria-modal="true" aria-label="学科课堂小抄">
+<div class="book-note-mask" id="bookNoteMask" role="dialog" aria-modal="true" aria-label="小学六年级课本里的一页">
   <div class="book-note-card">
     <button class="book-note-close" id="bookNoteClose" type="button" aria-label="关闭">×</button>
-    <div class="book-note-pane" data-note="math" hidden>
-      <div class="bn-head"><span class="ico">数</span><span><b>数学 · 二次函数</b><i>初中数学的压轴常客</i></span></div>
-      <p class="bn-lead">形如 <span class="bn-f inline">y = ax² + bx + c（a ≠ 0）</span> 的函数，图像是一条抛物线；开口方向、对称轴、顶点、最值，全都藏在几个系数里。</p>
-      <h4>① 三种形式</h4>
-      <ul>
-        <li>一般式：<span class="bn-f inline">y = ax² + bx + c</span></li>
-        <li>顶点式：<span class="bn-f inline">y = a(x − h)² + k</span>，顶点 (h, k)，对称轴 x = h</li>
-        <li>交点式：<span class="bn-f inline">y = a(x − x₁)(x − x₂)</span>，与 x 轴交于 (x₁, 0)、(x₂, 0)</li>
-      </ul>
-      <h4>② 配方与顶点公式</h4>
-      <p class="bn-f">y = ax² + bx + c = a(x + b/2a)² + (4ac − b²)/4a</p>
-      <p>顶点 <span class="bn-f inline">(−b/2a, (4ac − b²)/4a)</span>，对称轴 <span class="bn-f inline">x = −b/2a</span>。</p>
-      <h4>③ 系数看图像</h4>
-      <ul>
-        <li><b>a</b> 定开口：a &gt; 0 向上，有最小值；a &lt; 0 向下，有最大值。</li>
-        <li><b>a、b</b> 定对称轴：对称轴在 y 轴左侧 ⇔ a、b 同号（「左同右异」）。</li>
-        <li><b>c</b> 定与 y 轴的交点：(0, c)。</li>
-        <li><b>Δ = b² − 4ac</b> 定与 x 轴交点个数：&gt; 0 两个，= 0 一个，&lt; 0 没有。</li>
-      </ul>
-      <h4>④ 增减性（a &gt; 0 时）</h4>
-      <p>x &lt; −b/2a 时 y 随 x 增大而减小；x &gt; −b/2a 时 y 随 x 增大而增大。</p>
-      <h4>⑤ 易错提醒</h4>
-      <ul>
-        <li>求最值先看 a 的符号，再看顶点是否在给定区间内；区间最值要比较端点。</li>
-        <li>图像平移：「左加右减（对 x）、上加下减（对 y）」，先化成顶点式再平移。</li>
-        <li>与几何综合：设点坐标 → 用面积或相似列式 → 配方求最值。</li>
-      </ul>
-      <p class="bn-foot">—— 顶点式一写，开口、对称轴、最值全出来了。</p>
-    </div>
-    <div class="book-note-pane" data-note="phys" hidden>
-      <div class="bn-head"><span class="ico">物</span><span><b>物理 · 动态电路分析</b><i>滑动变阻器一动，电表怎么变</i></span></div>
-      <h4>① 第一步：判连接</h4>
-      <ul>
-        <li>电压表当断路（先拿掉），电流表当导线；从电源正极出发走一圈。</li>
-        <li>只有一条路 → 串联；有分叉 → 并联。</li>
-      </ul>
-      <h4>② 第二步：找不变量</h4>
-      <p>电源电压 U 不变、定值电阻 R₀ 不变；滑变阻值一变 → 总电阻 R 变 → 电流 I = U/R 跟着变。</p>
-      <h4>③ 第三步：按顺序推</h4>
-      <ul>
-        <li>串联：R滑 ↑ → R总 ↑ → I ↓ → U₀ = IR₀ ↓ → U滑 = U − U₀ ↑。</li>
-        <li>并联：各支路电压都等于 U 不变；某支路电阻 ↑ → 该支路电流 ↓ → 干路电流 ↓。</li>
-      </ul>
-      <h4>④ 公式速查</h4>
-      <p class="bn-f">I = U/R　串联 R = R₁ + R₂　并联 1/R = 1/R₁ + 1/R₂</p>
-      <p class="bn-f">P = UI = I²R = U²/R　W = Pt = UIt</p>
-      <h4>⑤ 易错提醒</h4>
-      <ul>
-        <li>电表「安全值」：电流不超过量程、电压不超过量程、滑变不超过最大电流，求范围要同时满足。</li>
-        <li>额定功率 vs 实际功率：实际电压变了，按 P = U实²/R 算。</li>
-        <li>开关通断改变电路后，要重新判断串并联，不能沿用原来的结论。</li>
-      </ul>
-      <p class="bn-foot">—— 先判串并联，再找不变量，最后按顺序推。</p>
-    </div>
-    <div class="book-note-pane" data-note="chem" hidden>
-      <div class="bn-head"><span class="ico">化</span><span><b>化学 · 酸碱盐与复分解反应</b><i>初中化学的压轴</i></span></div>
-      <h4>① 复分解反应发生的条件</h4>
-      <p>两种化合物互相交换成分，生成物中<b>有水、气体或沉淀</b>，反应才能发生。</p>
-      <ul>
-        <li>常见气体：CO₂（碳酸盐 + 酸）、NH₃（铵盐 + 碱）。</li>
-      </ul>
-      <h4>② 常见沉淀（记颜色）</h4>
-      <ul>
-        <li>白色：BaSO₄、AgCl（不溶于酸）；CaCO₃、BaCO₃、Mg(OH)₂、Al(OH)₃（溶于酸）。</li>
-        <li>蓝色：Cu(OH)₂；红褐色：Fe(OH)₃。</li>
-      </ul>
-      <h4>③ 溶解性口诀</h4>
-      <p>钾钠铵盐硝酸盐，全部都能溶于水；盐酸盐不溶银；硫酸盐不溶钡；碳酸盐只溶钾钠铵。</p>
-      <h4>④ 酸碱盐的「四类反应」</h4>
-      <ul>
-        <li>酸 + 碱 → 盐 + 水（中和反应）</li>
-        <li>酸 + 盐 → 新酸 + 新盐；碱 + 盐 → 新碱 + 新盐；盐 + 盐 → 两种新盐</li>
-      </ul>
-      <h4>⑤ pH 与指示剂</h4>
-      <p>pH &lt; 7 酸性，= 7 中性，&gt; 7 碱性；石蕊：酸红碱蓝；酚酞：酸无色、碱变红。</p>
-      <h4>⑥ 易错提醒</h4>
-      <ul>
-        <li>检验 CO₃²⁻ 用稀盐酸 + 澄清石灰水；检验 Cl⁻ 用 AgNO₃ 和稀 HNO₃；检验 SO₄²⁻ 用 BaCl₂ 和稀 HNO₃（排除 CO₃²⁻ 干扰）。</li>
-        <li>除杂原则：不增（不引入新杂质）、不减（不减少主要成分）、易分离。</li>
-      </ul>
-      <p class="bn-foot">—— 先看有没有水、气、沉淀，再看有没有新杂质。</p>
-    </div>
-    <div class="book-note-pane" data-note="eng" hidden>
-      <div class="bn-head"><span class="ico">英</span><span><b>英语 · 宾语从句</b><i>就考三件事：连接词、语序、时态</i></span></div>
-      <h4>① 连接词</h4>
-      <ul>
-        <li>陈述句 → that（口语可省略）。</li>
-        <li>一般疑问句 → if / whether（是否）。</li>
-        <li>特殊疑问句 → 原来的疑问词（what / where / when / why / how…）。</li>
-      </ul>
-      <h4>② 语序</h4>
-      <p>一律用<b>陈述语序</b>：主语在前，谓语在后。</p>
-      <p class="bn-f">Could you tell me where the library is?（不是 where is the library）</p>
-      <h4>③ 时态</h4>
-      <ul>
-        <li>主句是现在时 → 从句按实际情况用任何时态。</li>
-        <li>主句是过去时 → 从句用过去的某种时态（一般过去、过去进行、过去完成、过去将来）。</li>
-        <li>从句是客观真理 → 永远用一般现在时。如：The teacher said the earth goes around the sun.</li>
-      </ul>
-      <h4>④ 常见易错</h4>
-      <ul>
-        <li>if 引导宾语从句意为「是否」；引导条件状语从句意为「如果」，注意区分。</li>
-        <li>whether 可与 or not 连用；介词后只能用 whether。</li>
-        <li>可简化为「疑问词 + 不定式」：I don't know what I should do. = I don't know what to do.</li>
-      </ul>
-      <p class="bn-foot">—— 连接词、陈述语序、时态一致，三步核对完再落笔。</p>
-    </div>
-  </div>
+    <div class="book-note-pane" data-note="chinese" hidden>
+      <div class="bn-head"><span class="ico">文</span><span><b>语文 · 六年级课本里的一页</b><i>六年级上册 / 下册 · 统编版</i></span></div>
+      <h4>《草原》· 老舍（六上）</h4>
+      <p>“这次，我看到了草原。那里的天比别处的更可爱，空气是那么清鲜，天空是那么明朗，使我总想高歌一曲，表示我满心的愉快。”</p>
+      <h4>《丁香结》· 宗璞（六上）</h4>
+      <p>“有的宅院里探出半树银妆，星星般的小花缀满枝头，从墙上窥着行人，惹得人走过了还要回头望。”</p>
+      <h4>《少年闰土》· 鲁迅（六上）</h4>
+      <p>“深蓝的天空中挂着一轮金黄的圆月，下面是海边的沙地，都种着一望无际的碧绿的西瓜……”</p>
+      <h4>古诗词（六上）</h4>
+      <p><b>《宿建德江》</b>　移舟泊烟渚，日暮客愁新。野旷天低树，江清月近人。</p>
+      <p><b>《西江月·夜行黄沙道中》</b>　明月别枝惊鹊，清风半夜鸣蝉。稻花香里说丰年，听取蛙声一片。</p>
+      <p><b>《七律·长征》</b>　红军不怕远征难，万水千山只等闲。五岭逶迤腾细浪，乌蒙磅礴走泥丸。</p>
+      <h4>文言文《伯牙鼓琴》（六上）</h4>
+      <p>“伯牙鼓琴，锺子期听之。方鼓琴而志在太山，锺子期曰：‘善哉乎鼓琴，巍巍乎若太山。’”</p>
+      <p class="bn-foot">—— 那些在六年级课本里读过的句子，后来都成了我们看世界的方式。</p>
+    </div><div class="book-note-pane" data-note="math" hidden>
+      <div class="bn-head"><span class="ico">数</span><span><b>数学 · 六年级课本里的一页</b><i>六年级上册 / 下册 · 人教版</i></span></div>
+      <h4>分数乘除法</h4>
+      <p class="bn-f">a/b × c/d = ac/bd　　 a ÷ b = a × 1/b（b ≠ 0）</p>
+      <p>乘积是 1 的两个数互为倒数；a/b 的倒数是 b/a。</p>
+      <h4>比</h4>
+      <p class="bn-f">a : b = a ÷ b = a/b</p>
+      <p>比的前项和后项同时乘或除以相同的数（0 除外），比值不变。</p>
+      <h4>圆</h4>
+      <p class="bn-f">C = πd = 2πr　　S = πr²　　S环 = π(R² − r²)</p>
+      <h4>百分数</h4>
+      <p class="bn-f">原价 × 折扣 = 现价　　利息 = 本金 × 利率 × 存期</p>
+      <h4>圆柱与圆锥（六下）</h4>
+      <p class="bn-f">V柱 = Sh = πr²h　　V锥 = 1/3 Sh = 1/3 πr²h</p>
+      <p>圆柱侧面积 S侧 = 2πrh，表面积 S表 = 2πr² + 2πrh。</p>
+      <h4>比例</h4>
+      <p class="bn-f">a/b = c/d ↔ ad = bc</p>
+      <p>正比例：y/x = k（一定）；反比例：xy = k（一定）。</p>
+      <h4>负数与数与形</h4>
+      <p>0 既不是正数，也不是负数；1 + 3 + 5 + … + (2n − 1) = n²。</p>
+      <p class="bn-foot">—— 六年级的数学，开始把生活里的形状、比例和概率一一算清。</p>
+    </div><div class="book-note-pane" data-note="english" hidden>
+      <div class="bn-head"><span class="ico">英</span><span><b>英语 · 六年级课本里的一页</b><i>六年级上册 / 下册 · PEP 人教版</i></span></div>
+      <h4>六上 Unit 1 How can I get there?</h4>
+      <p>Where is the museum? — It's next to the bookstore.<br>Turn left / right at the bookstore. Go straight.</p>
+      <h4>六上 Unit 2 Ways to go to school</h4>
+      <p>How do you come to school? — I usually come on foot / by bus / by bike.<br>Slow down and stop at a yellow light. Stop and wait at a red light.</p>
+      <h4>六上 Unit 3 My weekend plan</h4>
+      <p>What are you going to do tomorrow? — I'm going to see a film / take a trip.<br>this morning / afternoon / evening, tonight, tomorrow, next week</p>
+      <h4>六上 Unit 4 I have a pen pal</h4>
+      <p>What are your hobbies? — I like reading stories / doing kung fu / singing / dancing / drawing cartoons.</p>
+      <h4>六上 Unit 5 What does he do?</h4>
+      <p>factory worker · postman · businessman · police officer · fisherman · scientist · pilot · coach<br>Where does he work? — He works at sea. How does he go to work? — By bike.</p>
+      <h4>六上 Unit 6 How do you feel?</h4>
+      <p>How do you feel? — I'm happy / sad / angry / worried / afraid.<br>What should I do? — You should see a doctor / take a deep breath.</p>
+      <h4>六下 Unit 1–4 重点句</h4>
+      <p>I'm taller than you. You're older than me.<br>What did you do last weekend? — I cleaned my room and washed my clothes.<br>Where did you go? — I went camping / rode a bike / took pictures.<br>Before, I was quiet. Now, I'm very active in class.</p>
+      <p class="bn-foot">—— 六年级的英语，已经能从问路、说计划，一路讲到自己的变化。</p>
+    </div></div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1012,11 +916,11 @@
 </div>
 <div class="test-badge" id="testBadge" title="点击恢复时间锁">测试模式 · 点击恢复锁定</div>
 
-<script defer src="../preview_assets/theme-ui.js?v=20270102092819"></script>
-<script defer src="../preview_assets/nav-back.js?v=20270102092819"></script>
-<script defer src="../preview_assets/firework-text.js?v=20270102092819"></script>
-<script defer src="../preview_assets/light-up.js?v=20270102092819"></script>
-<script defer src="../preview_assets/crypto-js.min.js?v=20270102092819"></script>
+<script defer src="../../preview_assets/theme-ui.js?v=20270102092819"></script>
+<script defer src="../../preview_assets/nav-back.js?v=20270102092819"></script>
+<script defer src="../../preview_assets/firework-text.js?v=20270102092819"></script>
+<script defer src="../../preview_assets/light-up.js?v=20270102092819"></script>
+<script defer src="../../preview_assets/crypto-js.min.js?v=20270102092819"></script>
 <script defer src="../NewYearCommon/wish-cipher.js?v=20270102092819"></script>
 <script>
 (function(){
@@ -1041,7 +945,7 @@
     try{
       var q=new URLSearchParams(location.search);
       if(validTestKey(q.get('preview')) || validTestKey(q.get('test'))) return true;
-      return validTestKey(localStorage.getItem('nyspk_preview'));
+      return validTestKey(localStorage.getItem('nyprimary_preview'));
     }catch(err){ return false; }
   }
   var testMode=isTestMode();
@@ -1068,7 +972,7 @@
   }
   function enterTestMode(kind){
     testMode=true; unlocked=true; markArrived(); hideLock();
-    try{ localStorage.setItem('nyspk_preview',TEST_SIG); }catch(err){}
+    try{ localStorage.setItem('nyprimary_preview',TEST_SIG); }catch(err){}
     showBadge(); testMsg.textContent='';
     if(kind==='late'){
       lateShown=true;
@@ -1078,7 +982,7 @@
     }
   }
   function exitTestMode(){
-    try{ localStorage.removeItem('nyspk_preview'); }catch(err){}
+    try{ localStorage.removeItem('nyprimary_preview'); }catch(err){}
     var u=new URL(location.href);
     ['preview','test','late','after'].forEach(function(k){ u.searchParams.delete(k); });
     location.replace(u.toString());
@@ -1128,10 +1032,10 @@
     if(!forceLate){
       if(testMode) return false;
       if(Date.now() < target + 5*60*1000) return false;
-      try{ if(localStorage.getItem('nyspk_late_shown')==='1') return false; }catch(err){}
+      try{ if(localStorage.getItem('nyprimary_late_shown')==='1') return false; }catch(err){}
     }
     lateShown=true;
-    if(!forceLate){ try{ localStorage.setItem('nyspk_late_shown','1'); }catch(err){} }
+    if(!forceLate){ try{ localStorage.setItem('nyprimary_late_shown','1'); }catch(err){} }
     unlocked=true; markArrived(); hideLock();
     setTimeout(showLate,650);
     return true;
@@ -1141,7 +1045,7 @@
     if(!document.body.classList.contains('arrived')){ unlocked=true; hideLock(); document.body.classList.remove('locked'); }
   });
   var autoShowed=false;
-  try{ autoShowed=localStorage.getItem('nyspk_showed')==='1'; }catch(err){}
+  try{ autoShowed=localStorage.getItem('nyprimary_showed')==='1'; }catch(err){}
   function tick(){
     var diff=target-Date.now();
     if(diff<=0){
@@ -1157,7 +1061,7 @@
           markArrived();
           if(!showLateBlessing()){
             celebrate(false, function(){ if(curStep===0) goStep(1); });
-            if(!autoShowed){ autoShowed=true; try{localStorage.setItem('nyspk_showed','1');}catch(err){} }
+            if(!autoShowed){ autoShowed=true; try{localStorage.setItem('nyprimary_showed','1');}catch(err){} }
           }
         }
       }
@@ -1173,7 +1077,7 @@
   var qs=new URLSearchParams(location.search);
   var to=(qs.get('to')||'').trim(), from=(qs.get('from')||'').trim(), viaName=(qs.get('name')||'').trim();
   var sign=from||viaName;                           // 落款只取 from/name，不再把收件人 to 当成落款
-  var displayTo=to?to.slice(0,24):'星火网校的老师们';
+  var displayTo=to?to.slice(0,24):'教过我的小学老师们';
   var displayFrom=sign?sign.slice(0,24):'你们的学生';
   if(to) $('toName').textContent=displayTo;
   $('fromName').textContent=displayFrom;
@@ -1218,7 +1122,7 @@
   }
   function burst(x,y,count){
     if(!ctx) return;
-    var colors=['#ffe9c4','#f0c98a','#e8a07e','#fff6e4','#6fcf9f','#f6dfb5'];
+    var colors=['#ffe9c4','#f0c98a','#e8a07e','#fff6e4','#d8a46a','#f6dfb5'];
     for(var i=0;i<count;i++){
       var ang=Math.random()*6.283,sp=1.2+Math.random()*4.2;
       parts.push({x:x,y:y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,
@@ -1510,8 +1414,8 @@
         if(curStep===1 && !showStarted) playShow(true);
       },9000);
     }else if(n===2){
-      /* 第二幕：四科蜕变卡片，留足阅读时间再进信 */
-      setStepTimer(function(){ if(curStep===2) goStep(3); },38000);
+      /* 第二幕：语数英三张卡片，留足阅读时间再进信 */
+      setStepTimer(function(){ if(curStep===2) goStep(3); },36000);
     }else if(n===3){
       /* 第三幕：长信缓缓自动滚动，50 秒后自动进入抽签 */
       startLetterScroll();
@@ -1546,7 +1450,7 @@
   loadWishesFile();
 
   /* ---------- 心愿落盘到 NewYearCommon/wishes.json（静态站无后端，沿用问卷的加密凭证方式） ---------- */
-  var WISH_API='https://api.github.com/repos/DyWriteCode/DyWriteCode.github.io/contents/NewYearCommon/wishes.json';
+  var WISH_API='https://api.github.com/repos/DyWriteCode/DyWriteCode.github.io/contents/NewYear/NewYearCommon/wishes.json';
   var cryptoPromise=null;
   function ensureCryptoJs(){
     if(window.CryptoJS&&window.CryptoJS.AES) return Promise.resolve();
@@ -1627,12 +1531,12 @@
   }
 
   /* ---------- 第五幕 · 许愿灯 ---------- */
-  try{ var oldWish=localStorage.getItem('nyspk_wish'); if(oldWish) $('wishSaved').textContent='✦ 已收好你写下的那句：'+oldWish; }catch(err){}
+  try{ var oldWish=localStorage.getItem('nyprimary_wish'); if(oldWish) $('wishSaved').textContent='✦ 已收好你写下的那句：'+oldWish; }catch(err){}
   $('wishBtn').addEventListener('click',function(){
     var txt=($('wishInput').value||'').trim();
     if(!txt){ $('wishInput').focus(); toast('先写一句再点灯吧 ✦'); return; }
     txt=txt.slice(0,48);
-    try{ localStorage.setItem('nyspk_wish',txt); }catch(err){}
+    try{ localStorage.setItem('nyprimary_wish',txt); }catch(err){}
     $('wishSaved').textContent='✦ 已收好你写下的那句：'+txt+' · 正在放入灯海…';
     $('wishInput').value='';
     var signer=((wishSignEl&&wishSignEl.value)||'').replace(/\s+/g,' ').trim().slice(0,16)||defaultWishSigner;

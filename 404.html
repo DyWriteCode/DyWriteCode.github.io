@@ -47,6 +47,13 @@
     </div>
 
     <script>
+        /* 新年礼物目录已统一迁入 /NewYear/，兼容此前分享出去的旧链接 */
+        (function () {
+            var m = location.pathname.match(/^\/(NewYear(?:2027|Common|Fireworks|Primary|Spark|Teacher|Wishes|XDF))(\/.*)?$/i);
+            if (!m) return;
+            var rest = m[2] || '/';
+            location.replace('/NewYear/' + m[1] + rest + (location.search || '') + (location.hash || ''));
+        })();
         // --- 1. 核心算法：计算两个字符串的相似度 (Levenshtein 编辑距离) ---
         function getSimilarity(s1, s2) {
             if (s1.length === 0 && s2.length === 0) return 1;

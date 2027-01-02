@@ -1,54 +1,64 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark" data-festive="on" data-nteacher>
+<html lang="zh-CN" data-theme="dark" data-festive="on" data-nxdf>
 <head>
 <meta charset="UTF-8" />
 <script>(function(){try{var d=new Date(),m=d.getMonth()+1,day=d.getDate();var season=(m>12||(m===12&&day>=20))||(m<2||(m===2&&day<=20));var t=localStorage.getItem('site_theme')||'dark';var f=localStorage.getItem('site_festive')||(season?'on':'off');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');document.documentElement.setAttribute('data-festive',f==='on'?'on':'off');}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#0c1424" />
-<meta name="description" content="写给初中老师们的新年礼物：一场烟花、一页旧合照、一封信，还有一盏为你们点亮的心愿灯。" />
-<title>2027 · 新年快乐｜写给老师们的新年礼物</title>
-<link href="https://cdn.jsdmirror.com?v=20270102092819" rel="preconnect" crossorigin />
-<link href="https://cdn.jsdmirror.com?v=20270102092819" rel="dns-prefetch" />
-<link href="../preview_assets/theme-ui.css?v=20270102092819" rel="stylesheet" />
+<meta name="description" content="写给新东方老师们的新年礼物：一场烟花、数学、化学、物理、英语四科的点滴变化、一封信，还有一盏为你们点亮的心愿灯。" />
+<title>2027 · 新年快乐｜写给新东方老师们的新年礼物</title>
+<link href="../../preview_assets/theme-ui.css?v=20270102092819" rel="stylesheet" />
 <style>
   :root{
-    --w:#e3b87a;--w2:#c08a5a;
-    --fg:#f7efe2;--fg-soft:rgba(247,239,226,.82);--fg-dim:rgba(247,239,226,.58);
-    --card:rgba(34,25,16,.6);--line:rgba(227,184,122,.32);
+    --w:#ffb37a;--w2:#ff7a59;
+    --fg:#f6f0ea;--fg-soft:rgba(246,240,234,.84);--fg-dim:rgba(246,240,234,.58);
+    --card:rgba(18,24,44,.62);--line:rgba(255,166,122,.32);
     --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",Georgia,"SimSun",serif;
     --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   }
   html[data-theme="light"]{
-    --w:#9a5d2e;--w2:#7e4a28;
-    --fg:#3b2c1f;--fg-soft:rgba(59,44,31,.9);--fg-dim:rgba(59,44,31,.74);
-    --card:rgba(255,250,240,.88);--line:rgba(154,93,46,.42);
+    --w:#c2522e;--w2:#b3402a;
+    --fg:#2c2438;--fg-soft:rgba(44,36,56,.88);--fg-dim:rgba(44,36,56,.72);
+    --card:rgba(255,252,248,.9);--line:rgba(194,82,46,.4);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{min-height:100%;height:auto}
   body{
-    min-height:100svh;background:#120e0b;color:var(--fg);font-family:var(--sans);
+    min-height:100svh;background:#0b1224;color:var(--fg);font-family:var(--sans);
     overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .5s ease,color .5s ease;
   }
-  html[data-theme="light"] body{background:#faf5ec}
+  html[data-theme="light"] body{background:#fdf7f3}
   body.locked{overflow:hidden;height:100vh;touch-action:none}
   .bg,.aurora,#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
   .bg{
     background:
-      radial-gradient(ellipse 80% 52% at 50% 106%,rgba(214,160,90,.24),transparent 72%),
-      radial-gradient(ellipse 58% 42% at 78% 10%,rgba(176,120,86,.12),transparent 72%),
-      linear-gradient(180deg,#120e0b 0%,#221910 55%,#33261a 100%);
+      radial-gradient(ellipse 70% 42% at 50% 108%,rgba(255,138,94,.3),transparent 72%),
+      radial-gradient(ellipse 46% 36% at 14% 12%,rgba(84,110,214,.22),transparent 72%),
+      linear-gradient(180deg,#070d1e 0%,#101a36 52%,#22304f 78%,#4b3a4c 100%);
   }
   html[data-theme="light"] .bg{
     background:
-      radial-gradient(ellipse 80% 52% at 50% 106%,rgba(200,140,80,.26),transparent 72%),
-      linear-gradient(180deg,#fffbf3 0%,#f8eddc 58%,#efdcc2 100%);
+      radial-gradient(ellipse 78% 48% at 50% 108%,rgba(255,170,120,.34),transparent 72%),
+      radial-gradient(ellipse 46% 36% at 14% 12%,rgba(130,160,235,.18),transparent 72%),
+      linear-gradient(180deg,#fdf9f6 0%,#fff1e8 58%,#ffe2d2 100%);
+  }
+  /* 东方的地平线：一条细亮线 + 升起的晨光 */
+  .bg::after{
+    content:'';position:absolute;left:0;right:0;bottom:16%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,178,130,.55) 30%,rgba(255,224,180,.75) 50%,rgba(255,178,130,.55) 70%,transparent);
+    opacity:.6;
+  }
+  .bg::before{
+    content:'';position:absolute;right:12%;bottom:12%;width:min(46vw,320px);height:min(46vw,320px);border-radius:50%;
+    background:radial-gradient(circle,rgba(255,190,140,.32) 0%,rgba(255,140,100,.16) 42%,transparent 70%);
+    filter:blur(6px);opacity:.8;
   }
   .aurora{
-    inset:-14% -10%;opacity:.62;
+    inset:-14% -10%;opacity:.6;
     background:
-      radial-gradient(ellipse 46% 25% at 24% 26%,rgba(124,148,224,.2),transparent 72%),
-      radial-gradient(ellipse 42% 24% at 76% 18%,rgba(226,160,146,.16),transparent 72%),
-      radial-gradient(ellipse 50% 28% at 50% 44%,rgba(216,164,106,.12),transparent 74%);
+      radial-gradient(ellipse 46% 25% at 20% 22%,rgba(108,132,224,.22),transparent 72%),
+      radial-gradient(ellipse 44% 26% at 80% 20%,rgba(255,140,96,.2),transparent 72%),
+      radial-gradient(ellipse 50% 28% at 50% 46%,rgba(255,190,140,.12),transparent 74%);
     animation:drift 26s ease-in-out infinite alternate;
   }
   body.lighting .aurora{animation-play-state:paused}
@@ -152,10 +162,10 @@
   .primary{
     border:0;border-radius:999px;cursor:pointer;
     padding:12px 28px;font-size:14px;letter-spacing:.12em;font-family:var(--serif);
-    color:#fff6e8;background:linear-gradient(135deg,#b5654b,#d8a46a);
-    box-shadow:0 10px 30px rgba(181,101,75,.32);transition:transform .25s ease,box-shadow .25s ease;
+    color:#fff8f2;background:linear-gradient(135deg,#ff6f4d,#ff9d5c);
+    box-shadow:0 10px 30px rgba(255,111,77,.32);transition:transform .25s ease,box-shadow .25s ease;
   }
-  .primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(181,101,75,.44)}
+  .primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(255,111,77,.44)}
   .primary.done{background:transparent;color:var(--w);box-shadow:none}
   .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px;animation:rise .9s .45s both}
   .ghost{
@@ -299,7 +309,7 @@
   .lamp-pop.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
   .lamp-pop__text{font-family:var(--serif);font-size:15px;line-height:1.9;letter-spacing:.04em;color:#f5ede0;padding-right:18px}
   html[data-theme="light"] .lamp-pop__text{color:#3b2f26}
-  .lamp-pop__name{margin-top:8px;font-size:11px;letter-spacing:.12em;color:#e9bd86;text-align:right}
+  .lamp-pop__name{margin-top:8px;font-size:11px;letter-spacing:.12em;color:#ffc09a;text-align:right}
   html[data-theme="light"] .lamp-pop__name{color:#9c5f34}
   .lamp-pop__close{
     position:absolute;right:8px;top:6px;width:28px;height:28px;border-radius:50%;border:0;cursor:pointer;
@@ -326,18 +336,18 @@
   /* ---------- 点亮第一束光：光核 / 光波 / 金色射线 / 晨曦 ---------- */
   body.arrived .bg{
     background:
-      radial-gradient(ellipse 92% 60% at 50% 106%,rgba(255,214,150,.5),transparent 70%),
-      radial-gradient(ellipse 62% 44% at 20% 20%,rgba(214,150,90,.18),transparent 72%),
-      linear-gradient(180deg,#1b1510 0%,#3c2c1e 42%,#7a5a3c 74%,#d4a86c 100%);
+      radial-gradient(ellipse 78% 48% at 50% 106%,rgba(255,150,104,.52),transparent 70%),
+      radial-gradient(ellipse 56% 40% at 14% 14%,rgba(96,124,224,.26),transparent 72%),
+      linear-gradient(180deg,#0d1730 0%,#2a2a52 40%,#7a4a5e 70%,#f0a070 100%);
   }
   html[data-theme="light"] body.arrived .bg{
     background:
-      radial-gradient(92% 60% at 50% 106%,rgba(255,200,120,.5),transparent 70%),
-      linear-gradient(180deg,#fffbf3 0%,#f8eddc 55%,#efdcc2 100%);
+      radial-gradient(92% 60% at 50% 106%,rgba(255,168,118,.5),transparent 70%),
+      linear-gradient(180deg,#fffcf8 0%,#fff0e4 55%,#ffdcc6 100%);
   }
   body.arrived .card{
-    box-shadow:0 24px 60px rgba(0,0,0,.3),0 0 64px rgba(255,206,140,.32);
-    border-color:rgba(255,214,160,.62);
+    box-shadow:0 24px 60px rgba(0,0,0,.3),0 0 64px rgba(255,160,110,.3);
+    border-color:rgba(255,180,130,.58);
     transition:box-shadow 1.4s ease,border-color 1.4s ease;
   }
   body.arrived .cd-done{animation:doneGlow 2.6s ease-in-out infinite}
@@ -363,7 +373,7 @@
   .late-mask .lock-icon{background:rgba(255,214,158,.16);border-color:rgba(255,214,158,.5);animation:latePulse 2.4s ease-in-out infinite}
   .lock-card h3{font-family:var(--serif);font-size:21px;font-weight:400;letter-spacing:.14em;color:#f6efe3;margin-bottom:14px}
   .lock-card p{font-family:var(--serif);font-size:14px;line-height:2;color:rgba(233,228,220,.8)}
-  .lock-card p strong{color:#e9bd86;font-weight:500}
+  .lock-card p strong{color:#ffc09a;font-weight:500}
   .lock-clock{margin:20px 0 22px;font-size:13px;letter-spacing:.12em;color:#d8a46a;font-variant-numeric:tabular-nums}
   .lock-close{
     font-size:13px;letter-spacing:.14em;padding:10px 30px;border-radius:999px;cursor:pointer;
@@ -381,7 +391,7 @@
   .test-gate .test-choice{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
   .test-gate .test-choice button{
     padding:9px 6px;border-radius:10px;cursor:pointer;font-size:11px;letter-spacing:.04em;
-    border:1px solid rgba(216,164,106,.35);background:rgba(216,164,106,.14);color:#e9bd86;
+    border:1px solid rgba(216,164,106,.35);background:rgba(216,164,106,.14);color:#ffc09a;
   }
   .test-gate .test-tip{font-size:10px;color:rgba(233,228,220,.48);margin-top:9px;line-height:1.6}
   .test-msg{font-size:11px;color:#e6a89a;min-height:16px;margin-top:6px}
@@ -389,7 +399,7 @@
     display:none;position:fixed;left:16px;bottom:64px;z-index:80;
     padding:7px 11px;border-radius:999px;cursor:pointer;user-select:none;
     background:rgba(16,24,40,.74);border:0;
-    color:#e9bd86;font-size:11px;letter-spacing:.05em;box-shadow:0 8px 24px rgba(0,0,0,.35);
+    color:#ffc09a;font-size:11px;letter-spacing:.05em;box-shadow:0 8px 24px rgba(0,0,0,.35);
   }
   .test-badge.show{display:block}
   @keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}45%{transform:rotate(7deg)}70%{transform:rotate(-4deg)}}
@@ -423,38 +433,76 @@
     .fortune{margin-top:14px;min-height:150px}
     .lamp-pop{bottom:30px;padding:12px 16px 10px}
   }
-  /* ---------- 第二幕 · 三年剪影（校园相册） ---------- */
-  .album{width:100%;margin-top:16px;display:flex;flex-direction:column;align-items:center}
-  .album__stage{
-    position:relative;width:100%;max-width:600px;aspect-ratio:16/10;border-radius:20px;overflow:hidden;
-    background:#0e1728;box-shadow:0 22px 54px rgba(0,0,0,.38),0 0 0 1px rgba(216,164,106,.22);
+  /* ---------- 第二幕 · 四科蜕变（XDF 元素：科目标签 + 从…到…对比） ---------- */
+  .xdf-chip{
+    display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:5px 12px 5px 6px;border-radius:999px;
+    background:rgba(255,140,96,.12);border:1px solid rgba(255,166,122,.32);
+    font-size:11px;letter-spacing:.16em;color:var(--w);animation:rise .9s .08s both;
   }
-  .album__photo{
-    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-    opacity:0;transform:scale(1.04);transition:opacity .8s ease,transform 5.4s linear;
+  .xdf-chip__logo{
+    display:inline-grid;place-items:center;padding:3px 7px;border-radius:999px;
+    background:linear-gradient(135deg,#ff7a4d,#ffb05e);color:#2a1208;
+    font-family:Georgia,serif;font-size:11px;font-weight:700;letter-spacing:.06em;
   }
-  .album__photo.on{opacity:1;transform:scale(1)}
-  .album__shade{
-    position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(180deg,rgba(8,12,24,0) 55%,rgba(8,12,24,.46));
+  .xdf-brand{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:7px 14px 7px 10px;border-radius:14px;background:rgba(255,255,255,.94);box-shadow:0 8px 24px rgba(0,0,0,.20);animation:rise .9s .2s both}
+  .xdf-brand__logo{display:block;height:28px;width:auto;flex:0 0 auto}
+  .xdf-brand__divider{width:1px;height:22px;background:rgba(15,61,46,.16);flex:0 0 auto}
+  .xdf-brand__en{font-family:Georgia,"Times New Roman",serif;font-size:9.5px;line-height:1.45;letter-spacing:.12em;color:#0f3d2e;text-align:left;white-space:nowrap}
+  .xdf-brand__en em{display:block;font-style:normal;font-weight:700;font-size:11px;letter-spacing:.18em;color:#e9740a}
+  .xdf-foot{display:flex;align-items:center;justify-content:center;gap:8px}
+  .xdf-foot__logo{display:block;height:17px;width:auto;filter:brightness(1.35) saturate(1.1)}
+  html[data-theme="light"] .xdf-foot__logo{filter:none}
+  .xdf-subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;margin-top:18px}
+  .xdf-sub{
+    padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    box-shadow:0 16px 38px rgba(0,0,0,.24);text-align:left;animation:rise .7s both;
   }
-  .album__index{
-    position:absolute;right:13px;bottom:10px;font-family:Georgia,var(--serif);font-size:11px;letter-spacing:.14em;
-    color:rgba(255,244,226,.88);text-shadow:0 2px 10px rgba(0,0,0,.6);
+  .xdf-sub:nth-child(2){animation-delay:.1s}
+  .xdf-sub:nth-child(3){animation-delay:.2s}
+  .xdf-sub:nth-child(4){animation-delay:.3s}
+  .xdf-sub__head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .xdf-sub__ico{
+    width:38px;height:38px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;
+    font-family:var(--serif);font-size:18px;color:#2a160e;
+    background:linear-gradient(135deg,#ffd09a,#ff8a5c);box-shadow:0 6px 16px rgba(255,120,80,.26);
   }
-  .album__cap{
-    margin-top:14px;min-height:3.2em;display:flex;align-items:center;justify-content:center;
-    font-family:var(--serif);font-size:clamp(14px,2.7vw,17px);line-height:1.8;letter-spacing:.06em;
-    color:var(--fg-soft);transition:opacity .35s ease,transform .35s ease;text-align:center;
+  .xdf-sub__name{font-family:var(--serif);font-size:clamp(19px,3vw,23px);letter-spacing:.12em;color:var(--w)}
+  .xdf-sub__tag{
+    margin-left:auto;font-size:10px;letter-spacing:.16em;color:var(--fg-dim);
+    border:1px solid var(--line);padding:3px 8px;border-radius:999px;
   }
-  .album__cap.swap{opacity:0;transform:translateY(6px)}
-  .album__bars{display:flex;gap:6px;margin-top:8px;width:min(100%,320px)}
-  .album__bars i{flex:1;height:2px;border-radius:2px;background:rgba(245,237,224,.16);transition:background .4s}
-  .album__bars i.on{background:rgba(216,164,106,.55)}
-  .album__bars i.done{background:var(--w)}
-  html[data-theme="light"] .album__bars i{background:rgba(59,47,38,.14)}
-  html[data-theme="light"] .album__bars i.on{background:rgba(156,95,52,.45)}
-  html[data-theme="light"] .album__bars i.done{background:var(--w)}
+  .xdf-line{
+    display:flex;gap:8px;align-items:flex-start;
+    font-family:var(--serif);font-size:clamp(14px,2.1vw,16px);line-height:1.8;
+  }
+  .xdf-line + .xdf-line{margin-top:6px}
+  .xdf-line .k{
+    flex:0 0 auto;margin-top:4px;padding:0 5px;border-radius:5px;border:1px solid var(--line);
+    font-size:11px;line-height:1.6;letter-spacing:.06em;color:var(--w);
+  }
+  .xdf-before{color:var(--fg-dim);text-decoration:line-through;text-decoration-color:rgba(255,150,110,.5);text-decoration-thickness:1px}
+  .xdf-after{color:var(--fg)}
+  .xdf-after b{font-weight:400;color:var(--w)}
+  .xdf-foot{margin-top:22px;font-family:var(--serif);font-size:12px;letter-spacing:.2em;color:var(--fg-dim)}
+  html[data-theme="light"] .xdf-sub__ico{color:#2a160e}
+  @media(max-width:720px){
+    .xdf-subjects{grid-template-columns:1fr;gap:8px;margin-top:10px}
+    .xdf-sub{padding:10px 13px;border-radius:15px}
+    .xdf-sub__head{gap:8px;margin-bottom:5px}
+    .xdf-sub__ico{width:32px;height:32px;font-size:15px;border-radius:9px}
+    .xdf-sub__name{font-size:19px}
+    .xdf-sub__tag{display:none}
+    .xdf-line{font-size:14px;line-height:1.66;gap:6px}
+    .xdf-line + .xdf-line{margin-top:2px}
+    .xdf-line .k{margin-top:2px;font-size:10px}
+  }
+  @media(max-height:780px) and (min-width:721px){
+    .xdf-subjects{margin-top:12px;gap:12px}
+    .xdf-sub{padding:14px 16px;border-radius:15px}
+    .xdf-sub__ico{width:34px;height:34px;font-size:16px}
+    .xdf-line{font-size:14px;line-height:1.75}
+  }
 
   /* ---------- 第四幕 · 一封信 ---------- */
   .t-letter{
@@ -477,14 +525,9 @@
 
 
   @media(max-height:780px){
-    .album__stage{max-width:500px}
-    .album__cap{margin-top:10px;min-height:2.9em}
-    .album__bars{margin-top:6px}
     .t-letter{font-size:14px;line-height:1.95}
   }
   @media(max-width:540px){
-    .album__stage{aspect-ratio:4/3}
-    .album__index{right:10px;bottom:8px;font-size:10px}
     .t-letter{font-size:14px;line-height:1.95}
     .t-letter__photo{width:110px}
   }
@@ -513,8 +556,6 @@
   .show-box .note,.flow-hint,.note{font-size:13px;line-height:1.8}
   .step-next,.step-skip{font-size:15px;padding:11px 26px}
   .step-skip{font-size:14px;padding:10px 16px}
-  .album__cap{font-size:clamp(17px,3.2vw,21px);min-height:3em}
-  .album__index{font-size:12px}
   .t-letter{font-size:clamp(16.5px,2.7vw,19px);line-height:2.05}
   .t-letter .to{font-size:19px}
   .t-letter .sign{font-size:17px}
@@ -540,6 +581,49 @@
   .test-gate .test-choice button{font-size:13px;padding:10px 6px}
   .test-gate .test-tip{font-size:12px}
   .test-badge{font-size:12px}
+
+  /* ---------- 课堂小抄 / 课本里的一页 ---------- */
+  .book-note-btn{margin-top:10px;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--w);font-family:var(--sans);font-size:12px;letter-spacing:.06em;line-height:1.2;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+  .book-note-btn:hover{background:rgba(216,164,106,.12);border-color:var(--w)}
+  .book-note-mask{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,10,20,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .book-note-mask.show{display:flex;animation:fade .25s ease}
+  .book-note-card{position:relative;width:min(560px,100%);max-height:86svh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:24px 20px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--fg);box-shadow:0 24px 70px rgba(0,0,0,.46);text-align:left;box-sizing:border-box}
+  .book-note-close{position:absolute;right:10px;top:8px;width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--fg-dim);font-size:20px;line-height:1;cursor:pointer}
+  .book-note-close:hover{color:var(--w)}
+  .book-note-pane[hidden]{display:none}
+  .book-note-pane h4{margin:16px 0 6px;font-family:var(--serif);font-size:14px;font-weight:400;letter-spacing:.08em;color:var(--w)}
+  .book-note-pane p{margin:6px 0;font-family:var(--sans);font-size:13px;line-height:1.85;color:var(--fg-soft)}
+  .book-note-pane ul,.book-note-pane ol{margin:6px 0 0;padding-left:18px}
+  .book-note-pane li{margin:4px 0;font-family:var(--sans);font-size:13px;line-height:1.8;color:var(--fg-soft)}
+  .book-note-pane b{color:var(--fg);font-weight:500}
+  .book-note-pane .bn-head{display:flex;align-items:center;gap:10px;padding-right:32px}
+  .book-note-pane .bn-head .ico{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-family:var(--serif);font-size:17px;color:#fff;background:linear-gradient(135deg,var(--w),var(--w2))}
+  .book-note-pane .bn-head b{display:block;font-family:var(--serif);font-size:18px;letter-spacing:.06em;color:var(--fg)}
+  .book-note-pane .bn-head i{display:block;font-style:normal;margin-top:2px;font-size:11px;letter-spacing:.08em;color:var(--fg-dim)}
+  .book-note-pane .bn-lead{margin-top:12px;font-size:13px;line-height:1.85;color:var(--fg-soft)}
+  .book-note-pane .bn-f{font-family:Georgia,"Times New Roman",serif;font-size:13px;line-height:1.9;color:var(--fg);background:rgba(216,164,106,.10);border-left:2px solid var(--w);border-radius:6px;padding:8px 10px;margin:8px 0;overflow-wrap:anywhere}
+  .book-note-pane .bn-f.inline{display:inline-block;padding:1px 7px;margin:0 2px;vertical-align:middle;line-height:1.55}
+  .book-note-pane .bn-foot{margin-top:16px;padding-top:10px;border-top:1px dashed var(--line);font-size:11px;letter-spacing:.08em;color:var(--fg-dim)}
+  .xn-trap{display:grid;gap:8px;margin-top:8px}
+  .xn-trap>div{display:flex;gap:10px;align-items:baseline;padding:8px 12px;border-radius:10px;background:rgba(255,166,122,.08);border:1px solid var(--line)}
+  .xn-trap b{flex:0 0 auto;font-family:var(--serif);font-size:18px;color:var(--w);font-weight:400}
+  .xn-trap span{font-size:12.5px;line-height:1.75;color:var(--fg-soft)}
+  .xn-words{list-style:none!important;padding:0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin-top:6px!important}
+  .xn-words li{margin:0!important;padding:6px 8px;border-radius:8px;background:rgba(216,164,106,.06);font-size:12px;line-height:1.6}
+  .xn-words li b{display:block;font-family:Georgia,serif;font-size:12.5px;color:var(--w)}
+  .xn-words li .ph{display:block;font-family:Georgia,serif;font-size:11px;color:var(--fg-dim)}
+  .pn-times{padding:10px 12px;border-radius:12px;background:rgba(214,228,206,.08);border:1px solid var(--line);margin-top:6px}
+  .pn-times p{margin:0;font-family:"Songti SC","STSong",serif;font-size:12px;line-height:2.05;letter-spacing:.02em;color:var(--fg-soft)}
+  .pn-times .tm{display:inline-block;white-space:nowrap;margin-right:9px}
+  @media(max-width:360px){
+    .xn-words{grid-template-columns:1fr}
+  }
+  @media(max-width:420px){
+    .book-note-card{padding:22px 16px 16px;max-height:88svh}
+    .book-note-pane p,.book-note-pane li{font-size:12.5px}
+    .book-note-pane .bn-f{font-size:12px;padding:7px 8px}
+  }
+
   /* ---------- 我的近况 ---------- */
   .now{width:100%;margin-top:18px;display:flex;flex-direction:column;gap:14px;align-items:center}
   .now-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:14px;width:100%}
@@ -586,7 +670,8 @@
     <div class="pane">
       <div class="eyebrow">2027 · NEW YEAR</div>
       <h1>老师们，新年快乐</h1>
-      <p class="to-name">致 <strong id="toName">教过我的每一位老师</strong></p>
+      <div class="xdf-brand"><img class="xdf-brand__logo" src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/NewYear/NewYearXDF/xdf-logo.png?v=20270102092819" alt="新东方 XDF.CN" onerror="this.onerror=null;this.src='xdf-logo.png?v=20270102092819'"><span class="xdf-brand__divider"></span><span class="xdf-brand__en">NEW ORIENTAL<em>XDF.CN</em></span></div>
+      <p class="to-name">致 <strong id="toName">新东方的老师们</strong></p>
       <div class="countdown" id="countdown" aria-label="距离 2027 年倒计时">
         <div class="cd-item"><div class="cd-num" id="cd-d">--</div><div class="cd-label">天</div></div>
         <div class="cd-sep">·</div>
@@ -596,10 +681,10 @@
         <div class="cd-sep">·</div>
         <div class="cd-item"><div class="cd-num" id="cd-s">--</div><div class="cd-label">秒</div></div>
       </div>
-      <div class="cd-done">✦ 2027 已经到了，愿你一切顺遂 ✦</div>
+      <div class="cd-done">✦ 2027 已经到了，愿老师们一切顺遂 ✦</div>
       <section class="card">
         <div class="quote-mark">“</div>
-        <p class="blessing" id="blessing">讲台上的粉笔灰落了又落，你们点亮的那些晨昏，我们一直记得。</p>
+        <p class="blessing" id="blessing">从看到题自乱阵脚，到做题心里有底——谢谢你们把方法教进了我的手里。</p>
         <button class="primary" id="lightBtn" type="button">点亮新年的第一束光 ✦</button>
       </section>
       <p class="flow-hint">灯亮之后，会一幕一幕带你往下走</p>
@@ -609,38 +694,55 @@
   <section class="step" data-step="1" aria-label="第一幕 · 一场烟花">
     <div class="pane">
       <div class="act-label">第一幕 · 一场烟花</div>
-      <h2 class="step-title">这一场烟花，写给讲台上的你们</h2>
+      <h2 class="step-title">这一场烟花，写给新东方的你们</h2>
       <section class="show-box">
         <div class="star">✦ ✧ ✦</div>
-        <p>你们教我们解题，也教我们怎么把日子过好。<br>这一次，换我们把一句话放上夜空——<br><strong>老师们，新年快乐。</strong></p>
+        <p>你们教我的不是一道题，而是遇到题时不慌的那口气。<br>这一次，换我们把一句话放上夜空——<br><strong>老师们，新年快乐。</strong></p>
         <button class="primary" id="showBtn" type="button">✦ 放一场烟花</button>
         <div class="note">演完会自动进入下一幕 · 也可点右上角跳过</div>
       </section>
     </div>
   </section>
 
-  <section class="step" data-step="2" aria-label="第二幕 · 三年剪影">
+  <section class="step" data-step="2" aria-label="第二幕 · 四科蜕变">
     <div class="pane">
-      <div class="act-label">第二幕 · 三年剪影</div>
-      <h2 class="step-title">三年里，被你们照亮的角落</h2>
-      <section class="album" id="album" aria-label="初中三年 · 校园相册">
-        <div class="album__stage">
-          <img class="album__photo" id="albumPhoto" alt="" />
-          <div class="album__shade"></div>
-          <div class="album__index"><span id="albumNow">1</span> / <span id="albumTotal">6</span></div>
-        </div>
-        <p class="album__cap" id="albumCap"></p>
-        <div class="album__bars" id="albumBars" aria-hidden="true"></div>
+      <div class="act-label">第二幕 · 四科蜕变</div>
+      <h2 class="step-title">四门课，四次从慌到稳</h2>
+      <section class="xdf-subjects" aria-label="数学、化学、物理、英语">
+        <article class="xdf-sub">
+          <div class="xdf-sub__head"><span class="xdf-sub__ico">数</span><span class="xdf-sub__name">数学</span><span class="xdf-sub__tag">MATH</span></div>
+          <div class="xdf-line"><span class="k">从</span><span class="xdf-before">看到题就自乱阵脚</span></div>
+          <div class="xdf-line"><span class="k">到</span><span class="xdf-after"><b>做题井然有序</b>：先看清条件，再一步步拆</span></div>
+          <button class="book-note-btn" type="button" data-note="math">✦ 齐次化联立 · 课堂小抄</button>
+        </article>
+        <article class="xdf-sub">
+          <div class="xdf-sub__head"><span class="xdf-sub__ico">化</span><span class="xdf-sub__name">化学</span><span class="xdf-sub__tag">CHEM</span></div>
+          <div class="xdf-line"><span class="k">从</span><span class="xdf-before">一道题要分析半天</span></div>
+          <div class="xdf-line"><span class="k">到</span><span class="xdf-after"><b>二级结论，快速秒杀</b>：题型认出来，思路就出来了</span></div>
+          <button class="book-note-btn" type="button" data-note="chem">✦ 分布系数图 · 课堂小抄</button>
+        </article>
+        <article class="xdf-sub">
+          <div class="xdf-sub__head"><span class="xdf-sub__ico">物</span><span class="xdf-sub__name">物理</span><span class="xdf-sub__tag">PHYS</span></div>
+          <div class="xdf-line"><span class="k">从</span><span class="xdf-before">不知从何下手，总被易错点坑住</span></div>
+          <div class="xdf-line"><span class="k">到</span><span class="xdf-after"><b>处理问题游刃有余</b>：过程理清了，坑也提前标好</span></div>
+          <button class="book-note-btn" type="button" data-note="phys">✦ 电磁二级结论 · 课堂小抄</button>
+        </article>
+        <article class="xdf-sub">
+          <div class="xdf-sub__head"><span class="xdf-sub__ico">英</span><span class="xdf-sub__name">英语</span><span class="xdf-sub__tag">ENG</span></div>
+          <div class="xdf-line"><span class="k">从</span><span class="xdf-before">长难句读不懂，做题靠语感</span></div>
+          <div class="xdf-line"><span class="k">到</span><span class="xdf-after"><b>抓住主干，有章法地做对</b>：拆句子、找逻辑，心里有底</span></div>
+          <button class="book-note-btn" type="button" data-note="eng">✦ 细节题与词汇 · 课堂小抄</button>
+        </article>
       </section>
-      <button class="step-next" id="nextAlbum" type="button">继续 · 说说我的近况 →</button>
-      <p class="flow-hint">这一页会慢慢翻过去 · 看完自动进入下一幕</p>
+      <button class="step-next" id="nextSubject" type="button">继续 · 说说我的近况 →</button>
+      <p class="flow-hint">这一页会停留片刻 · 点开课堂小抄会停下自动翻页</p>
     </div>
   </section>
 
     <section class="step" data-step="3" aria-label="第三幕 · 我的近况">
     <div class="pane">
       <div class="act-label">第三幕 · 我的近况</div>
-      <h2 class="step-title">上了高中，说说现在的我</h2>
+      <h2 class="step-title">你们教的方法，现在还在用</h2>
       <section class="now" aria-label="我的近况：今年的获奖与现在的成绩">
         <div class="now-grid">
           <article class="now-card">
@@ -657,11 +759,11 @@
           </article>
         </div>
         <div class="now-photos">
-          <figure class="now-photo"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/preview_assets/now/award-demo.jpg?v=20270102092819" alt="比赛现场演示智能交互机器人" loading="lazy" onerror="this.onerror=null;this.src='../preview_assets/now/award-demo.jpg?v=20270102092819'"><figcaption>现场演示</figcaption></figure>
-          <figure class="now-photo"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/preview_assets/now/award-stage.jpg?v=20270102092819" alt="第 42 届肇庆市青少年科技创新大赛颁奖典礼" loading="lazy" onerror="this.onerror=null;this.src='../preview_assets/now/award-stage.jpg?v=20270102092819'"><figcaption>颁奖典礼</figcaption></figure>
-          <figure class="now-photo medal"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/preview_assets/now/award-medal.jpg?v=20270102092819" alt="大赛二等奖奖牌" loading="lazy" onerror="this.onerror=null;this.src='../preview_assets/now/award-medal.jpg?v=20270102092819'"><figcaption>二等奖奖牌</figcaption></figure>
+          <figure class="now-photo"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/preview_assets/now/award-demo.jpg?v=20270102092819" alt="比赛现场演示智能交互机器人" loading="lazy" onerror="this.onerror=null;this.src='../../preview_assets/now/award-demo.jpg?v=20270102092819'"><figcaption>现场演示</figcaption></figure>
+          <figure class="now-photo"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/preview_assets/now/award-stage.jpg?v=20270102092819" alt="第 42 届肇庆市青少年科技创新大赛颁奖典礼" loading="lazy" onerror="this.onerror=null;this.src='../../preview_assets/now/award-stage.jpg?v=20270102092819'"><figcaption>颁奖典礼</figcaption></figure>
+          <figure class="now-photo medal"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/preview_assets/now/award-medal.jpg?v=20270102092819" alt="大赛二等奖奖牌" loading="lazy" onerror="this.onerror=null;this.src='../../preview_assets/now/award-medal.jpg?v=20270102092819'"><figcaption>二等奖奖牌</figcaption></figure>
         </div>
-        <p class="now-tail">你们教过的那些，我一直带着走。</p>
+        <p class="now-tail">从慌到稳的那口气，现在也还带着。</p>
       </section>
       <button class="step-next" id="nextNow" type="button">继续 · 读一封信 →</button>
       <p class="flow-hint">这一页会停留片刻 · 看完自动进入下一幕</p>
@@ -673,14 +775,16 @@
       <div class="act-label">第四幕 · 一封信</div>
       <h2 class="step-title">写给老师们的一封信</h2>
       <article class="t-letter">
-        <figure class="t-letter__photo"><img src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/MiddleSchoolYearBook/img/baihua.jpg?v=20270102092819" alt="校园里的白花" loading="lazy" onerror="this.onerror=null;this.src='../MiddleSchoolYearBook/img/baihua.jpg?v=20270102092819'"><figcaption>校园里的花</figcaption></figure>
-        <div class="to">敬爱的老师们：</div>
+        <div class="to">敬爱的新东方老师们：</div>
         <p>展信安。</p>
-        <p>又到年末了。离开初中的校园已经有一阵子，课表换了一轮又一轮，可偶尔还是会想起那间教室：黑板上的板书、课前飘起的粉笔灰，还有那句总也听不腻的「这道题再讲一遍」。</p>
-        <p>三年里，你们教给我们很多。你们在黑板上画下的辅助线，我们后来在生活里慢慢学着画；你们说「别急，一步一步来」，我们遇到难处时才明白这句话有多管用。粉笔灰落在你们的肩上，也落在了我们的青春里。</p>
-        <p>如今我们各自往前走，偶尔也会把你们教过的东西再用上一次：认真写完一道题，耐心听完一句话，在别人需要的时候搭一把手。原来你们种下的不只是知识，还有做一个温和而坚定的人的样子。</p>
-        <p>新的一年，希望你们少熬一点夜，嗓子一直清亮；希望讲台下总有笑声，希望你们带过的每一个孩子，都能让你们觉得「值得」。</p>
-        <p class="noindent">桃李不言，下自成蹊。愿你们平安、顺遂，被岁月好好照顾。</p>
+        <p>又到年末了。想起在新东方上课的那些日子，桌上摊着讲义，笔记写了一页又一页，你们在讲台上把一道道题拆开来讲——那些原本让我发怵的东西，后来竟慢慢变得有章可循。</p>
+        <p>谢谢你们教我数学。以前看到题就自乱阵脚，是你们教我先看清条件、再找突破口，让我做题一点点有了秩序。</p>
+        <p>谢谢你们教我化学。以前一道题要分析半天，是你们把题型和二级结论讲得清清楚楚，让我也能快速找到方向，干脆利落地解出来。</p>
+        <p>谢谢你们教我物理。以前遇到题不知从哪里下手，还总被易错点坑住；是你们带我把过程一段段理清，把坑一个个标出来，后来再遇到难题，也能沉住气、游刃有余。</p>
+        <p>谢谢你们教我英语。你们没有让我死记硬背，而是教我怎么拆句子、怎么找逻辑，让我做题终于有了自己的章法。</p>
+        <p>你们教给我的，从来不只是分数，更是一种「遇到问题不慌」的底气。这份底气，会陪我走很远。</p>
+        <p>新的一年，愿你们少一点连轴转的课，多一点好好休息的时间；愿你们带过的每一个学生，都能让你们觉得值得。</p>
+        <p class="noindent">东方既白，前程可期。祝你们新年快乐，万事顺遂。</p>
         <div class="sign">学生 · 丁杨<br>2026 年岁末</div>
       </article>
       <button class="step-next" id="nextLetter" type="button">读完了，继续 →</button>
@@ -713,7 +817,7 @@
       <h2 class="step-title">写一句想对学生说的话</h2>
       <section class="wish-box">
         <p>把一句想对学生说的话放进灯里，看它慢慢升上去。</p>
-        <input id="wishInput" type="text" maxlength="48" placeholder="例如：愿你们考出自己满意的成绩，也别熬太多夜" autocomplete="off" />
+        <input id="wishInput" type="text" maxlength="48" placeholder="例如：愿你们把会的题稳稳拿下，考试不慌" autocomplete="off" />
         <input id="wishSign" class="wish-sign" type="text" maxlength="16" placeholder="署名（可不填）" autocomplete="off" />
         <button class="primary" id="wishBtn" type="button">✦ 放一盏心愿灯</button>
         <div class="wish-saved" id="wishSaved"></div>
@@ -744,16 +848,173 @@
   <section class="step" data-step="8" aria-label="尾声 · 把祝福递出去">
     <div class="pane">
       <div class="act-label">尾声 · 把祝福递出去</div>
-      <h2 class="step-title">愿你们讲台上的每一年，都有光落下来</h2>
+      <h2 class="step-title">愿你们讲过的每一道题，都变成我们往前走的底气</h2>
       <p class="step-sub">这一页的烟花会记得你们来过。<br>把链接递给下一位同学，让灯海再多一盏灯。</p>
       <div class="actions">
         <button class="ghost" id="againBtn" type="button">再看一场烟花 ✦</button>
         <button class="ghost" id="copyBtn" type="button">复制这份祝福的链接</button>
       </div>
       <p class="foot">—— <strong id="fromName">你们的学生</strong> ——</p>
+      <p class="xdf-foot"><img class="xdf-foot__logo" src="https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/NewYear/NewYearXDF/xdf-logo.png?v=20270102092819" alt="新东方" onerror="this.onerror=null;this.src='xdf-logo.png?v=20270102092819'">新东方 XDF.CN · 东方既白，前程可期</p>
     </div>
   </section>
 </main>
+
+
+<div class="book-note-mask" id="bookNoteMask" role="dialog" aria-modal="true" aria-label="学科课堂小抄">
+  <div class="book-note-card">
+    <button class="book-note-close" id="bookNoteClose" type="button" aria-label="关闭">×</button>
+    <div class="book-note-pane" data-note="math" hidden>
+      <div class="bn-head"><span class="ico">数</span><span><b>数学 · 齐次化联立</b><i>解析几何里的“降维打击”</i></span></div>
+      <p class="bn-lead">题目里出现 <b>k₁ + k₂</b>、<b>k₁k₂</b> 的定值条件，或要证直线过定点、斜率为定值——尤其是定点在圆锥曲线上时，把方程“齐次化”，斜率就自己跳出来了。</p>
+      <h4>① 四步走</h4>
+      <ol>
+        <li><b>移轴</b>：把定点 P(x₀, y₀) 平移到原点，令 X = x − x₀，Y = y − y₀。</li>
+        <li><b>设线</b>：把不过 P 的直线 AB 设为 <span class="bn-f inline">mX + nY = 1</span>。</li>
+        <li><b>齐次化</b>：曲线方程里的一次项乘上 (mX + nY)，常数项乘上 (mX + nY)²，凑成关于 X、Y 的二次齐次式。</li>
+        <li><b>同除 X²</b>：令 k = Y/X，得到关于 k 的二次方程；它的两根就是 PA、PB 的斜率，直接用韦达定理。</li>
+      </ol>
+      <h4>② 椭圆上的结论（P 在椭圆上）</h4>
+      <p>椭圆 <span class="bn-f inline">x²/a² + y²/b² = 1</span>，P(x₀, y₀) 在椭圆上，AB：<span class="bn-f inline">mX + nY = 1</span>。齐次化后：</p>
+      <p class="bn-f">X²/a² + Y²/b² + (2x₀X/a² + 2y₀Y/b²)(mX + nY) = 0</p>
+      <p>同除 X²、令 k = Y/X：</p>
+      <p class="bn-f">(1/b² + 2y₀n/b²)k² + (2x₀n/a² + 2y₀m/b²)k + (1/a² + 2x₀m/a²) = 0</p>
+      <p>于是：</p>
+      <p class="bn-f">k₁ + k₂ = −(2x₀n/a² + 2y₀m/b²) / (1/b² + 2y₀n/b²)<br>k₁k₂ = (1/a² + 2x₀m/a²) / (1/b² + 2y₀n/b²)</p>
+      <h4>③ 易错提醒</h4>
+      <ul>
+        <li>直线过 P 时不能这样设（X、Y 会同时为 0）。</li>
+        <li>别忘了 Δ &gt; 0，以及 X = x − x₀ 的回代。</li>
+        <li>斜率不存在（竖直线）的情况要单独讨论。</li>
+      </ul>
+      <p class="bn-foot">—— 把“设点、联立、硬算”换成“移轴、齐次、韦达”。</p>
+    </div>
+    <div class="book-note-pane" data-note="chem" hidden>
+      <div class="bn-head"><span class="ico">化</span><span><b>化学 · 分布系数图与缓冲溶液</b><i>高二秋季第 16 讲 · 水溶液中的离子平衡</i></span></div>
+      <h4>① 分布系数图：交点看 K</h4>
+      <ul>
+        <li>两条相邻曲线的交点处，两种微粒浓度相等，此时 <b>pH = pKa</b>。</li>
+        <li>例：H₂S 图中 δ(H₂S) = δ(HS⁻) 的交点为 pH = 7 → pKa₁ = 7；δ(HS⁻) = δ(S²⁻) 的交点为 pH = 13 → pKa₂ = 13。</li>
+      </ul>
+      <h4>② 由 pKa 判断微粒大小</h4>
+      <ul>
+        <li>pH 在 pKa₁ 与 pKa₂ 之间（7 ~ 13）→ 以 HS⁻ 为主。</li>
+        <li>例：pH = 11 时，c(HS⁻) &gt; c(S²⁻)，且 c(HS⁻) &gt; c(H₂S)。</li>
+        <li>相差 1 个 H⁺ 的微粒：当 c(H₂S) = c(S²⁻) 时，<b>pH = ½(pKa₁ + pKa₂)</b>。</li>
+        <li>推导：Ka₁·Ka₂ = [H⁺]²·c(S²⁻)/c(H₂S)，浓度相等时 [H⁺]² = Ka₁Ka₂。</li>
+        <li>相差 2 个 H⁺：以 ½(pKa₁ + pKa₂) 为分界判断谁大谁小。</li>
+      </ul>
+      <h4>③ NaHA 溶液 pH 速算</h4>
+      <p class="bn-f">pH ≈ ½(pKa₁ + pKa₂) = ½pKa₁ + ½pKa₂</p>
+      <p>如 NaHS：pH ≈ ½(7 + 13) = 10。</p>
+      <h4>④ A⁻/HA 与缓冲溶液</h4>
+      <p class="bn-f">pH = pKa + lg[c(A⁻) / c(HA)]</p>
+      <ul>
+        <li>当 lg[c(A⁻)/c(HA)] = 0，即 c(A⁻) = c(HA) 时，pH = pKa。</li>
+        <li>缓冲液 HA : A⁻ = 1 : 1 时，pH ≈ pKa。</li>
+      </ul>
+      <h4>⑤ 三坐标图：先竖看，再横看</h4>
+      <p>先沿竖直方向找等值线，再沿横向比较；a 点对应的 Y₂ 与 b 点相同。</p>
+      <h4>⑥ 原电池基础</h4>
+      <p>原电池是把 <b>化学能</b> 转化为 <b>电能</b> 的装置。</p>
+      <ul>
+        <li>① 有自发的氧化还原反应（如 Fe 的锈蚀）。</li>
+        <li>② 有活动性不同的电极（不一定必须有金属电极）。</li>
+        <li>③ 有电解质溶液。</li>
+        <li>④ 形成闭合回路。</li>
+      </ul>
+      <p class="bn-foot">—— 交点求 Ka、pKa 判大小、1:1 缓冲 pH ≈ pKa。</p>
+    </div>
+    <div class="book-note-pane" data-note="phys" hidden>
+      <div class="bn-head"><span class="ico">物</span><span><b>物理 · 电磁二级结论</b><i>常用但冷门，考场上省下推导时间</i></span></div>
+      <h4>① 速度选择器</h4>
+      <p class="bn-f">qE = qvB → v = E / B</p>
+      <p>只看速度，与粒子的电荷量、质量、电性都无关；穿出时速度方向不变。</p>
+      <h4>② 质谱仪</h4>
+      <p class="bn-f">qU = ½mv²，r = mv/(qB) → r = (1/B)·√(2mU/q)</p>
+      <p>比荷 q/m = 2U/(B²r²)。同一加速电压下，半径越大，比荷越小。</p>
+      <h4>③ 回旋加速器</h4>
+      <p class="bn-f">E_km = q²B²R²/(2m)</p>
+      <p>最大动能由 D 形盒半径 R 和磁感应强度 B 决定，与加速电压 U 无关；交变电压的周期必须等于粒子回旋周期 T = 2πm/(qB)。</p>
+      <h4>④ 霍尔效应</h4>
+      <p class="bn-f">U_H = IB/(nqd)</p>
+      <p>d 为沿磁场方向的厚度；由 U_H 的正负可判断载流子是正电荷还是负电荷。</p>
+      <h4>⑤ 电磁流量计</h4>
+      <p class="bn-f">U = Bdv，Q = vS = πdU/(4B)</p>
+      <h4>⑥ 感应电荷量</h4>
+      <p class="bn-f">q = nΔΦ / R总</p>
+      <p>只与磁通量变化量和总电阻有关，与时间长短、过程快慢无关。</p>
+      <h4>⑦ 恒力拉棒与“收尾速度”</h4>
+      <p class="bn-f">F − B²L²v/R = 0 → v_m = FR/(B²L²)</p>
+      <p>求位移时：把安培力冲量写成 BLq，而 q = BLx/R，再配合动量定理即可解出 x。</p>
+      <h4>⑧ 电容器动态分析</h4>
+      <p class="bn-f">C = εS/(4πkd)，U = Q/C，E = U/d</p>
+      <ul>
+        <li>断开电源（Q 不变）：E = 4πkQ/(εS)，与板间距 d 无关。</li>
+        <li>保持接电源（U 不变）：d 增大 → E 减小。</li>
+      </ul>
+      <h4>⑨ 等量点电荷的电场</h4>
+      <ul>
+        <li>等量异种电荷：连线上中点电场最小；中垂线上中点电场最大。</li>
+        <li>等量同种电荷：连线中点电场为 0；中垂线上中点也为 0，向外先增大后减小。</li>
+      </ul>
+      <h4>⑩ LC 振荡电路</h4>
+      <p class="bn-f">T = 2π√(LC)</p>
+      <p>周期与初始电荷量、电压无关；电荷量最大时电流为 0，电流最大时电荷量为 0。</p>
+      <p class="bn-foot">—— 冷门不是偏门：认得出模型，就能一步写结果。</p>
+    </div>
+    <div class="book-note-pane" data-note="eng" hidden>
+      <div class="bn-head"><span class="ico">英</span><span><b>英语 · 阅读理解细节题（下）</b><i>高二英语秋季第 13 讲 · Reading Skills — Detail Understanding Part 2</i></span></div>
+      <h4>① 细节题错误选项四类</h4>
+      <div class="xn-trap">
+        <div><b>无</b><span>无中生有</span></div>
+        <div><b>偏</b><span>以偏概全；夸大事实</span></div>
+        <div><b>混</b><span>张冠李戴；答非所问</span></div>
+        <div><b>反</b><span>因果颠倒；顺序颠倒；主宾颠倒；事实相反；评价相反</span></div>
+      </div>
+      <p>对策：先定位题干关键词，再逐一核对选项里的“范围、对象、因果、方向”有没有被偷换。</p>
+      <h4>② 本讲重点词汇</h4>
+      <ul class="xn-words">
+        <li><b>inspector</b><span class="ph">/ɪnˈspektə(r)/</span>n. 检查员</li>
+        <li><b>extend</b><span class="ph">/ɪkˈstend/</span>v. 伸出</li>
+        <li><b>steady</b><span class="ph">/ˈstedi/</span>vt. 使稳定；稳固</li>
+        <li><b>applaud</b><span class="ph">/əˈplɔːd/</span>vt. 赞同；称赞；向……喝彩</li>
+        <li><b>correspondent</b><span class="ph">/ˌkɒrəˈspɒndənt/</span>n. 通讯记者</li>
+        <li><b>witness</b><span class="ph">/ˈwɪtnəs/</span>vt. 目击</li>
+        <li><b>authentic</b><span class="ph">/ɔːˈθentɪk/</span>adj. 真正的</li>
+        <li><b>occasionally</b><span class="ph">/əˈkeɪʒnəli/</span>adv. 偶尔；间或</li>
+        <li><b>coordinated</b><span class="ph">/kəʊˈɔːdɪneɪtɪd/</span>adj. 协调的</li>
+        <li><b>soak</b><span class="ph">/səʊk/</span>v. 沉浸在（工作或学习中）</li>
+        <li><b>motivation</b><span class="ph">/ˌməʊtɪˈveɪʃn/</span>n. 动机；积极性</li>
+        <li><b>precise</b><span class="ph">/prɪˈsaɪs/</span>adj. 精确的</li>
+        <li><b>ingredient</b><span class="ph">/ɪnˈɡriːdiənt/</span>n. 原料；组成部分</li>
+        <li><b>accuracy</b><span class="ph">/ˈækjərəsi/</span>n. 准确性</li>
+        <li><b>standard</b><span class="ph">/ˈstændəd/</span>n. 标准</li>
+        <li><b>continuous</b><span class="ph">/kənˈtɪnjuəs/</span>adj. 连续的；持续的</li>
+        <li><b>automatic</b><span class="ph">/ˌɔːtəˈmætɪk/</span>adj. 自动的</li>
+        <li><b>compose</b><span class="ph">/kəmˈpəʊz/</span>vi. 作曲</li>
+        <li><b>assess</b><span class="ph">/əˈses/</span>vt. 评定；评估</li>
+        <li><b>capacity</b><span class="ph">/kəˈpæsəti/</span>n. 能力；容量</li>
+      </ul>
+      <h4>③ 高频短语</h4>
+      <ul class="xn-words">
+        <li><b>be combined with</b>与……结合</li>
+        <li><b>raise awareness of</b>提高……的意识</li>
+        <li><b>come across</b>偶遇；无意中遇到</li>
+        <li><b>elementary school</b>小学</li>
+        <li><b>reflect on</b>仔细考虑；思考</li>
+        <li><b>access to...</b>接近；使用……的机会</li>
+        <li><b>give a... account of</b>描述……</li>
+        <li><b>be identical to</b>与……相同</li>
+        <li><b>carry out</b>实施；执行</li>
+        <li><b>in terms of</b>就……而言</li>
+        <li><b>be exposed to</b>暴露在……中</li>
+        <li><b>apply to</b>适用于……；应用于……</li>
+      </ul>
+      <p class="bn-foot">—— 无、偏、混、反，四个字先排掉一半错误选项。</p>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -795,11 +1056,11 @@
 </div>
 <div class="test-badge" id="testBadge" title="点击恢复时间锁">测试模式 · 点击恢复锁定</div>
 
-<script defer src="../preview_assets/theme-ui.js?v=20270102092819"></script>
-<script defer src="../preview_assets/nav-back.js?v=20270102092819"></script>
-<script defer src="../preview_assets/firework-text.js?v=20270102092819"></script>
-<script defer src="../preview_assets/light-up.js?v=20270102092819"></script>
-<script defer src="../preview_assets/crypto-js.min.js?v=20270102092819"></script>
+<script defer src="../../preview_assets/theme-ui.js?v=20270102092819"></script>
+<script defer src="../../preview_assets/nav-back.js?v=20270102092819"></script>
+<script defer src="../../preview_assets/firework-text.js?v=20270102092819"></script>
+<script defer src="../../preview_assets/light-up.js?v=20270102092819"></script>
+<script defer src="../../preview_assets/crypto-js.min.js?v=20270102092819"></script>
 <script defer src="../NewYearCommon/wish-cipher.js?v=20270102092819"></script>
 <script>
 (function(){
@@ -824,7 +1085,7 @@
     try{
       var q=new URLSearchParams(location.search);
       if(validTestKey(q.get('preview')) || validTestKey(q.get('test'))) return true;
-      return validTestKey(localStorage.getItem('nyteacher_preview'));
+      return validTestKey(localStorage.getItem('nyxdf_preview'));
     }catch(err){ return false; }
   }
   var testMode=isTestMode();
@@ -851,7 +1112,7 @@
   }
   function enterTestMode(kind){
     testMode=true; unlocked=true; markArrived(); hideLock();
-    try{ localStorage.setItem('nyteacher_preview',TEST_SIG); }catch(err){}
+    try{ localStorage.setItem('nyxdf_preview',TEST_SIG); }catch(err){}
     showBadge(); testMsg.textContent='';
     if(kind==='late'){
       lateShown=true;
@@ -861,7 +1122,7 @@
     }
   }
   function exitTestMode(){
-    try{ localStorage.removeItem('nyteacher_preview'); }catch(err){}
+    try{ localStorage.removeItem('nyxdf_preview'); }catch(err){}
     var u=new URL(location.href);
     ['preview','test','late','after'].forEach(function(k){ u.searchParams.delete(k); });
     location.replace(u.toString());
@@ -911,10 +1172,10 @@
     if(!forceLate){
       if(testMode) return false;
       if(Date.now() < target + 5*60*1000) return false;
-      try{ if(localStorage.getItem('nyteacher_late_shown')==='1') return false; }catch(err){}
+      try{ if(localStorage.getItem('nyxdf_late_shown')==='1') return false; }catch(err){}
     }
     lateShown=true;
-    if(!forceLate){ try{ localStorage.setItem('nyteacher_late_shown','1'); }catch(err){} }
+    if(!forceLate){ try{ localStorage.setItem('nyxdf_late_shown','1'); }catch(err){} }
     unlocked=true; markArrived(); hideLock();
     setTimeout(showLate,650);
     return true;
@@ -924,7 +1185,7 @@
     if(!document.body.classList.contains('arrived')){ unlocked=true; hideLock(); document.body.classList.remove('locked'); }
   });
   var autoShowed=false;
-  try{ autoShowed=localStorage.getItem('nyteacher_showed')==='1'; }catch(err){}
+  try{ autoShowed=localStorage.getItem('nyxdf_showed')==='1'; }catch(err){}
   function tick(){
     var diff=target-Date.now();
     if(diff<=0){
@@ -940,7 +1201,7 @@
           markArrived();
           if(!showLateBlessing()){
             celebrate(false, function(){ if(curStep===0) goStep(1); });
-            if(!autoShowed){ autoShowed=true; try{localStorage.setItem('nyteacher_showed','1');}catch(err){} }
+            if(!autoShowed){ autoShowed=true; try{localStorage.setItem('nyxdf_showed','1');}catch(err){} }
           }
         }
       }
@@ -956,7 +1217,7 @@
   var qs=new URLSearchParams(location.search);
   var to=(qs.get('to')||'').trim(), from=(qs.get('from')||'').trim(), viaName=(qs.get('name')||'').trim();
   var sign=from||viaName;                           // 落款只取 from/name，不再把收件人 to 当成落款
-  var displayTo=to?to.slice(0,24):'教过我的每一位老师';
+  var displayTo=to?to.slice(0,24):'新东方的老师们';
   var displayFrom=sign?sign.slice(0,24):'你们的学生';
   if(to) $('toName').textContent=displayTo;
   $('fromName').textContent=displayFrom;
@@ -1035,7 +1296,6 @@
   try{resize();}catch(err){}window.addEventListener('resize',resize);try{loop();}catch(err){}
 
   function playShow(autoAdvance){
-    preloadPhotos();
     if(autoAdvance && showStarted) return;
     showStarted=true;
     if($('showBtn')) $('showBtn').textContent='✦ 再看一遍';
@@ -1093,7 +1353,6 @@
     }
   }
   $('lightBtn').addEventListener('click',function(){
-    preloadPhotos();
     if(!lit){
       lit=true;this.textContent='再看一场烟花 ✦';this.classList.add('done');
       if(!document.body.classList.contains('arrived')){ unlocked=true; hideLock(); document.body.classList.remove('locked'); }
@@ -1107,7 +1366,7 @@
   });
   $('showBtn').addEventListener('click',function(){ playShow(!showStarted); });
   $('againBtn').addEventListener('click',function(){ playShow(false); });
-  $('nextAlbum').addEventListener('click',function(){ goStep(3); });
+  $('nextSubject').addEventListener('click',function(){ goStep(3); });
   $('nextLetter').addEventListener('click',function(){ goStep(5); });
   $('nextNow').addEventListener('click',function(){ goStep(4); });
   $('nextFortune').addEventListener('click',function(){ goStep(6); });
@@ -1242,80 +1501,6 @@
   function setStepTimer(fn,ms){ clearStepTimer(); stepTimer=setTimeout(function(){ stepTimer=null; fn(); },ms); }
   function setLampTimer(fn,ms){ clearLampTimer(); lampTimer=setTimeout(function(){ lampTimer=null; fn(); },ms); }
 
-  /* ---------- 第二幕 · 三年剪影：校园相册（引用初中回忆录里的照片） ---------- */
-  var ALBUM=[
-    {src:'https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/MiddleSchoolYearBook/img/1.jpg',local:'../MiddleSchoolYearBook/img/1.jpg',cap:'校门口的花开了又落，一开就是三年。'},
-    {src:'https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/MiddleSchoolYearBook/img/17.jpg',local:'../MiddleSchoolYearBook/img/17.jpg',cap:'教室里，你们站在前面讲话的样子，我们一直记得。'},
-    {src:'https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/MiddleSchoolYearBook/img/2.jpg',local:'../MiddleSchoolYearBook/img/2.jpg',cap:'那栋楼前，我们集合过、笑过，也告过别。'},
-    {src:'https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/MiddleSchoolYearBook/img/16.jpg',local:'../MiddleSchoolYearBook/img/16.jpg',cap:'操场上跑过的圈，和抬头就能看见的云。'},
-    {src:'https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/MiddleSchoolYearBook/img/huanghun.jpg',local:'../MiddleSchoolYearBook/img/huanghun.jpg',cap:'放学后的黄昏，你们办公室的灯总亮得比我们晚。'},
-    {src:'https://cdn.jsdmirror.com/gh/DyWriteCode/DyWriteCode.github.io@bad50995/MiddleSchoolYearBook/img/12.jpg',local:'../MiddleSchoolYearBook/img/12.jpg',cap:'后来我们毕业了，才慢慢读懂你们写在黑板上的那些话。'}
-  ];
-
-  /* ---------- 照片预加载：不等到进入相册才开始下载，开灯/放烟花时就提前备好 ---------- */
-  var __photoCache=[];
-  function preloadPhotos(){
-    for(var ai=0;ai<ALBUM.length;ai++){
-      if(__photoCache[ai]) continue;
-      var pim=new Image();
-      pim.decoding='async';
-      pim.src=ALBUM[ai].src;
-      __photoCache[ai]=pim;
-    }
-    if(!__photoCache[6]){
-      var lim=new Image();
-      lim.decoding='async';
-      lim.src='../MiddleSchoolYearBook/img/baihua.jpg?v=20270102092819';
-      __photoCache[6]=lim;
-    }
-  }
-  preloadPhotos();
-  try{ window.addEventListener('load',function(){ setTimeout(preloadPhotos,120); }); }catch(err){}
-  var albumTimer=null, albumIdx=0;
-  function clearAlbumTimer(){ if(albumTimer){ clearInterval(albumTimer); albumTimer=null; } }
-  function preloadAlbum(){
-    ALBUM.forEach(function(p){ var im=new Image(); im.src=p.src; });
-  }
-  function showAlbum(i){
-    var p=ALBUM[i]; if(!p) return;
-    var img=$('albumPhoto'), cap=$('albumCap'), bars=$('albumBars');
-    if(!img) return;
-    img.classList.remove('on');
-    if(cap) cap.classList.add('swap');
-    setTimeout(function(){
-      img.onerror=function(){ img.onerror=null; if(p.local){ img.src=p.local; var rev=function(){ img.classList.add('on'); }; if(img.decode){ img.decode().then(rev,rev); } else { img.onload=rev; if(img.complete) rev(); } } };
-      img.src=p.src; img.alt=p.cap;
-      var reveal=function(){ img.classList.add('on'); };
-      if(img.decode){ img.decode().then(reveal,reveal); } else { img.onload=reveal; if(img.complete) reveal(); }
-      if(cap){
-        cap.textContent=p.cap;
-        requestAnimationFrame(function(){ cap.classList.remove('swap'); });
-      }
-      if(bars){
-        [].slice.call(bars.children).forEach(function(b,k){
-          b.className = k<i ? 'done' : (k===i ? 'on' : '');
-        });
-      }
-      if($('albumNow')) $('albumNow').textContent=String(i+1);
-    },260);
-  }
-  function startAlbum(){
-    clearAlbumTimer();
-    albumIdx=0;
-    showAlbum(0);
-    albumTimer=setInterval(function(){
-      albumIdx++;
-      if(albumIdx>=ALBUM.length){ clearAlbumTimer(); return; }
-      showAlbum(albumIdx);
-    },3800);
-  }
-  (function initAlbumBars(){
-    var bars=$('albumBars');
-    if(!bars) return;
-    ALBUM.forEach(function(){ bars.appendChild(document.createElement('i')); });
-    if($('albumTotal')) $('albumTotal').textContent=String(ALBUM.length);
-  })();
-
   /* ---------- 第四幕 · 一封信：进入后缓缓自动向上滚动 ---------- */
   function startLetterScroll(){
     var pane=steps[4];
@@ -1346,7 +1531,7 @@
     n=Math.max(0,Math.min(steps.length-1,n));
     if(n===curStep) return;
     if(window.LightUp && window.LightUp.isPlaying && window.LightUp.isPlaying()){ try{ window.LightUp.stop(); }catch(err){} }
-    clearStepTimer(); clearLampTimer(); clearAutoShow(); clearAlbumTimer();
+    clearStepTimer(); clearLampTimer(); clearAutoShow();
     if(curStep===7) closeLampPop(true);
     curStep=n;
     steps.forEach(function(s,i){
@@ -1360,19 +1545,17 @@
     updateDots();
     if(n===3){ setStepTimer(function(){ if(curStep===3) goStep(4); },22000); }
     if(n===1){
-      /* 先让这一幕的卡片停留可读，再自动开场烟花秀；趁烟花时预载下一幕相册 */
+      /* 先让这一幕的卡片停留可读，再自动开场烟花秀 */
       showStarted=false;
       if($('showBtn')) $('showBtn').textContent='✦ 放一场烟花';
       clearAutoShow();
-      preloadAlbum();
       autoShowTimer=setTimeout(function(){
         autoShowTimer=null;
         if(curStep===1 && !showStarted) playShow(true);
       },9000);
     }else if(n===2){
-      /* 第二幕：六张校园旧照缓缓翻过，看完再进信 */
-      startAlbum();
-      setStepTimer(function(){ if(curStep===2) goStep(3); },ALBUM.length*3800+2400);
+      /* 第二幕：四科蜕变卡片，留足阅读时间再进信 */
+      setStepTimer(function(){ if(curStep===2) goStep(3); },38000);
     }else if(n===3){
       /* 第三幕：长信缓缓自动滚动，50 秒后自动进入抽签 */
       startLetterScroll();
@@ -1407,7 +1590,7 @@
   loadWishesFile();
 
   /* ---------- 心愿落盘到 NewYearCommon/wishes.json（静态站无后端，沿用问卷的加密凭证方式） ---------- */
-  var WISH_API='https://api.github.com/repos/DyWriteCode/DyWriteCode.github.io/contents/NewYearCommon/wishes.json';
+  var WISH_API='https://api.github.com/repos/DyWriteCode/DyWriteCode.github.io/contents/NewYear/NewYearCommon/wishes.json';
   var cryptoPromise=null;
   function ensureCryptoJs(){
     if(window.CryptoJS&&window.CryptoJS.AES) return Promise.resolve();
@@ -1488,12 +1671,12 @@
   }
 
   /* ---------- 第五幕 · 许愿灯 ---------- */
-  try{ var oldWish=localStorage.getItem('nyteacher_wish'); if(oldWish) $('wishSaved').textContent='✦ 已收好你写下的那句：'+oldWish; }catch(err){}
+  try{ var oldWish=localStorage.getItem('nyxdf_wish'); if(oldWish) $('wishSaved').textContent='✦ 已收好你写下的那句：'+oldWish; }catch(err){}
   $('wishBtn').addEventListener('click',function(){
     var txt=($('wishInput').value||'').trim();
     if(!txt){ $('wishInput').focus(); toast('先写一句再点灯吧 ✦'); return; }
     txt=txt.slice(0,48);
-    try{ localStorage.setItem('nyteacher_wish',txt); }catch(err){}
+    try{ localStorage.setItem('nyxdf_wish',txt); }catch(err){}
     $('wishSaved').textContent='✦ 已收好你写下的那句：'+txt+' · 正在放入灯海…';
     $('wishInput').value='';
     var signer=((wishSignEl&&wishSignEl.value)||'').replace(/\s+/g,' ').trim().slice(0,16)||defaultWishSigner;
@@ -1558,6 +1741,25 @@
   });
 
   /* 所有变量与函数就绪后再启动时间检查，确保年后真实打开也能正常演出 */
+
+  /* ---------- 课堂小抄 / 课本里的一页 ---------- */
+  var bookNoteMask=$('bookNoteMask');
+  function openBookNote(kind){
+    if(!bookNoteMask) return;
+    if(typeof clearStepTimer==='function') clearStepTimer();
+    var panes=bookNoteMask.querySelectorAll('.book-note-pane');
+    for(var pi=0;pi<panes.length;pi++) panes[pi].hidden=(panes[pi].getAttribute('data-note')!==kind);
+    var card=bookNoteMask.querySelector('.book-note-card'); if(card) card.scrollTop=0;
+    bookNoteMask.classList.add('show');
+  }
+  function closeBookNote(){ if(bookNoteMask) bookNoteMask.classList.remove('show'); }
+  var bookNoteBtns=document.querySelectorAll('.book-note-btn');
+  for(var bi=0;bi<bookNoteBtns.length;bi++) bookNoteBtns[bi].addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); openBookNote(this.getAttribute('data-note')); });
+  if(bookNoteMask){
+    bookNoteMask.addEventListener('click',function(e){ if(e.target===bookNoteMask) closeBookNote(); });
+    var bnc=$('bookNoteClose'); if(bnc) bnc.addEventListener('click',closeBookNote);
+  }
+
   goStep(0);
   tick(); setInterval(tick,1000);
   if(forceLate) showLateBlessing();

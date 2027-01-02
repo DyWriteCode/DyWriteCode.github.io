@@ -23,7 +23,7 @@ const READ_DIR = 'Memory/read';
 const API = 'https://api.github.com/repos/' + REPO + '/contents/' + DIR;
 const READ_API = 'https://api.github.com/repos/' + REPO + '/contents/' + READ_DIR;
 const READ_RAW = 'https://raw.githubusercontent.com/' + REPO + '/main/' + READ_DIR + '/';
-const CIPHER_URL = 'https://raw.githubusercontent.com/DyWriteCode/DyWriteCode.github.io/main/NewYearCommon/wish-cipher.js';
+const CIPHER_URL = 'https://raw.githubusercontent.com/DyWriteCode/DyWriteCode.github.io/main/NewYear/NewYearCommon/wish-cipher.js';
 const PWD = Buffer.from('Dy' + '20090918', 'utf8');
 const FIXIV = Buffer.from('0123456789abcdef', 'utf8');
 
