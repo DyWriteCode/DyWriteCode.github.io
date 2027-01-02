@@ -3,6 +3,12 @@ name: Deploy GitHub Pages
 on:
   push:
     branches: [main]
+  # 版本/清单/提交历史三个工作流会在 push 后再补几个 [skip ci] 提交，
+  # 等最后一个工作流跑完再部署一次，保证线上拿到的是含这些文件的最新 main
+  workflow_run:
+    workflows: ["Generate Commit History HTML"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -23,6 +29,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
