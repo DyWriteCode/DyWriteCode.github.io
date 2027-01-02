@@ -420,8 +420,10 @@ function resolveUri(u) {
   if (u.indexOf('file://') === 0) return null;
   return RAW + u.replace(/^\/+/, '');
 }
+function bust(u) { return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'ts=' + Date.now() + '-' + crypto.randomBytes(4).toString('hex'); }
 async function probeUri(u) {
-  const r = await fetch(u + (u.indexOf('?') >= 0 ? '&' : '?') + 'ts=' + Date.now(), { cache: 'no-store' });
+  /* raw CDN 会缓存纯 ?ts= 请求，加随机后缀确保拿到真实最新版本 */
+  const r = await fetch(bust(u), { cache: 'no-store' });
   if (!r.ok) throw new Error('无法访问 ' + u + '（HTTP ' + r.status + '）；可用 --no-probe 只登记引用');
   const buf = Buffer.from(await r.arrayBuffer());
   return { buf: buf, hash: sha256(buf), size: buf.length, mime: r.headers.get('content-type') || '' };
@@ -459,8 +461,14 @@ async function fileAdd(uri, opts) {
   rec.derived_memory_refs = old ? (old.data.derived_memory_refs || []) : [];
   rec.content_sync_policy = policy;
   rec.needs_review = !!drift;
-  const out = await putJson(fileOf(rec.file_id), rec, old ? old.sha : null, 'memory: file ref ' + rec.file_id);
-  if (!out.ok) throw new Error('写入文件引用失败');
+  let out = null;
+  for (let k = 0; k < 3; k++) {
+    const cur = await getFileRef(rec.file_id);
+    out = await putJson(fileOf(rec.file_id), rec, cur ? cur.sha : null, 'memory: file ref ' + rec.file_id);
+    if (out.ok || !out.conflict) break;
+    await new Promise(function (r) { setTimeout(r, 700); });
+  }
+  if (!out || !out.ok) throw new Error('写入文件引用失败（基线冲突，请稍后重试）');
   if (pin && p && p.size <= 65536) {
     const prel = D.pinned + '/' + rec.file_id + '.txt';
     const pf = await getJson(prel);
@@ -485,7 +493,7 @@ async function fetchFile(fid, opts) {
     if (p) { buf = Buffer.from(String(p.data), 'base64'); from = 'pinned'; }
   }
   if (!buf) {
-    const r = await fetch(rec.source_uri + (rec.source_uri.indexOf('?') >= 0 ? '&' : '?') + 'ts=' + Date.now(), { cache: 'no-store' });
+    const r = await fetch(bust(rec.source_uri), { cache: 'no-store' });
     if (!r.ok) throw new Error('按需拉取失败 HTTP ' + r.status + ' · ' + rec.source_uri);
     buf = Buffer.from(await r.arrayBuffer()); from = 'remote';
     const real = sha256(buf);
