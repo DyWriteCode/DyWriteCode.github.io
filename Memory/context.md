@@ -1,5 +1,5 @@
 【跨设备记忆 · 语义状态】
-rev=26 · 活跃条目 7 · 文件引用 1 · 未解决冲突 0 · 本次增量拉取 0 条
+rev=27 · 活跃条目 8 · 文件引用 1 · 未解决冲突 0 · 本次增量拉取 0 条
 以下都是已发生的事实与约定，请直接继承，不要重复询问；新进展用「记忆写入」增量更新，不要重写整份历史。
 
 ## 事实 / fact
@@ -9,6 +9,8 @@ rev=26 · 活跃条目 7 · 文件引用 1 · 未解决冲突 0 · 本次增量�
   标签：记忆系统、架构、工具记录
 - [`i-20270102-1938-3d8f`] v3 路线 A 已实现：记忆同步层 v2 采用条目化 + 增量清单 + sha 基线合并 + 文件引用按需拉取
   标签：架构、v2
+- [`i-20270102-2122-57fa`] v1 站点仓库提交与推送方式：站点仓库：DyWriteCode/DyWriteCode.github.io（本地克隆位于沙箱工作目录 repo/；PAT 存放在上一级 token.txt，绝不写入记忆、仓库或任何日志）。 / 一、提交网站文件（代码/页面/脚本）的标准方式 / 1) 若有未提交改动而又要先同步：git stash push -m "wip"； / 2) git pull --rebase origin main —— 必须执行：bot 工作流与记忆系统会通过 GitHub Contents API 直接提交，远端经常前进； / 3) git add -A && git commit -m "说明改动"，作者统一用 git -c user.name="DyWriteCode" -c user.email="133732260+DyWriteCode@users.noreply.github.com"； / 4) 再次 git pull --rebase origin main； / 5) TOKEN=$(cat ../token.txt); git push "https://x-access-token:${TOKEN}@github.com/DyWriteCode/DyWriteCode.github.io.git" HEAD:main。 / 二、常见问题 / - 有未提交改动时不能 pull --rebase：先 stash 再 pull，再 stash pop（有冲突手工合并）。 / - push 报 cannot lock ref ... is at ... but expected ...：并发写入，重新 git pull --rebase origin main 后再 push，重试即可。 / - 账号邮箱已验证（历史问题：主邮箱未验证会导致 push 被拒、Actions startup_failure、Pages 构建失败）。 / - 部署：.github/workflows/deploy-pages.yml（GitHub Actions 工作流，push 自动触发，bot 提交后 workflow_run 再补部署）；约 1 分钟后生效，用 version.json 的 SHA 核对；线上 Pages 快照可能比 main 慢一拍。 / - 不要手改自动生成文件：version.json、pages.json、commit-history.html；也不要手改记忆系统的 Memory/index.json、Memory/context.md、Memory/read/*.md（由 CLI/管理端自动维护）。 / - 记忆数据不走 git：用 node /tmp/wbmem.js upsert/update/delete 或网页管理端，经 Contents API 直接写 Memory/items/<ID>.json，自动更新 index.json、read/<ID>.md、context.md。 / - 文件类资料用 file-add 登记「引用 + 版本哈希 + 摘要 + 片段」，不默认提交文件内容；需要内容时 fetch 按需拉取。
+  标签：提交规范、站点、部署、协作约定
 
 ## 任务状态 / task_state
 - [`i-20270102-1937-4bd9`] v1 未完成事项 · 搭建跨设备对话记忆系统：在另一台设备上粘贴系统提示词，执行一次 curl 准备命令，再试「记忆继承 <本记忆ID>」 / - 如需长期多份记忆，可用触发词定期存档或更新同一 ID
