@@ -120,20 +120,30 @@
     wrap.appendChild(homeBtn);
   }
 
-  /* 同步全站外观设置：未引入 theme-ui 的老页面自动补齐外观面板 */
+  /* 新年 UI 只允许出现在节日 / 纪念类页面；工具页（TEST_FUNCION）、记忆库、tools 等一律不注入，
+     避免飘落层、金色节日样式与悬浮按钮盖住页面操作 */
+  function isFestivePage() {
+    var p = location.pathname;
+    return isHome() || /^\/(NewYear|birthday|Notes|MiddleSchoolYearBook)(\/|$)/i.test(p);
+  }
   function syncUi() {
     var prefix = rootPrefix();
+    var festivePage = isFestivePage();
     try {
       var t = localStorage.getItem('site_theme') === 'light' ? 'light' : 'dark';
-      var f = localStorage.getItem('site_festive');
-      if (f !== 'on' && f !== 'off') {
-        /* 新年档期（12 月 20 日 — 次年 2 月 20 日）默认开启新年风格，与 theme-ui.js 保持一致 */
-        var nd = new Date(), nm = nd.getMonth() + 1, nday = nd.getDate();
-        var season = (nm > 12 || (nm === 12 && nday >= 20)) || (nm < 2 || (nm === 2 && nday <= 20));
-        f = season ? 'on' : 'off';
+      var f = 'off';
+      if (festivePage) {
+        f = localStorage.getItem('site_festive');
+        if (f !== 'on' && f !== 'off') {
+          /* 新年档期（12 月 20 日 — 次年 2 月 20 日）默认开启新年风格，与 theme-ui.js 保持一致 */
+          var nd = new Date(), nm = nd.getMonth() + 1, nday = nd.getDate();
+          var season = (nm > 12 || (nm === 12 && nday >= 20)) || (nm < 2 || (nm === 2 && nday <= 20));
+          f = season ? 'on' : 'off';
+        }
       }
       document.documentElement.setAttribute('data-theme', t);
-      document.documentElement.setAttribute('data-festive', f);
+      document.documentElement.setAttribute('data-festive', festivePage ? f : 'off');
+      if (!festivePage) document.documentElement.setAttribute('data-no-festive', '1');
     } catch (e) {}
     /* 全站暗色兜底：修正老页面硬编码亮色，必须后于页面原样式加载 */
     if (!document.querySelector('link[href*="dark-fix.css"]')) {
@@ -141,6 +151,14 @@
       dk.rel = 'stylesheet';
       dk.href = prefix + 'preview_assets/dark-fix.css?v=' + ASSET_V;
       document.head.appendChild(dk);
+    }
+    if (!festivePage) {
+      /* 兜底清理：即使页面自身引入了 theme-ui，也移除其挂载的悬浮入口与飘落层 */
+      ['tuWrap', 'tuFestiveLayer'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && el.parentNode) el.parentNode.removeChild(el);
+      });
+      return;
     }
     if (document.getElementById('tuWrap')) return;
     if (document.querySelector('link[href*="theme-ui.css"],script[src*="theme-ui.js"]')) return;
@@ -181,6 +199,7 @@
   /* 为各选择页下的礼物子页面补充烟花秀入口 */
   var fwWait = 0;
   function syncFirework() {
+    if (!isFestivePage()) return;
     var prefix = rootPrefix();
     if (document.querySelector('script[src*="firework-text.js"]')) {
       if (window.FireworkShow || ++fwWait > 20) loadBoost();

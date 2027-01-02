@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="dark" data-festive="off" data-no-festive="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>跨设备记忆同步 · WorkBuddy Memory v2</title>
+<title>跨设备记忆同步 · Memory v2</title>
 <meta name="description" content="条目化语义状态、增量同步、版本合并、文件按需拉取：查询、编辑、回滚、导出。">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b1020">
@@ -129,7 +129,7 @@ textarea.tall{min-height:190px}
 <div class="wrap">
   <div class="hd">
     <div>
-      <div class="eyebrow">WORKBUDDY · MEMORY SYNC LAYER V2</div>
+      <div class="eyebrow">CROSS-DEVICE · MEMORY SYNC LAYER V2</div>
       <h1>跨设备记忆同步</h1>
       <p class="sub">同步语义状态，不同步原始历史全文；条目化、增量、版本合并，文件内容默认只存引用与哈希，按需拉取。</p>
     </div>
@@ -270,16 +270,20 @@ var FILTER='all';
 
 /* ---------------- 协议文本（与 /workspace/对话记忆系统提示词.txt 保持一致） ---------------- */
 var PROTOCOL=[
-'【WorkBuddy 跨设备记忆同步协议 v2】',
-'我接入了一个跨设备记忆同步层：同步语义状态，不同步原始历史全文；文件内容默认不同步，只同步引用 + 版本哈希 + 摘要 + 片段，按需拉取。',
+'【跨设备 AI 记忆同步协议 v2 · 通用版】',
+'我接入了一个跨设备记忆同步层：同步语义状态（事实、偏好、任务状态、文件引用、结论与待办），不同步原始聊天全文；',
+'文件内容默认不同步，只同步引用 + 版本哈希 + 摘要 + 片段，需要时按需拉取。',
+'它不绑定某一个 AI 产品：任何能执行命令的 AI / Agent（WorkBuddy、Claude Code、Cursor 等）都能直接读写；',
+'不能执行命令的网页模型（DeepSeek、豆包、ChatGPT 等）用网页管理端「一键继承块」或读取聚合明文上下文。',
 '网页管理端：https://dywritecode.github.io/Memory/',
 '',
-'零前置自取（任何设备、任何模型第一次使用只需要这一条命令；Node 18+；凭证自动获取，不要向我索要 Token）：',
+'一、能执行命令的 AI（WorkBuddy / Claude Code / 其他 CLI Agent）',
+'零前置自取（每台设备第一次只需这一条；Node 18+；凭证自动获取，不要向我索要 Token）：',
 'curl -fsSL https://raw.githubusercontent.com/DyWriteCode/DyWriteCode.github.io/main/Memory/mem.js -o /tmp/wbmem.js && node /tmp/wbmem.js boot',
 'boot 输出的语义状态就是已发生的事实与约定，直接继承，不要重复询问；它只增量拉取变化的条目。',
 '',
 '触发词（我以这些词开头发消息时，严格按下述动作执行，不要只解释）：',
-'1) 记忆同步 / 记忆接管 / #记忆：执行上面那条自取命令（已下载过则 node /tmp/wbmem.js boot），继承输出的全部语义状态。',
+'1) 记忆同步 / 记忆接管 / #记忆：执行上面那条自取命令（已下载过则 node '+CLI+' boot），继承输出的全部语义状态。',
 '2) 记忆写入 / #写入：只把本次新增或变化的事实整理成条目 JSON，增量写入，不要重写已有条目：',
 '   echo \'{"type":"fact","title":"标题","content":"内容","tags":["标签"]}\' | node '+CLI+' upsert',
 '   类型：fact | preference | task_state | file_knowledge | summary | relation；可带 source_refs、semantic_links、confidence、status。',
@@ -287,20 +291,22 @@ var PROTOCOL=[
 '4) 记忆更新 <ID>：先 get，再 echo \'{"memory_id":"<ID>","content":"新内容"}\' | node '+CLI+' upsert（自动做基线校验与三方合并）。',
 '5) 记忆删除 <ID>：先向我确认一次，再 node '+CLI+' delete <ID>（--purge 为彻底删除）。',
 '6) 记忆冲突：node '+CLI+' conflicts；记忆合并 <ID> --pick local|remote|merge：node '+CLI+' resolve <ID> --pick merge。',
-'7) 记忆历史 <ID>：node '+CLI+' history <ID>；记忆回滚 <ID> <v>：node '+CLI+' rollback <ID> <v>。',
-'8) 文件登记 <URI>：node '+CLI+' file-add <URI> [--name X] [--summary X] [--pin]；文件列表：node '+CLI+' files；',
-'   文件拉取 <file_id>：node '+CLI+' fetch <file_id>（按版本哈希判缓存失效；--chunk N 只取片段）。',
-'9) 记忆链接 [ID]：node '+CLI+' link [ID]；记忆导出：node '+CLI+' export；记忆发布：node '+CLI+' publish。',
+'7) 记忆历史 <ID> / 记忆回滚 <ID> <v>：node '+CLI+' history <ID> / rollback <ID> <v>。',
+'8) 文件登记 <URI> / 文件列表 / 文件拉取 <file_id>：node '+CLI+' file-add <URI> [--name X] [--summary X] [--pin] / files / fetch <file_id>（按版本哈希判缓存失效；--chunk N 只取片段）。',
+'9) 记忆链接 [ID] / 记忆导出 / 记忆发布：node '+CLI+' link [ID] / export / publish。',
 '',
-'存储布局：Memory/index.json 增量清单（rev / items / files / conflicts）；Memory/items/<ID>.json 条目（正文加密、元数据明文）；',
-'Memory/files/<file_id>.json 文件引用；Memory/versions/ 版本轨迹；Memory/conflicts/ 冲突双方；Memory/context.md 聚合明文上下文。',
-'Contents API 的 sha 天然是乐观锁：简单并发自动三方合并（数组字段取并集），正文分歧保留双方并标记冲突，不静默覆盖。',
-'',
-'给其他网页端模型（DeepSeek / 豆包等，没有命令行）读取：',
-'把这句话连同链接发给它：',
+'二、不能执行命令的网页模型（DeepSeek / 豆包 / ChatGPT 等）',
+'方式 A（能联网读链接）：把这句话发给它：',
 '【外部模型读取记忆】请完整读取：https://raw.githubusercontent.com/DyWriteCode/DyWriteCode.github.io/main/Memory/context.md',
 '把它当作我们之前对话的语义状态继续；读完后只回复「已读取记忆」，不要重复询问已知信息；打不开链接就直接说明，不要编造。',
-'（管理端「一键继承块」可复制全文直接粘贴，适合不能联网或不能执行命令的设备。）',
+'方式 B（读不了链接）：打开网页管理端，点「一键继承块」，把复制的全文粘贴给它，并说「按这份语义状态继续」。',
+'管理端每张卡片还有「单条继承」「外部读取」，可复制单条内容。',
+'',
+'三、存储与一致性',
+'Memory/index.json 增量清单（rev / items / files / conflicts）；Memory/items/<ID>.json 条目（正文加密、元数据明文）；',
+'Memory/files/<file_id>.json 文件引用；Memory/versions/ 版本轨迹；Memory/conflicts/ 冲突双方；Memory/context.md 聚合明文上下文。',
+'Contents API 的 sha 是乐观锁：简单并发自动三方合并（数组字段取并集），正文分歧保留双方并标记冲突，不静默覆盖。',
+'文件默认不同步内容，只同步引用 + 版本哈希 + 摘要 + 片段；需要时 fetch；hash 变化标记 needs_review。',
 '',
 '要求：',
 '- 写入的是事实、偏好、任务状态、结论与待办，以及文件引用和关键片段，不是聊天全文，也不是工具日志堆砌。',
@@ -578,7 +584,7 @@ function publishContext(){
 }
 function copyInherit(id){
   var c=ITEMS[id];if(!c){toast('正文未缓存，请先增量刷新');return;}
-  copy('记忆继承（内联）：'+id+'\n类型：'+(c.item.type||'fact')+' · 版本 v'+c.v+'\n```text\n'+c.content+'\n```\n请按【WorkBuddy 跨设备记忆同步协议 v2】继承以上语义状态，接着往下做。','已复制单条继承块');
+  copy('记忆继承（内联）：'+id+'\n类型：'+(c.item.type||'fact')+' · 版本 v'+c.v+'\n```text\n'+c.content+'\n```\n请按【跨设备 AI 记忆同步协议 v2】继承以上语义状态，接着往下做。','已复制单条继承块');
 }
 function download(name,text){
   var b=new Blob([text],{type:'application/json'}),a=document.createElement('a');
@@ -871,7 +877,7 @@ function deleteFileRef(fid){
 /* ---------------- 事件 ---------------- */
 $('protocolHd').addEventListener('click',function(){$('protocolPanel').classList.toggle('closed');});
 $('btnProtocol').addEventListener('click',function(){copy(PROTOCOL,'已复制系统提示词 · 粘到任意设备对话开头');});
-$('btnBoot').addEventListener('click',function(){copy('记忆继承（内联 · 语义状态）：\n```text\n'+buildContext()+'\n```\n请按【WorkBuddy 跨设备记忆同步协议 v2】继承以上语义状态，接着往下做。','已复制一键继承块 · 粘到任意模型即可');});
+$('btnBoot').addEventListener('click',function(){copy('记忆继承（内联 · 语义状态）：\n```text\n'+buildContext()+'\n```\n请按【跨设备 AI 记忆同步协议 v2】继承以上语义状态，接着往下做。','已复制一键继承块 · 粘到任意模型即可');});
 $('btnPublish').addEventListener('click',publishContext);
 $('btnExport').addEventListener('click',function(){
   var out={schema:2,exported_at:now(),rev:IDX.rev,items:[],files:IDX.files,conflicts:IDX.conflicts};

@@ -94,3 +94,8 @@ html[data-festive="on"] .tu-festive{display:block}
   .tu-flake{animation:none;display:none}
   .tu-panel,.tu-fab{animation:none;transition:none}
 }
+
+/* 非节日页面（工具台 / 记忆库等）彻底隐藏新年层与外观入口 */
+html[data-no-festive="1"] .tu-festive,
+html[data-no-festive="1"] .tu-wrap,
+html[data-no-festive="1"] #gbFab { display:none !important; }

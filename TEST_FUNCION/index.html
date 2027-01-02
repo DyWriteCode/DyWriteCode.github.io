@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark" data-festive="on">
+<html lang="zh-CN" data-theme="dark" data-festive="off" data-no-festive="1">
     <head>
 
         <meta charset="UTF-8" />
-        <script>(function(){try{var d=new Date(),m=d.getMonth()+1,day=d.getDate();var season=(m>12||(m===12&&day>=20))||(m<2||(m===2&&day<=20));var t=localStorage.getItem('site_theme')||'dark';var f=localStorage.getItem('site_festive')||(season?'on':'off');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');document.documentElement.setAttribute('data-festive',f==='on'?'on':'off');}catch(e){}})();</script>
+        <script>(function(){try{var t=localStorage.getItem('site_theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');document.documentElement.setAttribute('data-festive','off');document.documentElement.setAttribute('data-no-festive','1');}catch(e){}})();</script>
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
         <title>TEST_FUNCION</title>
         <style>
@@ -132,7 +132,6 @@
                 box-shadow:0 14px 36px rgba(0,0,0,.28);
             }
             html[data-theme="dark"] .grid a:hover{border-color:#d8a46a;background:rgba(32,46,72,.88)}
-            html[data-festive="on"] .grid a{border-color:rgba(231,181,110,.65);box-shadow:0 0 26px rgba(226,164,96,.16)}
 
             /* ===== 隐藏入口折叠区：默认不展示，避免普通访客看到 ===== */
             html body.hub-page .sec-zone{max-width:800px;width:100%;margin:34px auto 0;text-align:center}
@@ -148,7 +147,6 @@
             html body.hub-page .sec-grid>a:not(.gift){border-style:dashed;font-size:13px;letter-spacing:.05em;min-height:74px}
             html body.hub-page .sec-note{margin-top:12px;font-size:11px;color:var(--hub-fg-dim);letter-spacing:.02em}
         </style>
-        <link href="../preview_assets/theme-ui.css?v=20270102115350" rel="stylesheet" />
 <link href="../preview_assets/hub-ui.css?v=20270102115350" rel="stylesheet" />
     </head>
     <body class="hub-page">
@@ -179,7 +177,6 @@
             <div class="grid sec-grid" id="secGrid" hidden></div>
         </div>
     </section>
-        <script src="../preview_assets/theme-ui.js?v=20270102115350"></script>
         <script src="../preview_assets/nav-back.js?v=20270102115350" defer></script>
         <script>
         (function(){
