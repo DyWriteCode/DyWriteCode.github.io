@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: version-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -37,21 +41,26 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add version.json
-          git add .
-          # 如果文件有变更则提交
-          git diff --staged --quiet || {
+          # 并发写入时避免 rebase 冲突：推送失败后放弃本地提交，回到远端最新再重新生成
+          for i in 1 2 3 4 5; do
+            git add -A
+            if git diff --staged --quiet; then
+              echo "No changes to commit."
+              exit 0
+            fi
             git commit -m "chore: update version.json and resource links [skip ci]"
-            # 先拉取远程最新，避免与提交历史/页面列表工作流互相冲突；推送失败自动重试
-            for i in 1 2 3 4 5; do
-              git pull --rebase origin main
-              if git push; then
-                echo "Push succeeded."
-                exit 0
-              fi
-              echo "Push attempt $i failed, retrying..."
-              sleep 3
-            done
-            echo "Push failed after 5 attempts."
-            exit 1
-          }
+            if git push origin HEAD:main; then
+              echo "Push succeeded."
+              exit 0
+            fi
+            echo "Push attempt $i failed, resyncing and regenerating..."
+            sleep 3
+            git fetch origin main
+            git reset --hard origin/main
+            TIMESTAMP=$(date -u +"%Y%m%d%H%M%S")
+            HASH=$(git rev-parse --short HEAD)
+            echo "{\"version\":\"${TIMESTAMP}-${HASH}\"}" > version.json
+            python .github/scripts/update_resources.py
+          done
+          echo "Push failed after 5 attempts."
+          exit 1
