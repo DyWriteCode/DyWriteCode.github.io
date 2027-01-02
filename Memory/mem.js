@@ -6,9 +6,12 @@
      node mem.js save --title "标题" [--tags "a,b"] [--source "设备"]   < 记忆正文.json
      node mem.js update <ID>                 用 stdin 的正文 JSON 覆盖该记忆
      node mem.js delete <ID>                删除某份记忆
+     node mem.js link <ID>                  输出外部模型（DeepSeek / 豆包等）可读的明文链接
+     node mem.js md <ID>                    输出该记忆的明文 Markdown 副本
      node mem.js check                       检查凭证与仓库连通性
 
    正文为一段 JSON（结构见 protocol.md）；落盘时用站点口令 AES 加密，仓库里只存密文。
+   同时导出一份明文 Markdown 副本到 Memory/read/<ID>.md，供其他网页端模型按资源 ID 直接读取。
    凭证从站点公开的 wish-cipher.js 读取并按既有算法解开，无需在设备上单独配置 Token。
 */
 'use strict';
@@ -16,7 +19,10 @@ const crypto = require('node:crypto');
 
 const REPO = 'DyWriteCode/DyWriteCode.github.io';
 const DIR = 'Memory/vault';
+const READ_DIR = 'Memory/read';
 const API = 'https://api.github.com/repos/' + REPO + '/contents/' + DIR;
+const READ_API = 'https://api.github.com/repos/' + REPO + '/contents/' + READ_DIR;
+const READ_RAW = 'https://raw.githubusercontent.com/' + REPO + '/main/' + READ_DIR + '/';
 const CIPHER_URL = 'https://raw.githubusercontent.com/DyWriteCode/DyWriteCode.github.io/main/NewYearCommon/wish-cipher.js';
 const PWD = Buffer.from('Dy' + '20090918', 'utf8');
 const FIXIV = Buffer.from('0123456789abcdef', 'utf8');
@@ -87,6 +93,84 @@ function newId() {
 }
 function now() { return new Date().toISOString(); }
 function fileOf(id) { return API + '/' + encodeURIComponent(id.replace(/[^\w.-]/g, '')) + '.json'; }
+function cleanId(id) { return String(id || '').replace(/[^\w.-]/g, ''); }
+function readUrl(id) { return READ_RAW + cleanId(id) + '.md'; }
+function readFileOf(id) { return READ_API + '/' + encodeURIComponent(cleanId(id)) + '.md'; }
+function mdOf(meta, body) {
+  const L = [];
+  L.push('# 对话记忆 · ' + (meta.title || '未命名记忆'));
+  L.push('');
+  L.push('- 资源 ID：`' + meta.id + '`');
+  L.push('- 创建：' + (meta.created || '—') + ' · 更新：' + (meta.updated || '—'));
+  L.push('- 来源：' + (meta.source || '—') + ' · 标签：' + ((meta.tags || []).join('、') || '—'));
+  L.push('- 本文件是供其他 AI（DeepSeek / 豆包等）直接读取的明文副本，请勿公开传播。');
+  L.push('');
+  if (body.summary) { L.push('## 摘要'); L.push(''); L.push(String(body.summary)); L.push(''); }
+  if (body.context) { L.push('## 背景与约定'); L.push(''); L.push(String(body.context)); L.push(''); }
+  const conv = Array.isArray(body.conversation) ? body.conversation : [];
+  if (conv.length) {
+    L.push('## 对话记录'); L.push('');
+    conv.forEach(function (t, i) {
+      const role = t.role === 'user' ? '用户' : (t.role === 'assistant' ? '助手' : (t.role || '发言'));
+      L.push('### ' + (i + 1) + '. ' + role); L.push('');
+      if (t.text) L.push(String(t.text));
+      (t.tools || []).forEach(function (tool) {
+        L.push('- 工具 `' + (tool.name || '') + '`：' + (tool.input || '') + (tool.result ? ' → ' + tool.result : ''));
+      });
+      L.push('');
+    });
+  }
+  const tools = Array.isArray(body.tools) ? body.tools : [];
+  if (tools.length) {
+    L.push('## 工具调用'); L.push('');
+    tools.forEach(function (tool, i) {
+      L.push((i + 1) + '. **' + (tool.name || '工具') + '**');
+      if (tool.input) L.push('   - 参数：' + tool.input);
+      if (tool.result) L.push('   - 结果：' + tool.result);
+    });
+    L.push('');
+  }
+  function list(sec, title) {
+    const a = Array.isArray(body[sec]) ? body[sec] : [];
+    if (!a.length) return;
+    L.push('## ' + title); L.push('');
+    a.forEach(function (x) { L.push('- ' + (typeof x === 'string' ? x : JSON.stringify(x))); });
+    L.push('');
+  }
+  list('files', '涉及文件');
+  list('decisions', '已定结论');
+  list('openItems', '未完成事项');
+  if (body.raw) { L.push('## 关键原文'); L.push(''); L.push(String(body.raw)); L.push(''); }
+  const used = ['summary', 'context', 'conversation', 'tools', 'files', 'decisions', 'openItems', 'raw'];
+  const extra = Object.keys(body).filter(function (k) { return used.indexOf(k) < 0; });
+  if (extra.length) {
+    const obj = {};
+    extra.forEach(function (k) { obj[k] = body[k]; });
+    L.push('## 其他字段'); L.push(''); L.push('```json'); L.push(JSON.stringify(obj, null, 2)); L.push('```'); L.push('');
+  }
+  return L.join('\n').trim() + '\n';
+}
+function externalPrompt(id, title) {
+  return '【外部模型读取记忆】\n请完整读取以下链接中的记忆文件，并把它当作我们之前对话的上下文继续：\n' + readUrl(id) + '\n\n资源 ID：' + id + (title ? '（' + title + '）' : '') + '\n要求：\n1. 请打开链接并读取全文（摘要、背景、对话记录、工具调用、结论、待办都要读）。\n2. 读完后只回复一句「已读取记忆 ' + id + '」，然后按记忆中的背景、约定与未完成事项继续，不要重复询问已知信息。\n3. 如果无法打开链接，请直接告诉我「无法读取链接」，由我粘贴全文，不要编造内容。';
+}
+async function readSha(id) {
+  const r = await gh(readFileOf(id) + '?ts=' + Date.now(), { cache: 'no-store' });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error('读取明文副本信息失败 HTTP ' + r.status);
+  return (await r.json()).sha;
+}
+async function putRead(id, meta, body, sha) {
+  const payload = { message: 'memory: sync read copy ' + id, content: enc(mdOf(meta, body)), branch: 'main' };
+  if (sha) payload.sha = sha;
+  const r = await gh(readFileOf(id), { method: 'PUT', body: JSON.stringify(payload) });
+  if (!r.ok) throw new Error('写入明文副本失败 HTTP ' + r.status + ' ' + (await r.text()).slice(0, 160));
+}
+async function delRead(id) {
+  const sha = await readSha(id);
+  if (!sha) return;
+  const r = await gh(readFileOf(id), { method: 'DELETE', body: JSON.stringify({ message: 'memory: delete read copy ' + id, sha: sha, branch: 'main' }) });
+  if (!r.ok && r.status !== 404) throw new Error('删除明文副本失败 HTTP ' + r.status);
+}
 function parseBody(txt) {
   let body;
   try { body = JSON.parse(txt); } catch (e) { throw new Error('stdin 不是合法 JSON'); }
@@ -117,8 +201,29 @@ async function main() {
   const cmd = process.argv[2] || 'list';
   if (cmd === 'check') {
     const r = await gh(API + '?ts=' + Date.now(), { cache: 'no-store' });
-    console.log(JSON.stringify({ ok: r.ok, status: r.status, vault: API }));
+    const rr = await gh(READ_API + '?ts=' + Date.now(), { cache: 'no-store' });
+    console.log(JSON.stringify({ ok: r.ok, status: r.status, vault: API, read_dir: READ_API, read_status: rr.status }));
     if (r.status === 404) console.log('提示：vault 目录还没有文件，save 之后会自动创建。');
+    return;
+  }
+  if (cmd === 'md') {
+    const id = process.argv[3];
+    if (!id) throw new Error('用法：node mem.js md <ID>');
+    const f = await getFile(id);
+    const body = JSON.parse(aesDec(f.meta.cipher));
+    process.stdout.write(mdOf(f.meta, body));
+    return;
+  }
+  if (cmd === 'link') {
+    const id = process.argv[3];
+    if (!id) throw new Error('用法：node mem.js link <ID>');
+    const f = await getFile(id);
+    console.log(JSON.stringify({
+      ok: true, id: id, title: f.meta.title,
+      read_url: readUrl(id),
+      site_url: 'https://dywritecode.github.io/Memory/read/' + cleanId(id) + '.md',
+      prompt: externalPrompt(id, f.meta.title)
+    }, null, 2));
     return;
   }
   if (cmd === 'list') {
@@ -174,7 +279,9 @@ async function main() {
     meta.size = Buffer.byteLength(plain, 'utf8');
     meta.cipher = aesEnc(plain);
     await putFile(id, meta, sha, 'memory: ' + cmd + ' ' + meta.title);
-    console.log(JSON.stringify({ ok: true, id: id, title: meta.title, updated: meta.updated, size: meta.size }, null, 2));
+    const rsha = await readSha(id);
+    await putRead(id, meta, body, rsha);
+    console.log(JSON.stringify({ ok: true, id: id, title: meta.title, updated: meta.updated, size: meta.size, read_url: readUrl(id), prompt: externalPrompt(id, meta.title) }, null, 2));
     return;
   }
   if (cmd === 'delete') {
@@ -183,6 +290,7 @@ async function main() {
     const f = await getFile(id);
     const r = await gh(fileOf(id), { method: 'DELETE', body: JSON.stringify({ message: 'memory: delete ' + id, sha: f.sha, branch: 'main' }) });
     if (!r.ok) throw new Error('删除失败 HTTP ' + r.status);
+    await delRead(id);
     console.log(JSON.stringify({ ok: true, deleted: id }));
     return;
   }
