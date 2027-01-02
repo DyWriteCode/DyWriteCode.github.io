@@ -4,25 +4,87 @@
 import subprocess
 import json
 import os
+import re
 import sys
+
+# 分类定义：feature=功能与内容更新 / memory=记忆系统 / wish=许愿 / action=机器人自动提交
+CAT_LABELS = {
+    'feature': '功能·内容',
+    'memory': '记忆',
+    'wish': '许愿',
+    'action': 'Action',
+}
+
+MEM_ID_RE = re.compile(r'i-\d{8}-\d{4}-[0-9a-f]{4}')
+
+
+def load_memory_titles():
+    """从 Memory/index.json 读取记忆 ID -> 标题 映射，用于给 memory 提交补充可读标题。"""
+    titles = {}
+    for path in ('Memory/index.json', 'Memory/index.json.bak'):
+        try:
+            with open(path, 'r', encoding='utf-8') as f:
+                idx = json.load(f)
+            items = idx.get('items', {})
+            if isinstance(items, dict):
+                items = [dict(v, memory_id=k) if isinstance(v, dict) else {'memory_id': k} for k, v in items.items()]
+            for it in items:
+                if not isinstance(it, dict):
+                    continue
+                mid = it.get('memory_id') or it.get('id')
+                title = it.get('title')
+                if mid and title and mid not in titles:
+                    titles[mid] = title
+                if mid and title and mid not in titles:
+                    titles[mid] = title
+        except Exception:
+            continue
+    return titles
+
+
+MEM_TITLES = {}
+
+
+def classify_commit(author, subject, files):
+    low = subject.lower()
+    if author == 'github-actions[bot]' or '[skip ci]' in low:
+        return 'action'
+    if low.startswith('memory') or any(f.startswith('Memory/') for f in files):
+        return 'memory'
+    if low.startswith('wish') or any(f.startswith('NewYear/') for f in files):
+        return 'wish'
+    return 'feature'
+
+
+def mem_title_of(subject):
+    m = MEM_ID_RE.search(subject)
+    if m:
+        return MEM_TITLES.get(m.group(0), '')
+    return ''
+
 
 def get_commit_data():
     try:
         output = subprocess.check_output(
-            ['git', 'log', '--pretty=format:%H|%an|%ad|%s', '--date=iso'],
+            ['git', 'log', '--pretty=format:%H|%an|%ad|%s', '--date=iso', '--name-only', '-z'],
             text=True
         )
         commits = []
-        for line in output.strip().split('\n'):
-            if not line:
+        for block in output.split('\x00'):
+            block = block.strip('\n')
+            if not block:
                 continue
-            parts = line.split('|', 3)
+            lines = block.split('\n')
+            parts = lines[0].split('|', 3)
             if len(parts) == 4:
+                files = [l.strip() for l in lines[1:] if l.strip()]
                 commits.append({
                     'hash': parts[0][:7],
                     'author': parts[1],
                     'date': parts[2],
-                    'subject': parts[3]
+                    'subject': parts[3],
+                    'cat': classify_commit(parts[1], parts[3], files),
+                    'mem': mem_title_of(parts[3])
                 })
         return commits
     except subprocess.CalledProcessError as e:
@@ -48,6 +110,22 @@ def generate_html(commits):
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>📜 提交历史</title>
     <link rel="stylesheet" href="preview_assets/commit-history.css?v={asset_v}">
+    <style>
+    .cat-chips{{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}}
+    .chip{{font-family:inherit;font-size:13px;padding:6px 14px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#475569;cursor:pointer;transition:all .15s}}
+    .chip b{{font-weight:600;margin-left:4px;color:#334155}}
+    .chip:hover{{border-color:#3b82f6}}
+    .chip.on{{background:rgba(59,130,246,.12);border-color:#3b82f6;color:#1d4ed8}}
+    .chip.on b{{color:#1d4ed8}}
+    .badge{{display:inline-block;font-size:10.5px;padding:1.5px 9px;border-radius:999px;margin-right:8px;vertical-align:1px;border:1px solid transparent;white-space:nowrap}}
+    .badge.feature{{color:#1d4ed8;border-color:rgba(59,130,246,.45);background:rgba(59,130,246,.1)}}
+    .badge.memory{{color:#6d28d9;border-color:rgba(139,92,246,.45);background:rgba(139,92,246,.1)}}
+    .badge.wish{{color:#b45309;border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.12)}}
+    .badge.action{{color:#475569;border-color:rgba(100,116,139,.5);background:rgba(100,116,139,.12)}}
+    .mem-title{{display:block;font-size:11.5px;color:#64748b;margin-top:3px}}
+    .mem-title::before{{content:'↳ 记忆：'}}
+    .legend{{font-size:12px;color:#64748b;margin:6px 0 10px}}
+    </style>
 </head>
 <body>
 <div class="container">
@@ -55,6 +133,8 @@ def generate_html(commits):
         <h1>📜 提交历史 <small>— 所有版本</small></h1>
         <div class="commit-count" id="totalCount">共 0 条</div>
     </div>
+    <div class="cat-chips" id="catChips"></div>
+    <div class="legend">🏷️ 分类说明：<b>功能·内容</b> = 页面/脚本/样式等站点改动 · <b>记忆</b> = 跨设备记忆库读写 · <b>许愿</b> = 心愿与新年内容 · <b>Action</b> = 机器人自动提交（版本号、资源链接、归档等）</div>
     <div class="search-area">
         <span class="search-icon">🔍</span>
         <input type="text" id="searchInput" placeholder="搜索哈希、作者、备注或日期…" title="支持 hash: / h:、author: / a:、subject: / s:、date: / d: 前缀" autofocus>
@@ -79,6 +159,9 @@ def generate_html(commits):
     const commitData = {json_data};
     const repo = '{repo}';
 
+    const CAT_LABEL = {{feature:'功能·内容', memory:'记忆', wish:'许愿', action:'Action'}};
+    let currentCat = 'all';
+
     const tbody = document.getElementById('commitBody');
     const noResult = document.getElementById('noResult');
     const totalCount = document.getElementById('totalCount');
@@ -87,6 +170,25 @@ def generate_html(commits):
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
     const clearBtn = document.getElementById('clearBtn');
+
+    // ----- 分类筛选 chips -----
+    const catChips = document.getElementById('catChips');
+    const catCounts = {{}};
+    commitData.forEach(c => {{ catCounts[c.cat] = (catCounts[c.cat] || 0) + 1; }});
+    const chipDefs = [['all', '全部', commitData.length]]
+        .concat(['feature', 'memory', 'wish', 'action'].map(k => [k, CAT_LABEL[k], catCounts[k] || 0]));
+    chipDefs.forEach(([key, label, n]) => {{
+        const btn = document.createElement('button');
+        btn.className = 'chip' + (key === 'all' ? ' on' : '');
+        btn.dataset.cat = key;
+        btn.innerHTML = label + ' <b>' + n + '</b>';
+        btn.addEventListener('click', () => {{
+            currentCat = key;
+            catChips.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === btn));
+            performSearch();
+        }});
+        catChips.appendChild(btn);
+    }});
 
     // ----- 作者颜色生成 -----
     const authorColorMap = new Map();
@@ -146,11 +248,14 @@ def generate_html(commits):
                 }}
             }}
 
-            html += `<tr data-hash="${{item.hash}}" data-author="${{item.author}}" data-date="${{item.date}}" data-subject="${{item.subject}}">
+            let catBadge = '<span class="badge ' + item.cat + '">' + (CAT_LABEL[item.cat] || '') + '</span>';
+            let memLine = item.mem ? '<span class="mem-title">' + item.mem + '</span>' : '';
+
+            html += `<tr data-cat="${{item.cat}}" data-hash="${{item.hash}}" data-author="${{item.author}}" data-date="${{item.date}}" data-subject="${{item.subject}}">
                 <td><span class="hash">${{hashText}}</span></td>
                 <td><span class="author-tag"><span class="avatar" style="background:${{color}};">${{initial}}</span>${{authorText}}</span></td>
                 <td class="date">${{dateText}}</td>
-                <td class="subject">${{subjectText}}</td>
+                <td class="subject">${{catBadge}}${{subjectText}}${{memLine}}</td>
             </tr>`;
         }});
         tbody.innerHTML = html;
@@ -211,16 +316,16 @@ def generate_html(commits):
         const {{ field, value: rawQuery }} = parseSearch(searchInput.value);
         let query = rawQuery; // 原始查询词
 
-        // 清空搜索状态（未输入或清空）
+        // 清空搜索状态（未输入或清空）——仍需应用分类筛选
         if (!query) {{
-            renderTable(commitData);
+            const byCat = commitData.filter(item => currentCat === 'all' || item.cat === currentCat);
+            renderTable(byCat);
             currentMatches = [];
             currentIndex = -1;
             matchInfo.textContent = '0 / 0';
             prevBtn.disabled = true;
             nextBtn.disabled = true;
             clearBtn.classList.remove('visible');
-            totalCount.textContent = `共 ${{commitData.length}} 条`;
             noResult.style.display = 'none';
             return;
         }}
@@ -239,6 +344,7 @@ def generate_html(commits):
 
         // ---------- 过滤数据 ----------
         const filtered = commitData.filter(item => {{
+            if (currentCat !== 'all' && item.cat !== currentCat) return false;
             if (field) {{
                 let value = item[field];
                 if (field === 'date') {{
@@ -249,13 +355,14 @@ def generate_html(commits):
                     return value && value.toLowerCase().includes(query.toLowerCase());
                 }}
             }} else {{
-                // 全局搜索：对所有字段进行搜索，其中日期也做标准化
+                // 全局搜索：对所有字段进行搜索，其中日期也做标准化；记忆提交同时搜索其条目标题
                 const hashMatch = item.hash.toLowerCase().includes(query.toLowerCase());
                 const authorMatch = item.author.toLowerCase().includes(query.toLowerCase());
                 const datePart = normalizeDateForMatch(item.date);
                 const dateMatch = datePart.toLowerCase().includes(query.toLowerCase());
                 const subjectMatch = item.subject.toLowerCase().includes(query.toLowerCase());
-                return hashMatch || authorMatch || dateMatch || subjectMatch;
+                const memMatch = !!(item.mem && item.mem.toLowerCase().includes(query.toLowerCase()));
+                return hashMatch || authorMatch || dateMatch || subjectMatch || memMatch;
             }}
         }});
 
@@ -351,7 +458,13 @@ def generate_html(commits):
     print("🔍 搜索增强: 支持 hash:/h:, author:/a:, date:/d:, subject:/s: 前缀，无前缀全局搜索")
 
 if __name__ == '__main__':
+    MEM_TITLES.update(load_memory_titles())
     commits = get_commit_data()
     if not commits:
         print("⚠️ 未获取到提交记录，生成空页面", file=sys.stderr)
+    n_mem = sum(1 for c in commits if c['cat'] == 'memory')
+    n_wish = sum(1 for c in commits if c['cat'] == 'wish')
+    n_action = sum(1 for c in commits if c['cat'] == 'action')
+    n_feature = sum(1 for c in commits if c['cat'] == 'feature')
     generate_html(commits)
+    print(f"🏷️ 分类统计: 功能·内容 {n_feature} / 记忆 {n_mem} / 许愿 {n_wish} / Action {n_action}；记忆标题映射 {len(MEM_TITLES)} 条")
