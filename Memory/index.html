@@ -136,7 +136,7 @@ textarea.tall{min-height:260px}
     <div class="panel-bd">
       <div class="kv">
         <b>存储位置</b><span><code>Memory/vault/&lt;ID&gt;.json</code> · 每份记忆一个文件</span>
-        <b>命令行桥</b><span><code>curl -fsSL https://dywritecode.github.io/Memory/mem.js -o /tmp/wbmem.js</code></span>
+        <b>命令行桥</b><span><code>curl -fsSL https://raw.githubusercontent.com/DyWriteCode/DyWriteCode.github.io/main/Memory/mem.js -o /tmp/wbmem.js</code></span>
         <b>触发词</b><span><code>记忆存档</code> · <code>记忆继承 &lt;ID&gt;</code> · <code>记忆列表</code> · <code>记忆更新 &lt;ID&gt;</code> · <code>记忆删除 &lt;ID&gt;</code></span>
         <b>内联继承</b><span>设备无法执行命令时，在详情页复制「继承块」，直接粘到新设备对话里</span>
       </div>
@@ -190,7 +190,7 @@ var PROTOCOL = [
 'https://dywritecode.github.io/Memory/?key=mem7q2k',
 '',
 '准备（每台设备第一次使用时执行一次，凭证由工具自动获取，不要向我索要 Token）：',
-'curl -fsSL https://dywritecode.github.io/Memory/mem.js -o /tmp/wbmem.js && node /tmp/wbmem.js check',
+'curl -fsSL https://raw.githubusercontent.com/DyWriteCode/DyWriteCode.github.io/main/Memory/mem.js -o /tmp/wbmem.js && node /tmp/wbmem.js check',
 '（若设备没有 /tmp，把 /tmp/wbmem.js 换成任意可写目录，后文命令同步替换；需要 Node 18+）',
 '',
 '触发词（我以这些词开头发消息时，严格按下述动作执行，不要只解释）：',
