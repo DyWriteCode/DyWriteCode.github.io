@@ -137,8 +137,8 @@
             /* ===== 隐藏入口折叠区：默认不展示，避免普通访客看到 ===== */
             html body.hub-page .sec-zone{max-width:800px;width:100%;margin:34px auto 0;text-align:center}
             html body.hub-page .sec-toggle{
-                border:0;background:none;cursor:pointer;padding:6px 20px;
-                font-family:var(--hub-sans);font-size:13px;letter-spacing:.4em;
+                border:0;background:none;cursor:pointer;padding:10px 28px;
+                font-family:var(--hub-sans);font-size:14px;letter-spacing:.4em;
                 color:var(--hub-fg-dim);opacity:.5;transition:opacity .25s ease,color .25s ease;
             }
             html body.hub-page .sec-toggle:hover,
@@ -175,7 +175,7 @@
             <a href="./SURVEY/index.html?v=20270102101230">问卷工作台</a>
         </div>
         <div class="sec-zone">
-            <button type="button" class="sec-toggle" id="secToggle" aria-expanded="false" aria-controls="secGrid" title="隐藏入口">✧</button>
+            <button type="button" class="sec-toggle" id="secToggle" aria-expanded="false" aria-controls="secGrid" aria-label="展开隐藏入口" title="隐藏入口">✧</button>
             <div class="grid sec-grid" id="secGrid" hidden></div>
         </div>
     </section>

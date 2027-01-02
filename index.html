@@ -277,6 +277,37 @@
       resize();window.addEventListener('resize',resize);loop();
     })();
     </script>
+    <script>
+    (function(){
+      /* 隐藏入口：连点页脚 3 次，或长按约 0.8 秒，进入实验台。
+         不用口令、不用 URL 参数、不需要任何前置操作；外观与普通页脚完全一致。 */
+      var foot=document.querySelector('.h-foot');
+      if(!foot) return;
+      var taps=0, tapTimer=null, longTimer=null, opened=false;
+      function reset(){ taps=0; if(tapTimer){ clearTimeout(tapTimer); tapTimer=null; } }
+      function open(){
+        if(opened) return;
+        opened=true; reset();
+        location.href='TEST_FUNCION/';
+      }
+      foot.addEventListener('click',function(){
+        if(opened) return;
+        taps++;
+        if(tapTimer) clearTimeout(tapTimer);
+        tapTimer=setTimeout(reset,1600);
+        if(taps>=3) open();
+      });
+      foot.addEventListener('touchstart',function(){
+        if(opened) return;
+        longTimer=setTimeout(open,800);
+      },{passive:true});
+      ['touchend','touchcancel','touchmove'].forEach(function(ev){
+        foot.addEventListener(ev,function(){
+          if(longTimer){ clearTimeout(longTimer); longTimer=null; }
+        },{passive:true});
+      });
+    })();
+    </script>
     <script src="preview_assets/nav-back.js?v=20270102101230" defer></script>
 </body>
 
