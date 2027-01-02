@@ -3,7 +3,7 @@
   'use strict';
   var K_THEME = 'site_theme', K_FESTIVE = 'site_festive';
   /* 工具页 / 记忆库等非节日页面不启用任何新年 UI（即使被直接引入） */
-  var EXCLUDE = /^\/(TEST_FUNCION|Memory|tools)(\/|$)/i;
+  var EXCLUDE = /^\/(TEST_FUNCION|Memory|tools|Notes|birthday|MiddleSchoolYearBook|PC_Monitor_Service|submissions)(\/|$)/i;
   var NO_FESTIVE = !!document.documentElement.hasAttribute('data-no-festive') || EXCLUDE.test(location.pathname);
   /* 新年档期：每年 12 月 20 日至次年 2 月 20 日（覆盖元旦、春节、元宵）。
      档期内且本机没有手动改过设置时，默认「新年风格 + 暗色模式」；档期外默认关闭新年风格。 */

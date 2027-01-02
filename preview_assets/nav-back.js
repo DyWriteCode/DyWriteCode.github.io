@@ -124,7 +124,8 @@
      避免飘落层、金色节日样式与悬浮按钮盖住页面操作 */
   function isFestivePage() {
     var p = location.pathname;
-    return isHome() || /^\/(NewYear|birthday|Notes|MiddleSchoolYearBook)(\/|$)/i.test(p);
+    /* 新年 UI 只出现在主页与 NewYear 目录：其余内容页一律关闭，避免装饰遮挡正文 */
+    return isHome() || /^\/NewYear(\/|$)/i.test(p);
   }
   function syncUi() {
     var prefix = rootPrefix();
