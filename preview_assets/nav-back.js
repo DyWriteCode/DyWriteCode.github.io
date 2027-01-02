@@ -3,7 +3,7 @@
   'use strict';
   if (document.getElementById('nbWrap')) return;
 
-  var ASSET_V = '20270102145041';
+  var ASSET_V = '20270102145222';
   var css = [
     ':root{--nb-bg:rgba(18,28,46,.80);--nb-fg:#f2ece2;--nb-accent:#e6bc82;--nb-shadow:0 12px 30px rgba(0,0,0,.30)}',
     'html[data-theme="light"]{--nb-bg:rgba(255,251,244,.88);--nb-fg:#3c3027;--nb-accent:#9c5f34;--nb-shadow:0 10px 30px rgba(90,65,40,.16)}',
