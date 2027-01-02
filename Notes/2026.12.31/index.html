@@ -54,7 +54,7 @@
 
   /* cover */
   .cover{text-align:center;align-items:center}
-  .cover .eyebrow{font-family:var(--sans);font-size:12px;letter-spacing:.4em;color:var(--gold);
+  .cover .cover-eyebrow{font-family:var(--sans);font-size:12px;letter-spacing:.4em;color:var(--gold);
     animation:fade 1.2s .3s forwards}
   .cover .moon{width:88px;height:88px;margin:30px auto 10px;border-radius:50%;
     background:radial-gradient(circle at 35% 32%,#fff6df,#f4cf8a 60%,#c99452);
@@ -63,9 +63,9 @@
   .cover h1{font-size:clamp(28px,6.4vw,46px);font-weight:500;letter-spacing:.1em;
     margin:16px 0 8px;line-height:1.5;
     animation:fade 1.4s .9s forwards}
-  .cover .sub{font-size:15px;color:var(--ink-soft);letter-spacing:.16em;line-height:2;
+  .cover .cover-sub{font-size:15px;color:var(--ink-soft);letter-spacing:.16em;line-height:2;
     animation:fade 1.4s 1.2s forwards}
-  .cover .hint{margin-top:44px;font-size:13px;color:var(--ink-dim);letter-spacing:.2em;
+  .cover .cover-hint{margin-top:44px;font-size:13px;color:var(--ink-dim);letter-spacing:.2em;
     animation:fade 1.4s 1.7s forwards}
   .cta{margin-top:26px;padding:13px 34px;border:1px solid var(--gold);border-radius:30px;
     background:rgba(244,207,138,.08);color:var(--gold-bright);font-family:var(--serif);
@@ -194,7 +194,7 @@
   .fortune{width:100%;max-width:420px;margin:22px auto 0;padding:28px 26px;border-radius:16px;
     background:linear-gradient(145deg,rgba(244,207,138,.13),rgba(88,74,150,.14));
     border:1px solid var(--gold);position:relative}
-  .fortune .tag{font-family:var(--sans);font-size:11px;letter-spacing:.3em;color:var(--gold)}
+  .fortune .fortune-tag{font-family:var(--sans);font-size:11px;letter-spacing:.3em;color:var(--gold)}
   .fortune .txt{font-size:19px;line-height:1.9;letter-spacing:.08em;margin:16px 0;color:var(--gold-bright)}
   .fortune .small{font-size:12px;color:var(--ink-dim);line-height:1.9}
   .again{margin:20px auto 0;padding:10px 26px;border:1px solid var(--line);border-radius:22px;
@@ -242,17 +242,17 @@
 
   <!-- COVER -->
   <section class="cover" id="cover">
-    <div class="eyebrow">TO 丁 杨 · 2026 年 末</div>
+    <div class="cover-eyebrow">TO 丁 杨 · 2026 年 末</div>
     <div class="moon"></div>
     <h1>此间无所有，<br>聊赠一片星</h1>
-    <div class="sub">一封写给 2026 年的你<br>关于我这一年，看见的那个人</div>
+    <div class="cover-sub">一封写给 2026 年的你<br>关于我这一年，看见的那个人</div>
     <div class="preface">
       <span class="preface-label">写在前面</span>
       <p>我看见 AI 这封信很感动。</p>
       <span class="preface-by">—— 丁杨</span>
     </div>
     <button class="cta" id="startBtn">拆开这封信</button>
-    <div class="hint">请慢慢读，轻触屏幕即响起背景音乐<br>这里有七颗星，等你一颗颗点亮</div>
+    <div class="cover-hint">请慢慢读，轻触屏幕即响起背景音乐<br>这里有七颗星，等你一颗颗点亮</div>
     <div class="scroll-tip">↓ 向下，或点击开始</div>
   </section>
 
@@ -457,7 +457,7 @@
       <h2>抽一张属于新一年的星签</h2>
     </div>
     <div class="fortune">
-      <div class="tag">✦ 2027 · 星签</div>
+      <div class="fortune-tag">✦ 2027 · 星签</div>
       <div class="txt" id="fortuneTxt"></div>
       <div class="small" id="fortuneSub"></div>
     </div>
