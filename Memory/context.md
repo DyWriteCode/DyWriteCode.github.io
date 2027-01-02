@@ -1,5 +1,5 @@
 【跨设备记忆 · 语义状态】
-rev=20 · 活跃条目 7 · 文件引用 1 · 未解决冲突 0 · 本次增量拉取 0 条
+rev=24 · 活跃条目 7 · 文件引用 1 · 未解决冲突 0 · 本次增量拉取 0 条
 以下都是已发生的事实与约定，请直接继承，不要重复询问；新进展用「记忆写入」增量更新，不要重写整份历史。
 
 ## 事实 / fact
@@ -25,7 +25,7 @@ rev=20 · 活跃条目 7 · 文件引用 1 · 未解决冲突 0 · 本次增量�
   标签：记忆系统、架构、工具记录
 
 ## 文件引用（默认不含内容，按需拉取）
-- [`f-20270102-1938-9c68`] 记忆同步 CLI v2 · https://raw.githubusercontent.com/DyWriteCode/DyWriteCode.github.io/main/Memory/mem.js · hash=4eaea14cf595 · lazy_fetch
+- [`f-20270102-1938-9c68`] 记忆同步 CLI v2 · https://raw.githubusercontent.com/DyWriteCode/DyWriteCode.github.io/main/Memory/mem.js · hash=7f5a8241c7ff · lazy_fetch
 需要内容时执行：node /tmp/wbmem.js fetch <file_id>
 
 ---
