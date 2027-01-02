@@ -1,5 +1,5 @@
 【跨设备记忆 · 语义状态】
-rev=51 · 活跃条目 29 · 文件引用 1 · 未解决冲突 0 · 本次增量拉取 0 条
+rev=52 · 活跃条目 30 · 文件引用 1 · 未解决冲突 0 · 本次增量拉取 0 条
 以下都是已发生的事实与约定，请直接继承，不要重复询问；新进展用「记忆写入」增量更新，不要重写整份历史。
 
 ## 事实 / fact
@@ -53,6 +53,8 @@ rev=51 · 活跃条目 29 · 文件引用 1 · 未解决冲突 0 · 本次增量
   标签：文件引用、EchoMate、公示名单、介绍稿、HTML转换
 - [`i-20270102-2210-93cf`] v1 答辩材料比对涉及的文件与产出清单：1) 误传的《研究性学习报告.docx》属于另一份早期三人小组作品《Echo桌面AI机器人的制作》/课题《基于物联网技术的智能交互机器人设计与实践》（丁杨、莫凡、李俊锋/李俊峰，高一9班，任春会老师，完成2026-02-28），与答辩手册不是同一项目，已判为给错，不可作为答辩基准。/ 2) 正确基准：《研究性学习报告-EchoMate复刻与优化.docx》。/ 3) 资料库手册：https://www.workbuddy.cn/space/d/rwzwOzRwyZFmaEpNav9qkr 。/ 4) 本次产出：/workspace/答辩手册修改对照清单.md，按A手册自身矛盾、B报告未同步、C证据缺口、D可选补充四类列出定点修改位置、改法与建议顺序。
   标签：EchoMate、答辩准备手册、文件引用
+- [`i-20270102-2211-deae`] v1 MV 工程与交付文件清单（沙箱 /root/.codebuddy/artifact）：【交付文件】/workspace/：三角洲行动_炫彩勇敢者_官方素材版.mp4（108s，当前主交付）、…_官方素材版_封面.jpg、…_官方素材版_说明.md；炫彩勇敢者MV_制作说明.md（旧版说明，已更新）；三角洲行动_炫彩勇敢者_最终版.mp4（549s）、…_精修版.mp4（549s）、…_精修版_封面.jpg、…_第一视角版.mp4、…_全流程原声版.mp4、…_MV.mp4（90s试作，作废）均保留供对比。【工程目录】/root/.codebuddy/artifact/mv/：render6.py（官方素材版镜头渲染，SECTIONS 表+ffmpeg 裁切变速）、check_shots.py+plan6.json（镜头字幕扫描）、audio5.py（108s音轨：配乐+6句播报+终端打字音效→audio5.wav+narr6.ass）、make_term6.py（终端底图 term_bg6.png+term6.ass→term6.mp4）、final6.py（封装→成片）、cover6.py（封面）、audio2.py/audio3.py（549s旧版配乐合成）、clean_seg.py/clean_seg2.py（实机素材去UI引擎）、build_v4.py/build_v5.py/final_v4.py/final_v5.py（旧版构建链）、asr_v4.json/script_v4.json（135句词级时间轴）、voice_brave.wav（播报分轨）、audio.wav（90s原创配乐）、off/（官方素材镜头检查表 jpg）、submask_story.json（全片字幕区间表）、cl4//cl5/（实机清洗片段库）。【素材源】/root/.codebuddy/artifact/src/：off_S8story.mp4（官方S8短片5:17 720P）、off_extract_raw.mp4（撤离过场1:44）、off_darkstar.mp4（暗星PV）、off_S8brief.mp4（更新速览9:47，带HUD未用）、full_BV1P7zZBvEYV.mp4（1080P玩家录屏）、speedrun_BV18jdvB9Eu7.mp4、linshu_480.mp4（不合格已弃）。注意：沙箱为临时环境，重开任务时工程目录可能需重建，交付文件以 /workspace 为准。
+  标签：MV、文件清单、工程结构
 
 ## 会话摘要 / summary
 - [`i-20270102-1937-214d`] v1 搭建跨设备对话记忆系统：为解决手机端与电脑端 WorkBuddy 对话不互通，在 GitHub Pages 站点上搭建了「跨设备对话记忆库」：命令行桥 + 网页管理端 + 触发词协议，正文加密存入仓库，凭记忆 ID 在另一台设备继承上下文。
