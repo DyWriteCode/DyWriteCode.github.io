@@ -283,7 +283,7 @@
          不用口令、不用 URL 参数、不需要任何前置操作；外观与普通页脚完全一致。 */
       var foot=document.querySelector('.h-foot');
       if(!foot) return;
-      var taps=0, tapTimer=null, longTimer=null, opened=false;
+      var taps=0, tapTimer=null, touchStart=0, opened=false;
       function reset(){ taps=0; if(tapTimer){ clearTimeout(tapTimer); tapTimer=null; } }
       function open(){
         if(opened) return;
@@ -297,15 +297,13 @@
         tapTimer=setTimeout(reset,1600);
         if(taps>=3) open();
       });
-      foot.addEventListener('touchstart',function(){
-        if(opened) return;
-        longTimer=setTimeout(open,800);
+      /* 长按在抬手时判定，避免 touchend 丢失造成误跳转 */
+      foot.addEventListener('touchstart',function(){ touchStart=Date.now(); },{passive:true});
+      foot.addEventListener('touchend',function(){
+        if(!opened && touchStart && Date.now()-touchStart>=700) open();
+        touchStart=0;
       },{passive:true});
-      ['touchend','touchcancel','touchmove'].forEach(function(ev){
-        foot.addEventListener(ev,function(){
-          if(longTimer){ clearTimeout(longTimer); longTimer=null; }
-        },{passive:true});
-      });
+      foot.addEventListener('touchcancel',function(){ touchStart=0; },{passive:true});
     })();
     </script>
     <script src="preview_assets/nav-back.js?v=20270102102306" defer></script>
